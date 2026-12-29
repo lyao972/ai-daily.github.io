@@ -4,43 +4,338 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="AI 深度日报与历史归档：规则、算力、模型、开源与安全的每日深读。">
-  <title>AI 深度日报｜历史归档</title>
+  <meta name="description" content="AI 深度日报：每天用 30 分钟读透 AI 行业最重要的进展——模型、产品、开源、论文、算力、资本、监管与安全。">
+  <title>AI 深度日报 · 每日 AI 行业深读</title>
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem('ai-daily-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
   <style>
-    :root { color-scheme: light dark; --bg:#f5f7fb; --card:#fff; --text:#182133; --muted:#5c6b82; --line:#dfe6f0; --accent:#1d4ed8; --shadow:0 14px 34px rgba(20,32,56,.08); }
-    @media (prefers-color-scheme: dark) { :root { --bg:#0a0f1d; --card:#101827; --text:#e8eef8; --muted:#a8b5c9; --line:#263349; --accent:#8ab4ff; --shadow:0 14px 34px rgba(0,0,0,.35); } }
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f6fb;
+      --glow: rgba(29, 78, 216, .14);
+      --glow-2: rgba(15, 118, 110, .10);
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --text: #162033;
+      --muted: #5d6b82;
+      --line: #e1e8f2;
+      --accent: #1d4ed8;
+      --accent-2: #0f766e;
+      --accent-soft: rgba(29, 78, 216, .09);
+      --shadow: 0 18px 45px rgba(20, 32, 56, .10);
+      --radius: 20px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #080d19;
+        --glow: rgba(59, 130, 246, .18);
+        --glow-2: rgba(45, 212, 191, .10);
+        --card: #101827;
+        --card-2: #0c1424;
+        --text: #e8eef8;
+        --muted: #9fb0c7;
+        --line: #223048;
+        --accent: #8ab4ff;
+        --accent-2: #5eead4;
+        --accent-soft: rgba(138, 180, 255, .12);
+        --shadow: 0 18px 45px rgba(0, 0, 0, .38);
+      }
+    }
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f4f6fb;
+      --glow: rgba(29, 78, 216, .14);
+      --glow-2: rgba(15, 118, 110, .10);
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --text: #162033;
+      --muted: #5d6b82;
+      --line: #e1e8f2;
+      --accent: #1d4ed8;
+      --accent-2: #0f766e;
+      --accent-soft: rgba(29, 78, 216, .09);
+      --shadow: 0 18px 45px rgba(20, 32, 56, .10);
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #080d19;
+      --glow: rgba(59, 130, 246, .18);
+      --glow-2: rgba(45, 212, 191, .10);
+      --card: #101827;
+      --card-2: #0c1424;
+      --text: #e8eef8;
+      --muted: #9fb0c7;
+      --line: #223048;
+      --accent: #8ab4ff;
+      --accent-2: #5eead4;
+      --accent-soft: rgba(138, 180, 255, .12);
+      --shadow: 0 18px 45px rgba(0, 0, 0, .38);
+    }
     * { box-sizing: border-box; }
-    body { margin:0; background:radial-gradient(circle at 15% -10%, #e6efff, transparent 42%), var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; line-height:1.8; }
-    .wrap { width:min(880px, calc(100% - 32px)); margin:0 auto; padding:44px 0 70px; }
-    header { border:1px solid var(--line); background:var(--card); border-radius:22px; padding:clamp(24px,5vw,48px); box-shadow:var(--shadow); }
-    .eyebrow { color:var(--accent); font-weight:800; letter-spacing:.12em; font-size:12px; text-transform:uppercase; }
-    h1 { font-size:clamp(30px,5vw,46px); line-height:1.2; margin:10px 0 12px; }
-    .lead { color:var(--muted); font-size:17px; margin:0; }
-    .issue { margin-top:20px; border:1px solid var(--line); background:var(--card); border-radius:18px; padding:24px; box-shadow:var(--shadow); }
-    .issue-date { color:var(--accent); font-weight:800; letter-spacing:.06em; }
-    .issue h2 { margin:6px 0 10px; font-size:clamp(22px,3vw,30px); line-height:1.35; }
-    .issue p { margin:0 0 8px; }
-    .issue .meta { color:var(--muted); font-size:14px; }
-    a { color:var(--accent); text-decoration:none; }
-    a:hover { text-decoration:underline; }
-    footer { margin-top:28px; color:var(--muted); font-size:13px; }
-    @media (prefers-color-scheme: dark) { body { background:radial-gradient(circle at 15% -10%, #131d38, transparent 42%), var(--bg); } }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 460px at 12% -8%, var(--glow), transparent 60%),
+        radial-gradient(760px 420px at 95% 6%, var(--glow-2), transparent 62%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.75;
+      font-size: 16px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+    .page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 22px 0 64px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 8px 4px 22px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .02em; color: var(--text); }
+    .brand:hover { text-decoration: none; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 0 5px var(--accent-soft); }
+    .navlinks { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .navlinks a, #themeBtn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: 999px; border: 1px solid transparent;
+      color: var(--muted); font-size: 14px; font-weight: 600; background: transparent; cursor: pointer;
+      font-family: inherit;
+    }
+    .navlinks a:hover, #themeBtn:hover { color: var(--text); background: var(--card); border-color: var(--line); text-decoration: none; }
+    .hero { padding: clamp(26px, 5vw, 54px) 4px clamp(22px, 4vw, 38px); }
+    .eyebrow { color: var(--accent); font-weight: 800; letter-spacing: .14em; font-size: 12px; text-transform: uppercase; }
+    h1 { margin: 12px 0 16px; font-size: clamp(34px, 5.6vw, 58px); line-height: 1.14; letter-spacing: -.02em; max-width: 19ch; }
+    h1 .grad { background: linear-gradient(120deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { margin: 0; max-width: 780px; color: var(--muted); font-size: clamp(16px, 1.7vw, 18px); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 15px; border: 1px solid var(--line);
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-color: transparent; box-shadow: 0 10px 24px var(--accent-soft); }
+    html[data-theme="dark"] .btn.primary { color: #071018; }
+    @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .btn.primary { color: #071018; } }
+    .btn.ghost { background: var(--card); color: var(--text); }
+    .btn.small { padding: 9px 15px; font-size: 14px; border-radius: 10px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .stat b { display: block; font-size: clamp(20px, 2.6vw, 26px); line-height: 1.25; }
+    .stat span { color: var(--muted); font-size: 13.5px; }
+    section { margin-top: clamp(34px, 6vw, 56px); }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+    h2 { margin: 0; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.3; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 14px; }
+    .latest {
+      position: relative; overflow: hidden;
+      border: 1px solid var(--line); border-radius: var(--radius); background: var(--card);
+      padding: clamp(22px, 4vw, 38px); box-shadow: var(--shadow);
+    }
+    .latest::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); }
+    .latest-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; color: var(--muted); font-size: 13.5px; }
+    .pill { display: inline-flex; align-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 800; letter-spacing: .04em; border-radius: 999px; padding: 3px 11px; font-size: 13px; }
+    .latest h3 { margin: 12px 0 10px; font-size: clamp(23px, 3.2vw, 36px); line-height: 1.28; }
+    .latest h3 a { color: var(--text); }
+    .latest h3 a:hover { color: var(--accent); }
+    .latest p { margin: 0 0 20px; color: var(--muted); max-width: 880px; }
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .card { border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 18px 18px 16px; transition: transform .15s ease, border-color .15s ease; }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .card .ico { font-size: 20px; line-height: 1; }
+    .card h3 { margin: 10px 0 6px; font-size: 16px; line-height: 1.4; }
+    .card p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
+    .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .principle { border: 1px solid var(--line); border-radius: 16px; background: var(--card-2); padding: 18px; }
+    .principle h3 { margin: 0 0 8px; font-size: 16px; }
+    .principle p { margin: 0; color: var(--muted); font-size: 13.5px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tag { font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+    footer { margin-top: clamp(36px, 6vw, 60px); padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    footer p { margin: 0; max-width: 720px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) {
+      .page { width: min(100% - 28px, 1120px); padding-top: 14px; }
+      .stats { grid-template-columns: 1fr; gap: 10px; }
+      .principles { grid-template-columns: 1fr; }
+      .navlinks { gap: 2px; }
+      h1 { max-width: none; }
+    }
+    @media print {
+      .topbar, .actions, .section-head p { display: none; }
+      body { background: #fff; color: #000; }
+      .latest, .card, .principle { box-shadow: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn, .card { transition: none; }
+      .btn:hover, .card:hover { transform: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="eyebrow">AI Daily Deep Dive</div>
-      <h1>AI 深度日报 · 历史归档</h1>
-      <p class="lead">每天用 30 分钟左右的深读，梳理 AI 行业的规则、算力、模型、开源、资本与安全变化。最新的排在最前。</p>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="AI 深度日报 首页">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>AI 深度日报</span>
+      </a>
+      <nav class="navlinks" aria-label="主导航">
+        <a href="#latest">最新一期</a>
+        <a href="AI%20reports/index.html">往期归档</a>
+        <a href="https://github.com/lyao972/ai-daily.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button id="themeBtn" type="button" aria-label="切换深浅色">深浅色</button>
+      </nav>
     </header>
-      <article class="issue">
-        <div class="issue-date">2026-12-29</div>
-        <h2><a href="2026-12-29.html">AI规则落地前夜：安全审查、芯片管制与可验证智能</a></h2>
-        <p>中国AI法草案首次审议、美国芯片出口法案将自动成法、前OpenAI和Anthropic研究员在诉讼中指称安全测试被压缩，叠加亚太AI辅助攻击、Gemini密码分析护栏与OpenAI BSD形式化验证进展：今天的AI竞争正从模型能力转向规则、算力与可验证性。</p>
-        <p class="meta">预计阅读 32.1 分钟 · <a href="2026-12-29.html">阅读本期</a> · <a href="latest.html">最新一期</a></p>
-      </article>
-    <footer>内容可能存在遗漏或更新，以原始来源为准。归档页只列出正式日报；最新一期请直接访问 <a href="latest.html">latest.html</a>。</footer>
+
+    <main>
+      <section class="hero" style="margin-top:0" aria-labelledby="siteTitle">
+        <div class="eyebrow">AI Daily Deep Dive · 每日更新</div>
+        <h1 id="siteTitle">把 AI 行业的<span class="grad">一天</span>，读成 30 分钟的<span class="grad">深度判断</span></h1>
+        <p class="lead">每天梳理过去 24 小时内人工智能领域最重要的进展：模型与产品、开源、论文、算力、资本、监管与安全。关键事实都经过多来源核对，并明确区分官方确认、媒体报道、待核实信息与编辑分析。</p>
+        <div class="actions">
+          <a class="btn primary" href="AI%20reports/latest.html">阅读最新一期 →</a>
+          <a class="btn ghost" href="AI%20reports/index.html">浏览往期归档</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>每天 11:10</b><span>北京时间更新（以实际发布为准）</span></div>
+          <div class="stat"><b>25–35 分钟</b><span>深读时长，约 9,000–12,000 字</span></div>
+          <div class="stat"><b>多来源交叉核对</b><span>原始公告、论文、监管文件与可信媒体</span></div>
+        </div>
+      </section>
+
+      <section id="latest" aria-labelledby="latestHeading">
+        <div class="section-head">
+          <h2 id="latestHeading">最新一期</h2>
+          <p>页面会自动读取归档中的最新条目。</p>
+        </div>
+        <article class="latest" id="latestCard">
+          <div class="latest-meta">
+            <span class="pill" id="latestDate">2026-12-29</span>
+            <span id="latestReading">预计深读 32.1 分钟 · 正文约 11,891 字</span>
+          </div>
+          <h3><a id="latestTitle" href="AI%20reports/2026/12/2026-12-29.html">AI规则落地前夜：安全审查、芯片管制与可验证智能</a></h3>
+          <p id="latestSummary">中国AI法草案首次审议、美国芯片出口法案将自动成法、前OpenAI和Anthropic研究员在诉讼中指称安全测试被压缩，叠加亚太AI辅助攻击、Gemini密码分析护栏与OpenAI BSD形式化验证进展：今天的AI竞争正从模型能力转向规则、算力与可验证性。</p>
+          <div class="actions" style="margin-top:0">
+            <a class="btn primary small" id="latestLink" href="AI%20reports/2026/12/2026-12-29.html">阅读本期</a>
+            <a class="btn ghost small" href="AI%20reports/index.html">全部归档</a>
+          </div>
+        </article>
+      </section>
+
+      <section aria-labelledby="insideHeading">
+        <div class="section-head">
+          <h2 id="insideHeading">每一期里有什么</h2>
+          <p>信息密度优先，不堆砌快讯。</p>
+        </div>
+        <div class="grid">
+          <div class="card"><div class="ico" aria-hidden="true">⚡</div><h3>3 分钟速览</h3><p>5–7 条要点讲清今天最重要的事实，以及为什么值得关注。</p></div>
+          <div class="card"><div class="ico" aria-hidden="true">🧭</div><h3>今日主线</h3><p>把分散的新闻连成线索，并标明哪些只是分析视角。</p></div>
+          <div class="card"><div class="ico" aria-hidden="true">🔍</div><h3>头条深读</h3><p>4–5 条重点，拆解事实、来龙去脉、机制、影响、证据边界与风险。</p></div>
+          <div class="card"><div class="ico" aria-hidden="true">📄</div><h3>论文与技术</h3><p>研究问题、核心方法、实验结论、局限与产业意义。</p></div>
+          <div class="card"><div class="ico" aria-hidden="true">🧩</div><h3>模型·产品·开源</h3><p>用表格汇总经过核实的更新，并补充横向分析。</p></div>
+          <div class="card"><div class="ico" aria-hidden="true">🏛️</div><h3>产业·资本·政策</h3><p>融资并购、算力芯片、监管、诉讼与企业合作。</p></div>
+          <div class="card"><div class="ico" aria-hidden="true">💡</div><h3>今日观察</h3><p>明确标注为编辑判断的趋势分析，附上反方与不确定性。</p></div>
+          <div class="card"><div class="ico" aria-hidden="true">🗓️</div><h3>后续观察</h3><p>未来 24–72 小时可验证的信号，以及值得延伸阅读的原始资料。</p></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="principleHeading">
+        <div class="section-head">
+          <h2 id="principleHeading">阅读约定</h2>
+          <p>让事实归事实，让判断有边界。</p>
+        </div>
+        <div class="principles">
+          <div class="principle">
+            <h3>证据强度清晰可见</h3>
+            <p>每条关键信息标注来源性质；厂商自测与第三方评测分开表述，传闻与匿名爆料默认不进入头条。</p>
+            <div class="tags" aria-label="证据标签">
+              <span class="tag">官方确认</span><span class="tag">媒体报道</span><span class="tag">待核实</span><span class="tag">编辑分析</span>
+            </div>
+          </div>
+          <div class="principle">
+            <h3>覆盖窗口与去重</h3>
+            <p>默认覆盖过去 24 小时内首次发布或出现实质进展的事件；已报道且无重大更新的事件不重复收录，重大更新会单独标注。</p>
+          </div>
+          <div class="principle">
+            <h3>可核对、不编造</h3>
+            <p>关键事实来自实际打开的来源页面，并尽量用原始公告与独立来源交叉确认。内容可能存在遗漏，以原始来源为准。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>AI 深度日报 · 内容可能存在遗漏或更新，以原始来源为准；不构成投资建议。</p>
+      <p><a href="AI%20reports/index.html">往期归档</a> · <a href="https://github.com/lyao972/ai-daily.github.io" target="_blank" rel="noopener noreferrer">GitHub 仓库</a></p>
+    </footer>
   </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('themeBtn');
+      function systemTheme() {
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      function currentTheme() {
+        return document.documentElement.dataset.theme || systemTheme();
+      }
+      function label() {
+        if (!btn) return;
+        btn.textContent = currentTheme() === 'dark' ? '☀ 浅色模式' : '☾ 深色模式';
+      }
+      if (btn) {
+        label();
+        btn.addEventListener('click', function () {
+          var next = currentTheme() === 'dark' ? 'light' : 'dark';
+          document.documentElement.dataset.theme = next;
+          try { localStorage.setItem('ai-daily-theme', next); } catch (e) {}
+          label();
+        });
+      }
+
+      // 从归档数据动态读取最新一期；失败时保留上面的静态内容。
+      (async function () {
+        try {
+          var res = await fetch('AI%20reports/data/coverage.json', { cache: 'no-store' });
+          if (!res.ok) return;
+          var data = await res.json();
+          var issues = Array.isArray(data.issues) ? data.issues.slice() : [];
+          issues = issues.filter(function (i) { return i && /^\d{4}-\d{2}-\d{2}$/.test(i.date || ''); });
+          if (!issues.length) return;
+          issues.sort(function (a, b) { return b.date.localeCompare(a.date); });
+          var latest = issues[0];
+          var meta = {};
+          try {
+            var mr = await fetch('AI%20reports/data/' + encodeURIComponent(latest.date) + '.json', { cache: 'no-store' });
+            if (mr.ok) meta = await mr.json();
+          } catch (e) {}
+          var parts = latest.date.split('-');
+          var href = 'AI%20reports/' + parts[0] + '/' + parts[1] + '/' + latest.date + '.html';
+          var title = latest.title || meta.title || '最新一期';
+          var dateEl = document.getElementById('latestDate');
+          var titleEl = document.getElementById('latestTitle');
+          var linkEl = document.getElementById('latestLink');
+          var readingEl = document.getElementById('latestReading');
+          var summaryEl = document.getElementById('latestSummary');
+          if (dateEl) dateEl.textContent = latest.date;
+          if (titleEl) { titleEl.textContent = title; titleEl.href = href; }
+          if (linkEl) linkEl.href = href;
+          var reading = latest.readingTimeMinutes;
+          if (reading === undefined || reading === null) reading = meta.readingTimeMinutes;
+          var words = latest.wordCount;
+          if (words === undefined || words === null) words = meta.wordCount;
+          var metaText = '预计深读 ' + (reading ? reading + ' 分钟' : '约 30 分钟');
+          if (words) metaText += ' · 正文约 ' + Number(words).toLocaleString('zh-CN') + ' 字';
+          if (readingEl) readingEl.textContent = metaText;
+          var summary = meta.summary || latest.summary || '';
+          if (summary && summaryEl) summaryEl.textContent = summary;
+        } catch (e) {}
+      })();
+    })();
+  </script>
 </body>
 </html>
