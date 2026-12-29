@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>商业楼宇物业管理：每平方米的固定服务费，如何撑起一门薄利生意｜每日一个随机行业洞察</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f1ede4;
+      --paper: #fffdf8;
+      --ink: #1e2630;
+      --muted: #62707a;
+      --line: #d8d0c1;
+      --accent: #0b6b5b;
+      --accent-soft: #e2f1ec;
+      --warm: #a6531b;
+      --warm-soft: #fbebdc;
+      --table: #f7f2e8;
+      --shadow: 0 16px 38px rgba(33, 42, 48, .09);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1619;
+        --paper: #172126;
+        --ink: #e8e4d9;
+        --muted: #a6b5b8;
+        --line: #34464d;
+        --accent: #76d1bd;
+        --accent-soft: #1c3833;
+        --warm: #f0a25c;
+        --warm-soft: #3d2a1d;
+        --table: #1c2a2f;
+        --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(11, 107, 91, .10), transparent 34rem),
+        radial-gradient(circle at 95% 14%, rgba(166, 83, 27, .08), transparent 28rem),
+        var(--bg);
+      color: var(--ink);
+      font: 17px/1.9 "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    a:hover { text-decoration-thickness: 2px; }
+    .skip {
+      position: absolute; left: -9999px; top: 0; z-index: 20;
+      padding: .7rem 1rem; background: var(--ink); color: var(--paper);
+    }
+    .skip:focus { left: 1rem; }
+    .wrap { width: min(900px, 100%); margin: 0 auto; padding: 28px 16px 64px; }
+    .hero {
+      background: var(--paper);
+      border-top: 6px solid var(--accent);
+      border-radius: 18px;
+      padding: clamp(24px, 6vw, 56px);
+      box-shadow: var(--shadow);
+    }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-family: "Noto Serif SC", "Songti SC", "STSong", "Microsoft YaHei", serif;
+      font-size: clamp(2.05rem, 6vw, 3.45rem);
+      line-height: 1.22;
+      letter-spacing: -.02em;
+      text-wrap: balance;
+    }
+    .deck {
+      margin: 1.25rem 0 1.6rem;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.5vw, 1.18rem);
+      line-height: 1.75;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem .75rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .84rem;
+    }
+    .meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .25rem .65rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--table);
+    }
+    .toc {
+      margin: 22px 0 0;
+      padding: 18px 22px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+    .toc strong {
+      display: block;
+      margin-bottom: .45rem;
+      color: var(--muted);
+      font-size: .78rem;
+      letter-spacing: .12em;
+    }
+    .toc ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .25rem 1.5rem;
+      font-size: .93rem;
+    }
+    .toc a { text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    main { display: block; margin-top: 28px; }
+    .section {
+      margin: 0 0 22px;
+      padding: clamp(22px, 5vw, 42px);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+    h2 {
+      display: flex;
+      align-items: baseline;
+      gap: .7rem;
+      margin: 0 0 1.1rem;
+      font-family: "Noto Serif SC", "Songti SC", "STSong", "Microsoft YaHei", serif;
+      font-size: clamp(1.45rem, 3.8vw, 2rem);
+      line-height: 1.35;
+    }
+    h2 .num {
+      flex: none;
+      color: var(--accent);
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: .75em;
+      font-weight: 500;
+      letter-spacing: .04em;
+    }
+    p { margin: 0 0 1rem; }
+    p:last-child { margin-bottom: 0; }
+    .lead { font-size: 1.06rem; }
+    .callout {
+      margin: 1.25rem 0;
+      padding: 1rem 1.2rem;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      background: var(--accent-soft);
+    }
+    .callout p { margin: 0; }
+    .case-question {
+      margin: 1.2rem 0;
+      padding: 1rem 1.15rem;
+      background: var(--warm-soft);
+      border-left: 4px solid var(--warm);
+      border-radius: 0 10px 10px 0;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.08rem;
+    }
+    .steps {
+      counter-reset: step;
+      margin: 1.2rem 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: .7rem;
+    }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: .85rem 1rem .85rem 3.1rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--table);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: .95rem;
+      top: .9rem;
+      width: 1.55rem;
+      height: 1.55rem;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--paper);
+      font: 700 .78rem/1 ui-monospace, Consolas, monospace;
+    }
+    .steps b { color: var(--accent); }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .8rem;
+      margin: 1.2rem 0 1.35rem;
+    }
+    .stat {
+      padding: 1rem;
+      background: var(--table);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .stat strong {
+      display: block;
+      color: var(--accent);
+      font: 700 clamp(1.45rem, 4vw, 1.95rem)/1.15 ui-monospace, Consolas, monospace;
+    }
+    .stat span { display: block; margin-top: .45rem; color: var(--muted); font-size: .8rem; line-height: 1.55; }
+    .table-wrap { margin: 1rem 0 1.25rem; overflow-x: auto; border-radius: 10px; }
+    table {
+      width: 100%;
+      min-width: 640px;
+      border-collapse: collapse;
+      background: var(--table);
+      font-size: .93rem;
+      line-height: 1.65;
+    }
+    caption {
+      caption-side: top;
+      padding: 0 0 .65rem;
+      color: var(--muted);
+      font-size: .84rem;
+      text-align: left;
+    }
+    th, td { padding: .7rem .85rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .table-note { color: var(--muted); font-size: .8rem; line-height: 1.7; }
+    .watch-grid { display: grid; gap: 1rem; }
+    .watch {
+      padding: 1.1rem 1.2rem;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      background: var(--table);
+    }
+    .watch h3 { margin: 0 0 .6rem; font-size: 1.05rem; line-height: 1.5; }
+    .watch dl { margin: 0; display: grid; grid-template-columns: 5.3rem 1fr; gap: .35rem .8rem; font-size: .92rem; }
+    .watch dt { color: var(--muted); font-weight: 700; }
+    .watch dd { margin: 0; }
+    .sources { margin-top: 28px; padding: 22px clamp(22px, 5vw, 42px); background: var(--paper); border: 1px solid var(--line); border-radius: 16px; font-size: .88rem; line-height: 1.8; }
+    .sources h2 { font-size: 1.25rem; margin-bottom: .8rem; }
+    .sources ol { margin: 0; padding-left: 1.25rem; }
+    .sources li { margin: .55rem 0; overflow-wrap: anywhere; }
+    .sources .url { display: block; color: var(--muted); font-size: .78rem; line-height: 1.65; }
+    footer { margin-top: 22px; color: var(--muted); font-size: .8rem; text-align: center; line-height: 1.8; }
+    @media (max-width: 640px) {
+      body { font-size: 16px; line-height: 1.85; }
+      .wrap { padding: 14px 10px 42px; }
+      .hero { border-radius: 12px; }
+      .toc ol, .stat-row { grid-template-columns: 1fr; }
+      .section { border-radius: 12px; }
+      .watch dl { grid-template-columns: 1fr; gap: .1rem; }
+      .watch dd { margin-bottom: .5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      :root { --bg: #fff; --paper: #fff; --ink: #000; --muted: #333; --line: #999; --accent: #000; --accent-soft: #eee; --warm: #000; --warm-soft: #eee; --table: #f6f6f6; --shadow: none; }
+      body { background: #fff; font-size: 11pt; line-height: 1.7; }
+      .wrap { width: auto; max-width: none; padding: 0; }
+      .hero, .toc, .section, .sources { border-radius: 0; box-shadow: none; break-inside: avoid; }
+      .section { padding: 18pt 0; border: 0; }
+      .hero { padding: 0 0 14pt; }
+      .toc { padding: 10pt 0; border-width: 1px 0; }
+      .toc a, a { color: #000; text-decoration: underline; }
+      .skip { display: none; }
+      .stat, .watch, table { break-inside: avoid; }
+      .table-wrap { overflow: visible; }
+      table { min-width: 0; font-size: 9pt; }
+      .sources { padding: 14pt 0; border-width: 1px 0 0; }
+      footer { text-align: left; }
+    }
+  </style>
+<!-- daily-report:2026-12-29:ca68e8603b85e6375e8aa7b4fd869c305340089d88278c013e196ea9d29d4983 -->
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="wrap">
+    <header class="hero">
+      <p class="eyebrow">每日一个随机行业洞察 · 2026-12-29</p>
+      <h1>商业楼宇物业管理：每平方米的固定服务费，如何撑起一门薄利生意</h1>
+      <p class="deck">从一座写字楼的年度服务合同出发，拆解“商业物业管理 + 综合设施管理”的收费、成本与回款机制；再以万物云 2025 年商企业务为真实样本，看续约为何比扩张更关键。</p>
+      <div class="meta" aria-label="文章信息">
+        <span>2026 年 12 月 29 日</span>
+        <span>资料截至 2026-12-29 23:27（北京时间）</span>
+        <span>正文约 2,900 字</span>
+        <span>预计阅读 12 分钟</span>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="页内目录">
+      <strong>本文目录</strong>
+      <ol>
+        <li><a href="#quick">01　1 分钟看懂</a></li>
+        <li><a href="#deal">02　一单生意怎么完成</a></li>
+        <li><a href="#money">03　企业怎么挣钱</a></li>
+        <li><a href="#case">04　拆一个真实案例</a></li>
+        <li><a href="#watch">05　接下来怎么看</a></li>
+        <li><a href="#sources">06　来源与口径</a></li>
+      </ol>
+    </nav>
+
+    <main id="main">
+      <section class="section" id="quick">
+        <h2><span class="num">01</span>1 分钟看懂</h2>
+        <p class="lead">早上 8 点 40 分，一座甲级写字楼的电梯厅开始排队。保洁刚擦完大堂，工程人员巡检空调机组，保安引导访客过闸机，消防系统在后台自检。对租户，这是普通的一天；对业主，这是资产能否稳定出租、设备能否安全运行、服务能否兑现租约的问题。</p>
+        <p>商业楼宇物业管理公司把这套日常运转长期承包下来：向业主收取服务费，组织客服、工程、秩序、保洁、绿化等人员，使楼宇在合同期内持续“可用、可控、可租”。这门生意通常覆盖办公楼、商业综合体、产业园区等非住宅物业，付费方是业主或实际使用人，部分企业租户还会单独购买综合设施管理（IFM）服务。IFM 通俗说，就是把企业不愿自养的行政、工程、安保、环境等非核心事务打包外包。它比传统保洁保安更贴近客户运营，收费常与人员配置、服务频次和项目复杂度挂钩。</p>
+        <div class="callout">
+          <p><strong>一句话理解：</strong>商写物业卖的不是一次性工程，而是合同期内持续交付的现场服务；核心是用可控的人工和分包成本守住续约，并把服务费收回来。</p>
+        </div>
+      </section>
+
+      <section class="section" id="deal">
+        <h2><span class="num">02</span>一单生意怎么完成</h2>
+        <p>先看“谁选谁”。商写楼宇的业主、开发商或受委托的资产管理方，通常通过招标或定向谈判选物业公司；企业租户若有独立办公区，也会另行招标 IFM。中指研究院监测的 2025 年 41.5 万条物业招标信息中，办公物业占 47.46%，是数量最多的业态。市场大，竞争也激烈。</p>
+        <p>中标后，合同会写清服务范围、人员配置、服务标准、收费方式、合同期与调价条件。按照《物业服务收费管理办法》，收费可以采取包干制或酬金制。包干制是业主支付固定服务费，盈余或亏损由物业公司享有或承担；酬金制是物业公司从预收的物业服务资金中按约定提取酬金，其余用于合同约定支出，结余或不足归业主。收费还区分政府指导价和市场调节价，具体适用哪种由省级价格主管部门会同房地产行政主管部门确定，商写项目要看当地规定和合同。物业公司还要明码标价，公示服务内容和收费标准。</p>
+        <ol class="steps">
+          <li><b>接管与爬坡。</b>配齐项目经理、客服、工程、秩序、环境等人员，把保洁、保安、绿化、专项维修等部分环节自营或分包，并采购耗材、能源和设备维保服务。新项目要招聘、盘点设备、磨合流程，成本先发生、服务尚未稳定，行业称之为“爬坡期”。</li>
+          <li><b>按月服务、开票与收款。</b>物业公司按合同金额确认收入，但客户未必同期付款。万物云 2025 年报披露，其贸易应收款项的信用期通常为 1 个月，主要客户可延长至 3 个月；业主或租户延迟缴费、空置增加或经营困难，物业公司就要垫付人工和分包款，并计提坏账。</li>
+          <li><b>续约或退场。</b>合同到期前，业主要评估服务质量与价格，决定是否续约。续约往往比新投标更能决定下一年的利润底盘；对长期亏损的项目，头部公司也会选择主动退出。</li>
+        </ol>
+        <p>整个链条中，业主是付费和决策方，租户是服务体验方和部分场景的实际付费方，物业公司是总承包商和现场协调者，保洁、安保、绿化、维修等分包商是交付者。任何一环出问题，都会反映到续约率、毛利率或现金流上。</p>
+      </section>
+
+      <section class="section" id="money">
+        <h2><span class="num">03</span>企业怎么挣钱</h2>
+        <p>收入端，最大一块是基础物业服务费，通常按“建筑面积 × 合同单价 × 计费月数”计价，合同期内相对稳定；写字楼、商业综合体的单价、出租率、免租期和收缴情况决定实际收入。第二块是综合设施管理或专项服务费，按服务范围、人员规模和频次报价。第三块是增值服务，如装修管理、能源管理、停车和空间运营，更依赖项目和团队能力。中指研究院报告显示，2025 年物业百强企业基础物业服务收入占比 85.15%，增值服务占 12.61%，创新型服务仅占 2.24%。行业总营收约 1.83 万亿元，同比增长 4.06%，大头仍是“人盯现场”的基础服务。</p>
+        <div class="stat-row" aria-label="2025年物业百强企业关键指标">
+          <div class="stat"><strong>53.52%</strong><span>员工成本占总营业成本比重；同比下降 1.19 个百分点，仍是最大成本项。</span></div>
+          <div class="stat"><strong>80.98%</strong><span>百强企业平均营业成本率；同比上升 0.85 个百分点。</span></div>
+          <div class="stat"><strong>87.32%</strong><span>百强企业平均物业费收缴率；项目留存率为 95.69%，同比下降 1.12 个百分点。</span></div>
+        </div>
+        <p>成本端，人工是决定性变量。2025 年百强企业员工成本占总营业成本的 53.52%，较 2024 年下降 1.19 个百分点，仍是最大一项；员工数量均值下降 0.92%，员工成本却增长 2.26%。最低工资、社保缴费基数、用工合规和技能人员占比上升，使“减员”并不自动等于“降本”。此外还有清洁卫生、设备维保、公共能耗、保险、办公等费用。百强企业营业成本率升至 80.98%，毛利率降至 19.02%，行业整体承受“成本刚性、价格难涨”的挤压。</p>
+        <p>利润取决于三个变量：续约价格与服务范围、现场效率、回款。存量合同续签被压价或增加免费服务，收入不一定涨、成本先涨；人员排班、设备巡检、保洁频次和分包管理做得细，毛利就厚一点，而新项目爬坡、空置率上升或服务标准提高会摊薄毛利；利润表上的收入要变成现金，才能支付工资和分包款。2025 年百强企业平均物业费收缴率降至 87.32%，项目留存率 95.69%、同比下降 1.12 个百分点，说明“签下来”和“收回来”之间还有一道窄门。</p>
+        <p>所以，商写物业不是高毛利生意，而是靠长期合同、精细化现场管理和现金回收的薄利生意。规模能摊薄总部和采购成本，但如果新项目毛利率低于存量项目、回款又慢，扩张反而会放大利润和现金流压力。</p>
+      </section>
+
+      <section class="section" id="case">
+        <h2><span class="num">04</span>拆一个真实案例</h2>
+        <p>万物云（02602.HK）2025 年营收 372.72 亿元，同比增长 2.7%，集团毛利率 12.2%，同比下降 0.8 个百分点。这里选取其“商企和城市空间综合服务”中的“物业及设施管理服务”作案例。按年报口径，这块业务包括商业物业服务和综合设施管理：前者聚焦商业物业管理，后者解决企业租户非核心业务流程中的工作场所需求。它不是纯写字楼样本，但覆盖“商业楼宇物业 + 企业设施管理”两个关键环节。</p>
+        <p class="case-question">问题是：这块业务收入增长 7%，为什么毛利只增长约 2%？</p>
+        <div class="table-wrap">
+          <table>
+            <caption>万物云物业及设施管理服务：2024—2025 年</caption>
+            <thead>
+              <tr>
+                <th scope="col">指标</th>
+                <th scope="col" class="num">2024 年（重述）</th>
+                <th scope="col" class="num">2025 年</th>
+                <th scope="col" class="num">变化</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">收入</th><td class="num">99.71 亿元</td><td class="num">106.66 亿元</td><td class="num">+7.0%</td></tr>
+              <tr><th scope="row">毛利</th><td class="num">8.40 亿元</td><td class="num">8.56 亿元</td><td class="num">约 +2.0%</td></tr>
+              <tr><th scope="row">毛利率</th><td class="num">8.4%</td><td class="num">8.0%</td><td class="num">−0.4 个百分点</td></tr>
+              <tr><th scope="row">增量收入</th><td class="num">—</td><td class="num">6.96 亿元</td><td class="num">按未四舍五入数计算</td></tr>
+              <tr><th scope="row">增量毛利</th><td class="num">—</td><td class="num">0.17 亿元</td><td class="num">按未四舍五入数计算</td></tr>
+              <tr><th scope="row">增量毛利率</th><td class="num">—</td><td class="num">约 2.4%</td><td class="num">本文计算</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">注：2024 年为重述数；增量毛利率 = 2025 年相对 2024 年的毛利增量 ÷ 收入增量，不是公司披露指标。表内数字四舍五入，增量按未四舍五入数据计算。数据来源：万物云《2025 年度报告》。</p>
+        <p>从表里可以看到，2025 年这块业务每多收 1 元，只多带来约 0.024 元毛利，而全年平均毛利率是每 1 元收入约 0.08 元毛利。新增长的部分比存量更薄。公司在年报中解释：市场竞争加剧，新承接项目仍处爬坡期，同时关联方业务收缩。数据与解释互相印证：收入还在增长，但增量尚未转化为同比例的毛利。</p>
+        <p>再看存量底盘。万物云旗下万物梁行 2025 年完成续约的合同对应年化饱和收入 48.38 亿元，续约率 90.85%。同年，中指研究院引述数据称，万物梁行参与 1,079 场竞标，中标率 51.8%；万物云年报也披露其传统商业企业市场竞争中标率为 50%，并称失标项目流向多家不同同行。续约率远高于中标率，说明存量合同是利润和现金流的稳定器，增量市场则要逐单争夺。</p>
+        <p>现金流是另一面。万物云 2025 年末贸易应收款项及应收保证金净额 60.04 亿元，减值准备 16.91 亿元，相当于账面原值 76.95 亿元的 22.0%；当年相关减值损失 7.43 亿元。需要说明，这是集团层面数据，不能直接套到商写分部；但年报明确说，贸易应收款主要来自商企和城市空间综合服务及 AIoT、BPaaS 业务，回款风险与这条业务线并不遥远。</p>
+        <p>做一道简单演示：假设某笔 100 元服务费确认收入后最终完全收不回，在其他条件不变、仅靠毛利弥补坏账的情况下，按 8.0% 毛利率，需要新增约 1,250 元收入才能补出 100 元毛利。现实更复杂，这也不是公司预测，但它把薄利生意的要害讲清楚了：毛利率只有几个点时，一次坏账、一次降价或一轮返工，都可能吞掉很多项目的利润。</p>
+        <div class="callout">
+          <p><strong>结论的边界：</strong>案例支持这样一个有限判断：对一家以商业物业和设施管理为主业的头部企业而言，收入增长并不自动带来同比例毛利，存量续约和回款质量比规模增速更值得关注。它不能证明所有商写项目都只有 8% 的毛利，也不能把集团应收账款数据当作该分部的坏账率；不同城市、楼宇等级和合同结构，盈利差异会很大。</p>
+        </div>
+      </section>
+
+      <section class="section" id="watch">
+        <h2><span class="num">05</span>接下来怎么看</h2>
+        <div class="watch-grid">
+          <article class="watch">
+            <h3>第一，看续约率和新签项目的毛利率</h3>
+            <dl>
+              <dt>去哪查</dt><dd>上市公司年报、半年报中的续约率、在管面积、投标中标情况及分部毛利率；中指研究院百强报告可提供行业口径。</dd>
+              <dt>说明什么</dt><dd>若续约率稳定而毛利率下降，要查是新项目爬坡、价格让步还是人工成本上升；若中标率升而毛利率持续走低，要问新项目的回本周期。</dd>
+              <dt>还需证据</dt><dd>新项目的进场时间、人员配置、合同单价与调价条款，以及存量项目续签时的价格变化。</dd>
+            </dl>
+          </article>
+          <article class="watch">
+            <h3>第二，看收缴率和应收款质量</h3>
+            <dl>
+              <dt>去哪查</dt><dd>百强报告公布的平均物业费收缴率；上市公司年报中的贸易应收款、账龄和减值准备。</dd>
+              <dt>说明什么</dt><dd>收缴率下降、减值准备增速快于收入，通常意味着现金回收压力在积累。</dd>
+              <dt>还需证据</dt><dd>经营活动现金流净额、应收款周转情况，以及业主或租户欠费的具体构成。</dd>
+            </dl>
+          </article>
+          <article class="watch">
+            <h3>第三，看人工成本和现场效率</h3>
+            <dl>
+              <dt>去哪查</dt><dd>员工成本占营业成本比重、员工人数和人均成本，以及分包成本变化。</dd>
+              <dt>说明什么</dt><dd>如果员工数量下降而成本率没有改善，说明智能化、排班优化或人员结构调整尚未抵消工资和合规成本上升。</dd>
+              <dt>还需证据</dt><dd>新项目是否仍处低效爬坡期，以及机器人、数字化系统实际替代了多少人工工时。</dd>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section class="sources" id="sources" aria-label="来源与口径">
+        <h2>来源与口径</h2>
+        <ol>
+          <li><strong>国家发展改革委、建设部：</strong>《物业服务收费管理办法》（发改价格〔2003〕1864 号），中国政府网国务院公报，2004 年。<span class="url"><a href="https://www.gov.cn/gongbao/content/2004/content_62896.htm">https://www.gov.cn/gongbao/content/2004/content_62896.htm</a></span></li>
+          <li><strong>中指研究院：</strong>《2026 中国物业服务百强企业研究报告》，2026-04-24。文中 2025 年行业总营收、管理面积、百强企业成本结构、收缴率、办公物业招标占比等均出自该报告；行业总营收为该机构基于全国经济普查数据的测算值。<span class="url"><a href="https://www.cih-index.com/news/2026-04-24/54607981.html">https://www.cih-index.com/news/2026-04-24/54607981.html</a></span></li>
+          <li><strong>万物云：</strong>《2025 年度报告》，2026-04-16，香港交易所披露易。文中万物云及万物梁行的收入、毛利、续约率、中标率、应收账款等数据均出自该报告；2024 年部分数据为重述数。<span class="url"><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0416/2026041601146_c.pdf">https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0416/2026041601146_c.pdf</a></span></li>
+        </ol>
+        <p class="table-note">口径提示：中指研究院的百强企业数据是样本口径，不等于全行业；万物云案例中的“物业及设施管理服务”包含商业物业管理和综合设施管理，不是纯写字楼子样本。文中标注“本文计算”的增量毛利率和坏账演示均为分析用途，不构成投资建议。</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>每日一个随机行业洞察 · 2026-12-29 · 面向没有行业背景的读者，讲清一门生意如何运转。</p>
+    </footer>
+  </div>
+</body>
+</html>
