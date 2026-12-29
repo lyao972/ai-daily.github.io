@@ -1,4 +1,4 @@
-#Requires -Version 7.5
+﻿#Requires -Version 5.1
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
@@ -19,19 +19,24 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $config = Import-PowerShellDataFile (Join-Path $PSScriptRoot 'report-types.psd1')
 if (-not $config.Types.ContainsKey($Type)) { throw "未配置日报类型 $Type。" }
-$dateValue = [DateOnly]::ParseExact($Date, 'yyyy-MM-dd', [cultureinfo]::InvariantCulture)
+$dateValue = [DateTime]::ParseExact($Date, 'yyyy-MM-dd', [cultureinfo]::InvariantCulture)
 $displayDate = $dateValue.ToString('yyyy年MM月dd日', [cultureinfo]::InvariantCulture)
-$gitDirectory = & git -C $root rev-parse --absolute-git-dir
-if ($LASTEXITCODE -ne 0) { throw '无法找到日报仓库的 Git 目录。' }
+$utf8 = [Text.UTF8Encoding]::new($false, $true)
+$oldConsoleEncoding = [Console]::OutputEncoding
+try {
+    [Console]::OutputEncoding = $utf8
+    $gitDirectory = & git -C $root rev-parse --absolute-git-dir
+    if ($LASTEXITCODE -ne 0) { throw '无法找到日报仓库的 Git 目录。' }
+}
+finally { [Console]::OutputEncoding = $oldConsoleEncoding }
 
 $runDirectory = Join-Path $gitDirectory "daily-reports/$Type/$Date"
 New-Item -ItemType Directory -Path $runDirectory -Force | Out-Null
 $receipt = Join-Path $runDirectory 'notification.json'
-$utf8 = [Text.UTF8Encoding]::new($false, $true)
 $lock = [IO.File]::Open((Join-Path $runDirectory 'notification.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
 try {
     if (Test-Path -LiteralPath $receipt) {
-        $previous = Get-Content -LiteralPath $receipt -Raw | ConvertFrom-Json
+        $previous = Get-Content -LiteralPath $receipt -Raw -Encoding UTF8 | ConvertFrom-Json
         if ($previous.state -eq 'Sent') {
             $previous | ConvertTo-Json -Compress
             return
@@ -54,8 +59,8 @@ try {
         $text = "$title｜$displayDate`n本期未能生成。$Reason"
     }
     else {
-        $summary = (Get-Content -LiteralPath (Join-Path $runDirectory 'summary.txt') -Raw).Trim()
-        $edition = Get-Content -LiteralPath (Join-Path $runDirectory 'report.json') -Raw | ConvertFrom-Json
+        $summary = (Get-Content -LiteralPath (Join-Path $runDirectory 'summary.txt') -Raw -Encoding UTF8).Trim()
+        $edition = Get-Content -LiteralPath (Join-Path $runDirectory 'report.json') -Raw -Encoding UTF8 | ConvertFrom-Json
         if ($edition.date -ne $Date -or [string]::IsNullOrWhiteSpace($summary)) { throw 'QQ 摘要或对应的日报 JSON 无效。' }
         $text = "$title｜$displayDate｜约 $($edition.readingTimeMinutes) 分钟深读`n`n$summary"
     }
@@ -65,7 +70,7 @@ try {
     }
 
     if ($Status -eq 'Published') {
-        $verified = Get-Content -LiteralPath (Join-Path $runDirectory 'verified.json') -Raw | ConvertFrom-Json
+        $verified = Get-Content -LiteralPath (Join-Path $runDirectory 'verified.json') -Raw -Encoding UTF8 | ConvertFrom-Json
         if ($verified.status -ne 'Verified' -or $verified.date -ne $Date -or $verified.type -ne $Type) {
             throw '缺少本期线上验证结果。'
         }
@@ -75,19 +80,29 @@ try {
         $text += "`n`n完整版已生成，但网页链接暂不可用。"
     }
 
+    Add-Type -AssemblyName System.Net.Http
     $payload = @{ botId = $bot; targetId = $target; text = $text; format = 'plain' } | ConvertTo-Json -Compress
-    $temporary = Join-Path $runDirectory ([guid]::NewGuid().ToString('N') + '.tmp')
     $outcome = [ordered]@{ state = 'Attempted'; date = $Date; type = $Type; delivery = $Status }
+    $handler = [Net.Http.HttpClientHandler]::new()
+    $handler.AllowAutoRedirect = $false
+    $client = [Net.Http.HttpClient]::new($handler)
+    $client.Timeout = [TimeSpan]::FromSeconds(60)
+    $body = [Net.Http.StringContent]::new($payload, $utf8, 'application/json')
     try {
-        [IO.File]::WriteAllText($temporary, $payload, $utf8)
         [IO.File]::WriteAllText($receipt, ($outcome | ConvertTo-Json -Compress), $utf8)
         try {
-            $response = Invoke-RestMethod -Method Post -Uri ($baseUrl.TrimEnd('/') + '/api/dsh-im/delivery/messages') `
-                -ContentType 'application/json; charset=utf-8' -InFile $temporary -TimeoutSec 60 `
-                -MaximumRedirection 0 -SkipHttpErrorCheck -StatusCodeVariable httpStatus
+            $api = $baseUrl.TrimEnd('/') + '/api/dsh-im/delivery/messages'
+            $httpResponse = $client.PostAsync($api, $body).GetAwaiter().GetResult()
+            try {
+                $httpStatus = [int] $httpResponse.StatusCode
+                $responseText = $httpResponse.Content.ReadAsStringAsync().GetAwaiter().GetResult()
+            }
+            finally { $httpResponse.Dispose() }
         }
         catch { throw 'QQ 投递请求未返回可确认的结果。请在 QQ 检查是否已收到消息。' }
 
+        $response = $null
+        try { $response = $responseText | ConvertFrom-Json } catch {}
         if ($httpStatus -lt 200 -or $httpStatus -ge 300 -or $response.sent -isnot [bool] -or -not $response.sent) {
             $outcome.state = 'Failed'
             $outcome.httpStatus = $httpStatus
@@ -102,7 +117,8 @@ try {
         $result
     }
     finally {
-        if (Test-Path -LiteralPath $temporary) { Remove-Item -LiteralPath $temporary }
+        $body.Dispose()
+        $client.Dispose()
     }
 }
 finally { $lock.Dispose() }

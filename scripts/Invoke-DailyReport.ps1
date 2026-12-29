@@ -1,4 +1,4 @@
-#Requires -Version 7.5
+﻿#Requires -Version 5.1
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
@@ -17,6 +17,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
+$onWindows = $env:OS -eq 'Windows_NT'
 $root = Split-Path -Parent $PSScriptRoot
 $config = Import-PowerShellDataFile (Join-Path $PSScriptRoot 'report-types.psd1')
 if (-not $config.Types.ContainsKey($Type)) { throw "未配置日报类型 $Type。" }
@@ -26,10 +27,11 @@ if ($folder -notmatch '^[\p{L}\p{N}][\p{L}\p{N} _-]*$') { throw '日报目录必
 
 if (-not $Date) {
     if ($Action -eq 'Publish') { throw 'Publish 需要传入 Prepare 返回的 -Date。' }
-    $zone = [TimeZoneInfo]::FindSystemTimeZoneById('Asia/Shanghai')
+    $zoneId = if ($onWindows) { 'China Standard Time' } else { 'Asia/Shanghai' }
+    $zone = [TimeZoneInfo]::FindSystemTimeZoneById($zoneId)
     $Date = [TimeZoneInfo]::ConvertTime([DateTimeOffset]::UtcNow, $zone).ToString('yyyy-MM-dd', [cultureinfo]::InvariantCulture)
 }
-$dateValue = [DateOnly]::ParseExact($Date, 'yyyy-MM-dd', [cultureinfo]::InvariantCulture)
+$dateValue = [DateTime]::ParseExact($Date, 'yyyy-MM-dd', [cultureinfo]::InvariantCulture)
 $datedPath = $dateValue.ToString('yyyy/MM/yyyy-MM-dd', [cultureinfo]::InvariantCulture) + '.html'
 $reportPath = "$folder/$datedPath"
 $dataPath = "$folder/data/$Date.json"
@@ -42,8 +44,18 @@ $subject = "report($($Type)): $Date"
 $gitOptions = @('-c', 'core.quotepath=false')
 $proxy = $null
 $utf8 = [Text.UTF8Encoding]::new($false, $true)
+$jsonParser = $null
+if (-not (Get-Command ConvertFrom-Json).Parameters.ContainsKey('DateKind')) {
+    if ($PSVersionTable.PSEdition -ne 'Desktop') { throw '请使用 Windows PowerShell 5.1 或 PowerShell 7.5+。' }
+    Add-Type -AssemblyName System.Web.Extensions
+    $jsonParser = [System.Web.Script.Serialization.JavaScriptSerializer]::new()
+    $jsonParser.MaxJsonLength = [int]::MaxValue
+    $jsonParser.RecursionLimit = 100
+}
 
 function Invoke-ReportGit([string[]] $Arguments) {
+    # Windows PowerShell represents native stderr as error records even for a successful command.
+    $ErrorActionPreference = 'Continue'
     $output = & git @gitOptions -C $root @Arguments 2>&1
     if ($LASTEXITCODE -ne 0) {
         throw "git $($Arguments[0]) 失败（退出码 $LASTEXITCODE）。$($output -join [Environment]::NewLine)"
@@ -86,15 +98,27 @@ function Read-ReportText([string] $Path) {
 }
 
 function Read-ReportJson([string] $Path) {
-    Read-ReportText $Path | ConvertFrom-Json -AsHashtable -DateKind String
+    $text = Read-ReportText $Path
+    if ($jsonParser) {
+        $jsonParser.DeserializeObject($text)
+    }
+    else {
+        $text | ConvertFrom-Json -AsHashtable -DateKind String
+    }
 }
 
 function Write-ReportFile([string] $Path, [string] $Content) {
-    New-Item -ItemType Directory -Path (Split-Path -Parent $Path) -Force | Out-Null
-    $temporary = Join-Path $runDirectory ([guid]::NewGuid().ToString('N') + '.tmp')
+    $parent = Split-Path -Parent $Path
+    New-Item -ItemType Directory -Path $parent -Force | Out-Null
+    $temporary = Join-Path $parent ('.daily-report-' + [guid]::NewGuid().ToString('N') + '.tmp')
     try {
         [IO.File]::WriteAllText($temporary, $Content, $utf8)
-        [IO.File]::Move($temporary, $Path, $true)
+        if ([IO.File]::Exists($Path)) {
+            [IO.File]::Replace($temporary, $Path, [NullString]::Value)
+        }
+        else {
+            [IO.File]::Move($temporary, $Path)
+        }
     }
     finally {
         if (Test-Path -LiteralPath $temporary) { Remove-Item -LiteralPath $temporary }
@@ -104,8 +128,9 @@ function Write-ReportFile([string] $Path, [string] $Content) {
 function Get-IssueEntries {
     $typeDirectory = Join-Path $root $folder
     if (-not (Test-Path -LiteralPath $typeDirectory)) { return }
+    $typePrefix = $typeDirectory.TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar
     Get-ChildItem -LiteralPath $typeDirectory -File -Recurse -Filter '*.html' | ForEach-Object {
-        $relative = [IO.Path]::GetRelativePath($typeDirectory, $_.FullName).Replace('\', '/')
+        $relative = $_.FullName.Substring($typePrefix.Length).Replace('\', '/')
         if ($relative -match '^(\d{4})/(\d{2})/(\1-\2-\d{2})\.html$') {
             [pscustomobject]@{ Date = $Matches[3]; Path = $relative }
         }
@@ -174,7 +199,7 @@ function New-PublicationFiles([object[]] $Entries) {
     $coverageEntry = Read-ReportJson $draftCoverage
     $summary = Read-ReportText $draftSummary
     foreach ($field in 'date', 'title', 'generatedAt', 'timeWindow', 'readingTimeMinutes', 'wordCount', 'summary', 'sections', 'items', 'sourceCount') {
-        if (-not $metadata.Contains($field) -or $null -eq $metadata[$field]) { throw "日报 JSON 缺少 $field。" }
+        if (-not $metadata.ContainsKey($field) -or $null -eq $metadata[$field]) { throw "日报 JSON 缺少 $field。" }
     }
     if ($metadata.date -ne $Date -or [string]::IsNullOrWhiteSpace($metadata.title) -or
         $metadata.summary -isnot [string] -or [string]::IsNullOrWhiteSpace($metadata.summary) -or
@@ -185,7 +210,7 @@ function New-PublicationFiles([object[]] $Entries) {
     }
     foreach ($item in $metadata.items) {
         foreach ($field in 'title', 'category', 'status', 'summary', 'whyItMatters', 'facts', 'analysis', 'risks', 'watchNext', 'sources') {
-            if (-not $item.Contains($field)) { throw "日报条目缺少 $field。" }
+            if (-not $item.ContainsKey($field)) { throw "日报条目缺少 $field。" }
         }
         foreach ($source in $item.sources) {
             foreach ($field in 'name', 'title', 'url', 'type') {
@@ -200,7 +225,11 @@ function New-PublicationFiles([object[]] $Entries) {
 
     # Use a fixed field order so a retry produces the same page marker.
     $digestInput = $html + "`n" + (Read-ReportText $draftJson) + "`n" + (Read-ReportText $draftCoverage)
-    $version = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($utf8.GetBytes($digestInput))).ToLowerInvariant()
+    $sha256 = [Security.Cryptography.SHA256]::Create()
+    try {
+        $version = [BitConverter]::ToString($sha256.ComputeHash($utf8.GetBytes($digestInput))).Replace('-', '').ToLowerInvariant()
+    }
+    finally { $sha256.Dispose() }
     $marker = "<!-- daily-report:$($Date):$version -->"
     $html = $html -ireplace '</head\s*>', "$marker`n</head>"
 
@@ -220,8 +249,8 @@ function New-PublicationFiles([object[]] $Entries) {
         sourceLinks = $coverageEntry.sourceLinks
         notes = $coverageEntry.notes
     }
-    $coverage.lastUpdated = $metadata.generatedAt
-    $coverage.issues = @($currentCoverage) + @($coverage.issues | Where-Object { $_.date -ne $Date })
+    $coverage['lastUpdated'] = $metadata.generatedAt
+    $coverage['issues'] = @($currentCoverage) + @($coverage.issues | Where-Object { $_.date -ne $Date })
     $indexEntries = @([pscustomobject]@{ Date = $Date; Path = $datedPath }) +
         @($Entries | Where-Object { $_.Date -ne $Date })
 
@@ -252,7 +281,7 @@ function Test-DeployedPages([string] $Marker, [System.Collections.IDictionary] $
                 Uri = $Urls[$page] + '?v=' + [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
                 TimeoutSec = [int] [Math]::Ceiling([Math]::Min(12, $remaining))
                 MaximumRedirection = 0
-                SkipHttpErrorCheck = $true
+                UseBasicParsing = $true
             }
             if ($proxy -and -not ([uri] $request.Uri).IsLoopback) { $request.Proxy = $proxy }
             try {
@@ -273,8 +302,10 @@ function Test-DeployedPages([string] $Marker, [System.Collections.IDictionary] $
 
 $oldTerminalPrompt = $env:GIT_TERMINAL_PROMPT
 $oldInteractive = $env:GCM_INTERACTIVE
+$oldConsoleEncoding = [Console]::OutputEncoding
 $lock = $null
 try {
+    [Console]::OutputEncoding = $utf8
     $env:GIT_TERMINAL_PROMPT = '0'
     $env:GCM_INTERACTIVE = 'never'
     $gitDirectory = Invoke-ReportGit @('rev-parse', '--absolute-git-dir')
@@ -284,7 +315,7 @@ try {
     $stateRoot = Join-Path $gitDirectory 'daily-reports'
     New-Item -ItemType Directory -Path $stateRoot -Force | Out-Null
     $lock = [IO.File]::Open((Join-Path $stateRoot 'publish.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
-    if ($IsWindows -and -not ($env:HTTPS_PROXY -or $env:ALL_PROXY)) {
+    if ($onWindows -and -not ($env:HTTPS_PROXY -or $env:ALL_PROXY)) {
         $remoteUrl = Invoke-ReportGit @('remote', 'get-url', $config.Remote)
         if ($remoteUrl -match '^https://') {
             $explicitProxy = & git -C $root config --get-urlmatch http.proxy $remoteUrl
@@ -333,9 +364,9 @@ try {
             date = $Date
             standard = Join-Path $root $reportType.Standard
             output = $publicationFile
-            previousHtml = if ($previous) { Join-Path $root "$folder/$($previous.Path)" }
-            previousJson = if ($previous) { Join-Path $root "$folder/data/$($previous.Date).json" }
-            coverage = if (Test-Path -LiteralPath (Join-Path $root $coveragePath)) { Join-Path $root $coveragePath }
+            previousHtml = $(if ($previous) { Join-Path $root "$folder/$($previous.Path)" } else { $null })
+            previousJson = $(if ($previous) { Join-Path $root "$folder/data/$($previous.Date).json" } else { $null })
+            coverage = $(if (Test-Path -LiteralPath (Join-Path $root $coveragePath)) { Join-Path $root $coveragePath } else { $null })
             draftHtml = $draftHtml
             draftJson = $draftJson
             draftCoverage = $draftCoverage
@@ -392,4 +423,5 @@ finally {
     if ($lock) { $lock.Dispose() }
     $env:GIT_TERMINAL_PROMPT = $oldTerminalPrompt
     $env:GCM_INTERACTIVE = $oldInteractive
+    [Console]::OutputEncoding = $oldConsoleEncoding
 }
