@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="2026年12月30日 AI 深度日报：Claude Desktop 隐藏设备检测被移除；OpenAI 强 BSD 证明通过独立机器检查；Sand.ai 开源 MAGI-2；中国模型与昇腾供应链；Mistral 沙盒与银企直联安全。">
+  <title>AI 日报｜2026-12-30｜AI 的信任账单：验证、权限与开源供给</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f7fb;
+      --bg-soft: #eef3ff;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --text: #182133;
+      --muted: #5c6b82;
+      --line: #dfe6f0;
+      --accent: #1d4ed8;
+      --accent-2: #0f766e;
+      --warn: #b45309;
+      --danger: #b91c1c;
+      --analysis: #6d28d9;
+      --shadow: 0 14px 34px rgba(20, 32, 56, .08);
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0a0f1d;
+        --bg-soft: #101a31;
+        --card: #101827;
+        --card-2: #0d1524;
+        --text: #e8eef8;
+        --muted: #a8b5c9;
+        --line: #263349;
+        --accent: #8ab4ff;
+        --accent-2: #5eead4;
+        --warn: #fbbf24;
+        --danger: #fca5a5;
+        --analysis: #c4b5fd;
+        --shadow: 0 14px 34px rgba(0, 0, 0, .35);
+      }
+    }
+    html[data-theme="light"] { color-scheme: light; --bg:#f5f7fb; --bg-soft:#eef3ff; --card:#fff; --card-2:#f8fafc; --text:#182133; --muted:#5c6b82; --line:#dfe6f0; --accent:#1d4ed8; --accent-2:#0f766e; --warn:#b45309; --danger:#b91c1c; --analysis:#6d28d9; }
+    html[data-theme="dark"] { color-scheme: dark; --bg:#0a0f1d; --bg-soft:#101a31; --card:#101827; --card-2:#0d1524; --text:#e8eef8; --muted:#a8b5c9; --line:#263349; --accent:#8ab4ff; --accent-2:#5eead4; --warn:#fbbf24; --danger:#fca5a5; --analysis:#c4b5fd; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 15% -10%, var(--bg-soft), transparent 42%), var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.85;
+      font-size: 16px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); z-index: 1000; }
+    .topbar { position: fixed; top: 10px; right: 14px; z-index: 999; display: flex; gap: 8px; }
+    .icon-btn { border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 999px; padding: 7px 12px; font-size: 13px; cursor: pointer; box-shadow: var(--shadow); }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 34px 0 80px; }
+    .hero { border: 1px solid var(--line); background: var(--card); border-radius: 24px; padding: clamp(22px, 4vw, 46px); box-shadow: var(--shadow); }
+    .eyebrow { color: var(--accent); font-weight: 800; letter-spacing: .12em; font-size: 12px; text-transform: uppercase; }
+    h1 { font-size: clamp(28px, 4.4vw, 46px); line-height: 1.22; margin: 12px 0 16px; letter-spacing: -.02em; }
+    .dek { font-size: 18px; color: var(--muted); margin: 0 0 24px; }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 20px 0; }
+    .meta-card { background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+    .meta-card b { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .meta-card span { font-size: 15px; font-weight: 700; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 700; line-height: 1.4; padding: 2px 9px; border-radius: 999px; border: 1px solid transparent; vertical-align: 1px; }
+    .tag.fact { color: #065f46; background: #d1fae5; border-color: #6ee7b7; }
+    .tag.media { color: #854d0e; background: #fef3c7; border-color: #fcd34d; }
+    .tag.unverified { color: #991b1b; background: #fee2e2; border-color: #fca5a5; }
+    .tag.analysis { color: #5b21b6; background: #ede9fe; border-color: #c4b5fd; }
+    html[data-theme="dark"] .tag.fact { color:#6ee7b7; background:#063d31; border-color:#0f766e; }
+    html[data-theme="dark"] .tag.media { color:#fcd34d; background:#3b2a08; border-color:#92400e; }
+    html[data-theme="dark"] .tag.unverified { color:#fca5a5; background:#3b0d0d; border-color:#7f1d1d; }
+    html[data-theme="dark"] .tag.analysis { color:#c4b5fd; background:#2e1065; border-color:#6d28d9; }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) .tag.fact { color:#6ee7b7; background:#063d31; border-color:#0f766e; }
+      html:not([data-theme="light"]) .tag.media { color:#fcd34d; background:#3b2a08; border-color:#92400e; }
+      html:not([data-theme="light"]) .tag.unverified { color:#fca5a5; background:#3b0d0d; border-color:#7f1d1d; }
+      html:not([data-theme="light"]) .tag.analysis { color:#c4b5fd; background:#2e1065; border-color:#6d28d9; }
+    }
+    .layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 26px; margin-top: 26px; align-items: start; }
+    .toc { position: sticky; top: 20px; border: 1px solid var(--line); background: var(--card); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); max-height: calc(100vh - 40px); overflow: auto; }
+    .toc h2 { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin: 0 0 10px; }
+    .toc a { display: block; padding: 5px 0; font-size: 14px; color: var(--text); }
+    .toc a:hover { color: var(--accent); }
+    main { min-width: 0; }
+    section.card { border: 1px solid var(--line); background: var(--card); border-radius: var(--radius); padding: clamp(18px, 3vw, 30px); margin: 0 0 22px; box-shadow: var(--shadow); }
+    h2 { font-size: clamp(22px, 3vw, 30px); line-height: 1.3; margin: 0 0 14px; letter-spacing: -.01em; }
+    h3 { font-size: clamp(19px, 2.4vw, 24px); line-height: 1.4; margin: 6px 0 12px; }
+    h4 { font-size: 16px; margin: 20px 0 8px; color: var(--accent); }
+    p { margin: 0 0 14px; }
+    ul, ol { padding-left: 1.25em; margin: 0 0 14px; }
+    li { margin-bottom: 8px; }
+    .lead { font-size: 17px; }
+    .quick-list li { margin-bottom: 10px; }
+    .factbox { background: var(--card-2); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 14px 16px; margin: 12px 0 18px; }
+    .factbox p { margin-bottom: 8px; }
+    .factbox p:last-child { margin-bottom: 0; }
+    .callout { background: color-mix(in srgb, var(--bg-soft) 70%, transparent); border: 1px dashed var(--line); border-radius: 12px; padding: 13px 15px; margin: 14px 0; }
+    .analysis-box { border-left: 4px solid var(--analysis); background: color-mix(in srgb, var(--analysis) 7%, var(--card)); border-radius: 12px; padding: 14px 16px; margin: 16px 0; }
+    .warn-box { border-left: 4px solid var(--warn); background: color-mix(in srgb, var(--warn) 8%, var(--card)); border-radius: 12px; padding: 14px 16px; margin: 16px 0; }
+    .danger-box { border-left: 4px solid var(--danger); background: color-mix(in srgb, var(--danger) 7%, var(--card)); border-radius: 12px; padding: 14px 16px; margin: 16px 0; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin: 14px 0 18px; }
+    .stat { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; }
+    .stat b { display: block; font-size: 20px; line-height: 1.2; color: var(--accent); }
+    .stat span { font-size: 12px; color: var(--muted); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; margin: 14px 0 18px; }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 14px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+    th { background: var(--card-2); font-size: 12px; color: var(--muted); letter-spacing: .02em; }
+    tr:last-child td { border-bottom: 0; }
+    .small { font-size: 13px; color: var(--muted); }
+    .source-list li { margin-bottom: 9px; word-break: break-word; }
+    .source-list .src-title { color: var(--muted); font-size: 13px; }
+    .back-top { position: fixed; right: 16px; bottom: 18px; z-index: 998; border: 1px solid var(--line); background: var(--card); color: var(--text); width: 42px; height: 42px; border-radius: 50%; cursor: pointer; box-shadow: var(--shadow); display: none; }
+    .back-top.show { display: block; }
+    footer { color: var(--muted); font-size: 13px; margin-top: 28px; line-height: 1.8; }
+    .toc-mobile { display: none; }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { display: none; }
+      .toc-mobile { display: block; margin-bottom: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 12px 14px; }
+      .toc-mobile summary { cursor: pointer; font-weight: 700; }
+      .toc-mobile nav { margin-top: 10px; }
+      .toc-mobile a { display: block; padding: 4px 0; }
+      .topbar { top: 8px; right: 8px; }
+    }
+    @media print {
+      body { background: #fff; color: #111; font-size: 11pt; }
+      #progress, .topbar, .toc, .toc-mobile, .back-top { display: none !important; }
+      .wrap { width: 100%; padding: 0; }
+      .hero, section.card { box-shadow: none; border: 1px solid #bbb; break-inside: avoid; }
+      .layout { display: block; }
+      a { color: #111; text-decoration: underline; }
+      .table-wrap { overflow: visible; }
+      table { min-width: 0; font-size: 9pt; }
+    }
+  </style>
+<!-- daily-report:2026-12-30:d0f0df1cb95f7c3772963788e68f75ab26bc938819e0389906c473a7f49e9edc -->
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<div class="topbar">
+  <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色">浅色/深色</button>
+</div>
+
+<div class="wrap">
+  <header class="hero" id="top">
+    <div class="eyebrow">AI Daily Deep Dive · 2026-12-30</div>
+    <h1>AI 的信任账单：验证、权限与开源供给</h1>
+    <p class="dek">今天的新闻没有单点的“最强模型”，却共同指向同一个问题：当 AI 开始接管代码、设备、资金与科研工作，谁能证明它按约定运行？从强 BSD 证明的独立机器验证，到 Claude Desktop 的隐藏设备检测，再到 MAGI-2 的开源与昇腾供应链，竞争焦点正从能力上限转向可信供给。</p>
+    <div class="meta-grid">
+      <div class="meta-card"><b>本期字数估算</b><span>约 11,950 字（正文中文字符）</span></div>
+      <div class="meta-card"><b>预计深读时长</b><span>约 30–34 分钟</span></div>
+      <div class="meta-card"><b>覆盖时间窗口</b><span>2026-12-29 11:18 — 2026-12-30 06:40</span></div>
+      <div class="meta-card"><b>核对来源数量</b><span>23 个原始/独立来源</span></div>
+    </div>
+    <p class="small">计算口径：正文按约 350–400 字/分钟估算；网址、来源清单、代码、导航和页脚不计入正文字数。本期承接上一期（截至 2026-12-29 11:18），只收录此后首次发布或出现实质进展的事件；已报道事件的新进展标注“此前报道更新”，窗口外的背景内容只作解释。</p>
+    <p><a href="#quick"><strong>→ 3 分钟速览入口</strong></a></p>
+    <div class="legend" aria-label="内容标签说明">
+      <span class="tag fact">官方确认</span>
+      <span class="tag media">媒体报道</span>
+      <span class="tag unverified">待核实/个人说法</span>
+      <span class="tag analysis">编辑分析</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="toc" aria-label="目录">
+      <h2>目录</h2>
+      <nav>
+        <a href="#quick">3 分钟速览</a>
+        <a href="#mainline">今日主线</a>
+        <a href="#headlines">头条深读</a>
+        <a href="#h1">1. Claude Desktop 隐藏检测</a>
+        <a href="#h2">2. 芯片向昇腾集结</a>
+        <a href="#h3">3. MAGI-2 开源</a>
+        <a href="#h4">4. 欧洲的 AI 备胎计划</a>
+        <a href="#h5">5. AI 攻击转向账户与凭证</a>
+        <a href="#tech">论文与技术深读</a>
+        <a href="#products">模型、产品与开源</a>
+        <a href="#industry">产业、资本与政策</a>
+        <a href="#observe">今日观察</a>
+        <a href="#watch">未来 24–72 小时</a>
+        <a href="#reading">延伸阅读</a>
+        <a href="#sources">来源与说明</a>
+      </nav>
+    </aside>
+
+    <main>
+      <details class="toc-mobile">
+        <summary>展开目录</summary>
+        <nav>
+          <a href="#quick">3 分钟速览</a>
+          <a href="#mainline">今日主线</a>
+          <a href="#h1">1. Claude Desktop 隐藏检测</a>
+          <a href="#h2">2. 芯片向昇腾集结</a>
+          <a href="#h3">3. MAGI-2 开源</a>
+          <a href="#h4">4. 欧洲的 AI 备胎计划</a>
+          <a href="#h5">5. AI 攻击转向账户与凭证</a>
+          <a href="#tech">论文与技术深读</a>
+          <a href="#products">模型、产品与开源</a>
+          <a href="#industry">产业、资本与政策</a>
+          <a href="#observe">今日观察</a>
+          <a href="#watch">未来 24–72 小时</a>
+          <a href="#reading">延伸阅读</a>
+          <a href="#sources">来源与说明</a>
+        </nav>
+      </details>
+
+      <section class="card" id="quick">
+        <h2>3 分钟速览</h2>
+        <p class="lead">先看结论：今天没有单一“最强模型”发布，几条看似分散的新闻都指向同一件事——AI 正在从能力竞赛进入“可信供给”阶段：证明要能被独立机器检查，客户端权限要能被解释，供应链要能被替换。以下 6 条均基于已打开核对的来源；个人说法、媒体转述与厂商口径已单独标注。</p>
+        <ol class="quick-list">
+          <li><span class="tag fact">官方确认</span> <strong>Claude Desktop 撤下隐藏设备检测。</strong> Anthropic 承认 12 月 15–27 日对不到 10% 的个人账号运行反欺诈测试，采集设备标识、硬件、安全与网络设置等；公司称未读取聊天与文档，但代码访问范围超出测试所需。测试已关闭、数据在删除、客户端更新将移除相关代码。</li>
+          <li><span class="tag fact">验证进展</span> <strong>OpenAI 强 BSD 证明通过 MIT 88/88 项机器检查（此前报道更新）。</strong> MIT 页面显示 11 项挑战共 88 项检查全部通过，其中 9 项需应用作者的两份补丁；滑铁卢大学页面显示补丁树的模块回放与外部检查器通过，但部分官方 Comparator 与 paranoid 检查仍在运行。验证不等于数学界已接受。</li>
+          <li><span class="tag media">公司发布</span> <strong>Sand.ai 开源旗舰视频模型 MAGI-2。</strong> 开放基础模型权重与推理代码；据量子位，模型 4820 亿参数、每 token 激活约 270 亿，支持 540p/720p 有声视频与多模态参考生成。BF16 主权重约 965GB，官方参考配置为 8 张约 288GB 显存 GPU 生成 540p/25fps 视频。</li>
+          <li><span class="tag media">媒体报道</span> <strong>中国 AI 企业向昇腾集结（此前报道更新）。</strong> 日经中文网 12 月 29 日报道（经 IT之家转述）称，DeepSeek V4.1 Flash 改进版训练环节同时使用英伟达与华为芯片，Kimi K3.2 Flash、MiniMax M4 在推理环节支持昇腾；华为目标 2027 年昇腾出货超过 200 万颗，中芯国际三季度开工率约 97%。DeepSeek/华为尚未确认训练芯片细节。</li>
+          <li><span class="tag media">官方通报/媒体</span> <strong>AI 攻击的焦点转向账户与凭证（此前报道更新）。</strong> 公安部刑侦局通报黑客借 AI 批量扫描企业 OA/ERP、伪造付款指令，多家支付机构银企直联端口被入侵、已有企业资金被盗；Mistral 披露 Vibe 沙盒遭未授权访问，无法确认被复制内容，敦促用户更换密码和 API 密钥。</li>
+          <li><span class="tag media">媒体报道</span> <strong>欧洲企业在给美国闭源模型准备“备胎”。</strong> Business Insider 采访的 6 家企业称，部分工作流迁往 Mistral，并在欧洲数据中心调用 GLM-5.3、Qwen 3.7 等开源权重模型；前沿编码工具仍主要使用美国产品。</li>
+        </ol>
+        <div class="analysis-box">
+          <p><strong><span class="tag analysis">编辑判断</span> 今天的主线不是“AI 更强了”，而是“AI 的信任成本显性化了”。</strong> 验证、权限与供给三条线分别回答三个问题：结论能否被机器复核？客户端和数据能否被信任？算力与模型能否在限制下继续交付？它们未必存在统一因果，但共同决定了 AI 能否从演示走进研发、财务和科研的核心流程。</p>
+        </div>
+      </section>
+
+      <section class="card" id="mainline">
+        <h2>今日主线：从“能做”到“能被证明、被约束、被替换”</h2>
+        <p>如果只按标题看，今天像是几条互不相干的消息：一款模型开源、一所大学更新验证页面、一家公司道歉、几家欧洲企业换供应商。把它们放在同一条时间线，会看到 AI 产业的约束正从模型内部移到系统边界。</p>
+        <p><strong>第一是“验证边界”。</strong> MIT 与滑铁卢大学的页面把 OpenAI 强 BSD 证明从“宣称”推进到可重放的机器检查；但检查的对象是挑战文件中的命题，命题是否准确表达数学主张仍需人工审查。这个细节很重要：AI 可以生成数百万行证明，但“证明正确”“命题忠实”“数学界接受”是三件不同的事。验证基础设施由此从学术辅助工具变成 AI for Science 的瓶颈。</p>
+        <p><strong>第二是“权限边界”。</strong> Claude Desktop 的反欺诈测试、Mistral Vibe 沙盒被入侵、公安部对银企直联的预警，看起来分属隐私、云安全和金融犯罪，但共同点是：当 AI 客户端、沙盒和智能体获得设备信息、代码、文件、支付权限后，攻击面与合规面就从“输出内容”扩展到“行为与凭证”。用户需要的不只是更强的模型，还需要可解释的权限清单、隔离机制和事故披露。</p>
+        <p><strong>第三是“供给边界”。</strong> 日媒关于昇腾的报道、Sand.ai 开源 MAGI-2、欧洲企业转向 Mistral 与中国开源权重模型，分别对应芯片、模型权重与云部署三个层面的可替代性。出口管制与断供担忧让企业计算的另一种成本不再是每 token 价格，而是被单一供应商锁定的风险；开源权重把“能不能换”变成可执行选项。</p>
+        <p>需要强调，以上是编辑视角，不是统一叙事。昇腾出货数字来自媒体与厂商口径，DeepSeek 训练芯片尚无公司确认；MAGI-2 开源不等于免费推理；欧洲样本只有 6 家企业；BSD 验证也不等于克雷研究所改变了评估结论。今天更接近“多条约束同时显形”，而非某个确定趋势已完成。</p>
+      </section>
+
+      <section class="card" id="headlines">
+        <h2>头条深读</h2>
+        <p class="small">五条头条分别对应客户端隐私、算力供应链、开源视频模型、企业 AI 主权与账户安全；每条均给出事实卡片、来龙去脉、机制、影响、证据边界、反方风险与后续观察点。</p>
+      </section>
+
+      <section class="card" id="h1">
+        <h3>1. Claude Desktop 的“Umber Finch”：一次反欺诈测试为何越过隐私边界</h3>
+        <div class="factbox">
+          <p><span class="tag fact">官方确认</span> <strong>事实卡片：</strong> 12 月 29 日，Anthropic 在 Claude 帮助中心确认：Claude Desktop 的一段反欺诈测试已于 2026 年 12 月 15–27 日运行，覆盖使用 Claude Desktop 的不到 10% 的 Free、Pro、Max、Ultra 个人账号；Team、Enterprise、API 账号、终端版 Claude Code、第三方 Claude 安装和 Claude for Government 均未涉及。公司称测试没有读取聊天、文档或用户输入，已关闭测试、开始删除测试数据，并推送移除代码的版本。</p>
+          <p><span class="tag fact">官方确认</span> <strong>采集了什么：</strong> 官方列出的项目包括设备标识（机器 ID、硬件序列号、安全芯片 TPM 公钥，发送前经哈希处理；另有一个应用生成的公钥在存储前哈希）、处理器/内存/显卡/磁盘型号、操作系统版本、磁盘加密与杀毒状态、网络连接类型（包括是否使用 VPN 或代理）、时区/语言/国家、设备是否被远程访问或由单位管理，以及是否安装某些用于伪装设备的工具。</p>
+          <p><span class="tag fact">官方确认</span> <strong>版本与时间：</strong> 稳定渠道版本 20.3155.2、latest 渠道 20.9373.0（或更高）、staggered 渠道 19.39161.8（或更高）已移除相关代码；iOS 与安卓应用也曾包含类似测试代码，相关检测已关闭，移动端将在后续更新中移除。该测试未在 Claude Cowork 等场景运行。</p>
+          <p><span class="tag media">媒体报道</span> <strong>争议从何而来：</strong> The Verge 称，该隐藏模块被命名为“Umber Finch”，由中国开发者 WildVariable 发现；其分析称模块执行了 153 项本地系统查询、生成包含 136 个数据字段的报告，被批评为“间谍软件”。The Verge 明确标注这些数字来自开发者与公开文档，Anthropic 则称“文件存在”不代表检查运行或数据被收集。IT之家对官方说明做了中文转述。</p>
+        </div>
+        <p><strong>来龙去脉：</strong> Claude Desktop 已从聊天窗口扩展为能连接本地文件、调用工具的工作台。Anthropic 称近几个月账号滥用激增：批量注册虚假账号并转售给被封禁用户或不在支持地区的用户。反欺诈需要判断“设备是否属于真实个人”，设备指纹、代理检测、企业管理状态因此进入采集范围。问题不在反欺诈本身，而在于代码在用户不知情时部署，且公司事后承认其“比测试所需更宽”，可能访问到实际并未收集的数据。</p>
+        <p><strong>技术与机制：</strong> 设备指纹把多个低敏感信号组合成高区分度标识：哈希后的机器 ID、硬件序列号或 TPM 公钥可辅助识别重复设备；操作系统、安全软件、加密状态、VPN/代理、时区与语言、是否被远程管理，则勾勒设备的运行环境。对反滥用团队，这些信息能提高批量账号识别率；但组合后的画像仍可能具有较高识别性，而普通用户很难仅凭隐私政策判断一款能读取本地文件的客户端在做什么。</p>
+        <p><strong>影响对象：</strong> 个人用户应升级到已移除代码的版本，并注意“工作设备 + 个人账号”也可能被纳入测试。对企业，这触及 BYOD（自带设备办公）与影子 AI：员工在工作电脑登录个人 AI 账号，可能绕过终端管理；采购桌面 AI 助手时应要求权限清单、数据流向、可关闭遥测与第三方审计。对竞争者，本地优先、可验证构建与“默认不采集”是差异化卖点。</p>
+        <p><span class="tag fact">证据边界</span> 官方已确认测试的运行时段、覆盖范围、数据类型、未读取聊天与文档，以及代码范围超出测试需要；但“153 项查询、136 个字段”来自开发者分析与媒体转述，官方未逐项确认；数据是否彻底删除、是否存在未披露采集，外部无法独立验证。Anthropic 称相关代码不能控制设备，这属于公司声明而非独立审计结果。</p>
+        <p><strong>反方与风险：</strong> 最强的反方观点是：账号滥用和账号转售是真实黑产，平台在极小比例账号上做反欺诈测试，且没有读取用户内容、数据发送前已哈希，不能在缺乏证据时将其等同于“监控”。这个反驳在“目的正当性”上有力，但无法回答两个问题：为什么代码要覆盖超出测试需要的范围？为什么在部署前不告知？反过来，若用户因噎废食完全否定反滥用，平台被黑产利用的成本又会转嫁给所有用户。更现实的平衡是最小化采集、明示目的、可撤回授权、缩短保留期，并接受外部审计。</p>
+        <p><strong>接下来看什么：</strong> 一是 Anthropic 是否发布独立审计、权限清单或代码透明度报告；二是监管机构是否问询，以及 iOS/安卓更新是否按期移除相关代码；三是企业客户是否把“客户端遥测政策”写入采购条件。</p>
+        <p class="small"><strong>来源：</strong> <a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" target="_blank" rel="noopener noreferrer">Anthropic Claude 帮助中心</a>、<a href="https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner" target="_blank" rel="noopener noreferrer">The Verge</a>、<a href="https://www.ithome.com/1/049/283.htm" target="_blank" rel="noopener noreferrer">IT之家</a>、<a href="https://www.qbitai.com/2026/12/520049.html" target="_blank" rel="noopener noreferrer">量子位</a></p>
+      </section>
+
+      <section class="card" id="h2">
+        <h3>2. 从推理走向训练：中国 AI 向昇腾集结，产能成为下一个硬约束</h3>
+        <div class="factbox">
+          <p><span class="tag media">媒体报道</span> <strong>事实卡片：</strong> 据《日经中文网》12 月 29 日报道（IT之家转述），DeepSeek 等中国 AI 企业正围绕华为半导体深化合作，通过技术共享等方式“抱团”以应对美国管制。报道称，DeepSeek 于 12 月 14 日发布的旗舰模型 V4.1 Flash 改进版，在训练环节同时使用英伟达和华为芯片；此前华为芯片主要用于该模型的推理环节。DeepSeek 还在 12 月 1 日公开了使用昇腾提升推理效率的软件，以降低其他企业适配昇腾的难度。</p>
+          <p><span class="tag media">媒体报道</span> <strong>更多模型：</strong> 月之暗面 Kimi K3.2 Flash、MiniMax M4 也宣布在推理环节支持或借助昇腾提升效率（各自公开信息，部分尚无完整技术披露）。</p>
+          <p><span class="tag fact">官方口径/媒体转述</span> <strong>产能与份额：</strong> 华为副董事长兼轮值董事长徐直军 12 月 11 日表示，2026 年昇腾出货量已突破 100 万颗，并计划在五年内增至 10 倍；路透社报道称，华为力争 2027 年出货量超过 200 万颗，达到 2026 年的两倍以上。IT之家援引 IDC 数据称，2026 年上半年华为在中国数据中心 AI 芯片市场的出货量份额为 28%，接近英伟达的 34%。报道还称，昇腾由中芯国际等企业代工，订单集中之下，中芯国际 2026 年三季度工厂开工率达到 97%。</p>
+        </div>
+        <p><strong>来龙去脉：</strong> 上一期我们已报道日经关于 DeepSeek 将昇腾用于训练环节的消息；今天新增的信息是更完整的生态拼图：不只是 DeepSeek 一家，月之暗面、MiniMax 也在推理或效率优化上支持昇腾；同时出现了出货量、目标、市场份额与代工厂开工率等量化线索。美国《2026 年出口管制现代化法案》预计于 2027 年 1 月 1 日自动成法，其执行重点从“卖什么芯片”延伸到流向追踪与盟友设备管制，这既提高了中国获取先进芯片的难度，也把“国产替代能否接住训练需求”推到前台。</p>
+        <p><strong>技术与商业机制：</strong> 国产 AI 芯片的落地通常从推理开始，因为推理对数值精度和集群通信的要求相对可控；训练更考验芯片互联、内存容量与带宽、编译器与算子库、框架适配、集群稳定性与故障恢复。DeepSeek 开源推理优化软件，本质是降低其他模型企业的迁移成本，让“模型—芯片”协同从单点项目变成生态能力。若 V4.1 Flash 改进版确实在训练中使用昇腾，其意义不在“完全替代英伟达”，而在于证明国产芯片能在真实大规模训练中承担一部分计算，模型公司也能据此议价并分散供应风险。</p>
+        <p><strong>影响对象：</strong> 短期内，多芯片训练增加调优与维护成本，但降低单一供应中断风险；华为与中芯国际获得订单与产能利用率，但先进制程设备与良率限制不会因需求旺盛自动消失；英伟达在中国数据中心市场份额承压，但 IDC 口径是出货量，不能直接换算成收入或性能；云厂商与客户可能获得更低价国产推理选项，但需重估精度、延迟与工具链。中期胜负取决于“芯片—模型—云服务”能否形成稳定闭环。</p>
+        <p><span class="tag media">证据边界</span> 日经报道依赖供应链与知情人士信息，DeepSeek/华为尚未公开确认 V4.1 Flash 改进版的训练芯片配置；100 万颗、200 万颗与“五年十倍”是华为高管或路透转述的目标口径，不是经审计的交付数据；IDC 的 28% 与 34% 是出货量份额，不等于性能或收入份额；中芯国际 97% 的开工率是整个代工厂的产能利用率，不能等同于“全部为昇腾服务”。</p>
+        <p><strong>反方与风险：</strong> 最强反方是“高端训练仍绕不开英伟达和先进制程”：国产芯片在互联带宽、软件生态与大规模稳定性上仍有差距，97% 的产能利用率也可能意味着扩产瓶颈；若“抱团”变成低水平重复建设，反而放大资本开支与库存风险。反过来，若管制持续加码，替代速度也可能快于预期。</p>
+        <p><strong>接下来看什么：</strong> 一看 DeepSeek、华为、月之暗面、MiniMax 是否发布官方训练报告或技术白皮书；二看 2027 年昇腾出货目标与中芯国际先进制程扩产、良率进展；三看美国出口管制法案的实施细则与中方反制；四看下一代中国模型是否把“国产芯片训练”常态化，而不是个案。</p>
+        <p class="small"><strong>来源：</strong> <a href="https://www.ithome.com/1/049/101.htm" target="_blank" rel="noopener noreferrer">IT之家</a></p>
+      </section>
+
+      <section class="card" id="h3">
+        <h3>3. MAGI-2 开源：视频模型的“研发平权”，以及 965GB 的冷酷成本</h3>
+        <div class="factbox">
+          <p><span class="tag media">公司发布/媒体</span> <strong>事实卡片：</strong> 2026 年 12 月 29 日，专注视频生成基础模型的 Sand.ai 开源旗舰视频生成模型 MAGI-2，开放基础模型权重及推理代码。据量子位报道，MAGI-2 于 11 月 25 日正式发布，拥有 4820 亿参数，采用单流 Transformer 与混合专家（MoE）架构，每个 token 激活约 270 亿参数；预训练数据约 4 万亿 token；支持文生视频、首帧图生视频，以及以图片、视频、音频为素材的参考生成；可直接输出 540P 或 720P 有声视频，支持 25fps 与 12.5fps。</p>
+          <p><span class="tag fact">官方仓库</span> <strong>工程口径：</strong> GitHub 仓库简介将 MAGI-2 描述为“开放权重的音视频生成模型”（T2V、I2V、R2V）的推理代码。量子位称推理代码以纯 PyTorch 和 FlashAttention 实现，部署还需加载 Qwen3.5-27B 文本编码器、Wan2.2 VAE 视频编解码器和 εar-VAE 音频编解码器；BF16 主模型权重约 965GB，参考配置生成 540P/25fps 有声视频需要 8 张约 288GB 显存 GPU，单卡峰值显存约 210GB。官方文档提到两个阶段的模型均未做步数蒸馏，高清视频基础流程需约 100 步初始去噪加 5 步精修。</p>
+          <p><span class="tag media">公司生态口径</span> <strong>适配与排名：</strong> 量子位称开源首日获沐曦、摩尔线程、vLLM、SGLang、LightX2V、硅基流动、fal 等多家社区和伙伴适配；报道引用 MAGI-2 发布时在 Artificial Analysis 图生视频带音频盲测榜的 Elo 成绩（1165）与平均 Elo（1150.3）。这些是发布时点数据，并非本期独立评测。</p>
+        </div>
+        <p><strong>来龙去脉：</strong> 2026 年下半年，AI 视频生成进入新一轮模型换代：字节 Seedance、Sand.ai MAGI-2、阿里 HappyWan、快手可灵 4.5 Preview 等密集发布。开源阵营此前已有腾讯混元视频、阿里 Wan、MiniMax H3 与 MAGI-2 Preview（114B 参数），但具备第一梯队综合能力的完整旗舰权重仍稀缺。MAGI-2 从 114B Preview 扩展到 482B 正式版并开放权重和推理代码，使外部团队不必从头训练，就能在接近前沿的底座上研究加速、压缩与垂直微调。</p>
+        <p><strong>技术与机制：</strong> 视频生成的计算瓶颈有两层。第一层是序列长度：数百帧画面、参考图和音频 token 放进同一条序列后，注意力计算与显存读写成本迅速上升；第二层是 MoE 的通信：传统专家并行中，每个 token 被路由到不同设备上的专家，专家越多、跨设备传输越大。Sand.ai 采用“多头潜空间混合专家”（Multi-Head Latent MoE）：把每个 token 的内部表征拆成多个相对独立的“头”，每个头有自己的路由器和专家池，设备预先分配，从而在增加专家的同时控制跨节点通信。开源之后，社区可以沿着三条路线继续降成本：量化专家权重、把 100 步去噪蒸馏到数步，以及针对国产芯片、不同显存容量与推理框架做算子与并行优化。</p>
+        <p><strong>影响对象：</strong> 对研究者，开源旗舰权重让验证新加速方法不再以重训模型为前提；对创业公司，省掉预训练不等于省掉推理成本——965GB 权重与 8 张高显存 GPU 仍是高门槛，竞争转到量化、蒸馏与系统优化；对硬件与云厂商，谁能把模型跑得更快、更省显存，谁就获得与开源生态绑定的机会；对内容生态，生成成本下降会放大版权与深伪风险，今天的 AI 同人电影下架事件正说明“生成能力”与“权利清算”需同步推进。</p>
+        <p><span class="tag media">证据边界</span> 参数、显存、分辨率与参考配置来自公司发布信息与量子位报道；GitHub 仓库可确认项目定位，但本期未逐行审阅推理代码与许可证；Artificial Analysis 的 Elo 是特定盲测时点结果，不能等同于所有场景质量；“十余家伙伴适配”属生态口径，实际吞吐仍需第三方复现。</p>
+        <p><strong>反方与风险：</strong> 最强反方是“开源权重不等于开源成本”：965GB 权重、8 张高显存 GPU 与工程化部署会把多数中小企业挡在门外，真正受益的可能是芯片厂商与云平台。闭源模型可能继续在画质、时长与合规工作流上领先；量化与蒸馏若处理不当会带来音画退化，开源还会降低恶意生成与侵权门槛。</p>
+        <p><strong>接下来看什么：</strong> 一看社区在 GitHub 与 Hugging Face 上的复现、量化与蒸馏结果；二看 vLLM、SGLang、国产 GPU 的实际吞吐与单卡成本；三看正式许可证与商用条款；四看 Artificial Analysis 等第三方盲测的后续更新；五看版权方与平台对 AI 视频的授权、下架与溯源规则。</p>
+        <p class="small"><strong>来源：</strong> <a href="https://www.qbitai.com/2026/12/520025.html" target="_blank" rel="noopener noreferrer">量子位</a>、<a href="https://github.com/SandAI-org/MAGI-2" target="_blank" rel="noopener noreferrer">GitHub · SandAI-org</a>、<a href="https://www.ithome.com/1/049/416.htm" target="_blank" rel="noopener noreferrer">IT之家</a></p>
+      </section>
+
+      <section class="card" id="h4">
+        <h3>4. 欧洲企业的 AI“备胎计划”：美国闭源模型不再是唯一选项</h3>
+        <div class="factbox">
+          <p><span class="tag media">媒体报道</span> <strong>事实卡片：</strong> 12 月 29 日 Business Insider 报道（IT之家转述），在美国政府于 2026 年夏天以国家安全为由限制外国公民访问 Anthropic 的 Fable 5 与 Mythos 5（担心模型安全护栏被绕过）之后，Anthropic 一度暂停所有用户访问这两款模型。该事件让部分欧洲企业重新评估对美国闭源 AI 供应商的依赖，并把部分工作流迁往法国 Mistral 以及中国开源权重模型。报道采访了 6 家企业的管理者。</p>
+          <p><span class="tag media">媒体报道</span> <strong>受访企业的做法：</strong> Radyant 把工作负载从 Claude Haiku 迁至 Mistral Small 4，核心业务经欧洲数据中心调用中国开源权重模型 GLM-5.3；Qualy 把轻量任务迁往 Mistral 并重构依赖 Gemini 的搜索功能；Factor10 面向客户的 AI 功能全部在 Mistral 上运行，开发仍用 Claude、Codex；DigiQuip、BaseFortify、Klarx 也把客户支持、摘要或文档提取任务迁往 Mistral 或欧洲云上的 GLM-5.3，但仍保留美国模型用于高要求任务。</p>
+        </div>
+        <p><strong>来龙去脉：</strong> 过去两年，欧洲关于“数字主权”的讨论多集中在云与数据本地化；AI 模型的跨境访问限制把风险具象化：企业核心工作流可能因为出口管制、合规审查或供应商所在国政策而一夜中断。Mistral 一直强调开源权重和客户对基础设施的控制权；“欧洲本土模型 + 中国开源权重模型 + 欧洲本地数据中心”的组合，则是在性能、成本与可控性之间寻找折中。这与今天另一条消息形成呼应：MAGI-2 开源让“拥有权重”成为可能，而欧洲企业正在把这种可能性变成采购选项。</p>
+        <p><strong>技术与商业机制：</strong> 闭源 API 的优势是能力与维护省心，缺点是依赖供应商条款、地域限制与价格；开源权重的优势是可审计、可在自有或本地云部署、可切换，缺点是 GPU、推理优化、安全合规与团队成本由企业承担。多数受访企业并非“全面换掉美国模型”，而是按任务分层：摘要、文档抽取、搜索等可替代流程用 Mistral 或开源模型；代码智能体与前沿推理仍保留 Claude/OpenAI。这种分层把模型供应商从战略伙伴变成可组合组件，也迫使厂商在可移植性、数据驻留与本地合规上竞争。</p>
+        <p><strong>影响对象：</strong> 对 Mistral，这是从“欧洲替代品”走向企业默认选项的机会，但需要证明更大规模与更多任务的稳定性；对中国开源模型（GLM、Qwen 等），欧洲托管与本地化服务打开了新渠道，但仍要面对地缘政治审查与数据治理争议；对美国厂商，失去的往往不是全部业务，而是“默认入口”和价格锚点；对企业 IT，多模型路由与可移植抽象层会成为标准架构。</p>
+        <p><span class="tag media">证据边界</span> Business Insider 的样本只有 6 家企业，属于受访者自述，不能代表欧洲整体；报道细节来自媒体转述，Anthropic 未在该报道中逐条回应；多数欧洲开发者仍在用 Claude Code、Cursor、Copilot 等美国工具，因此不能把这条消息解读为“美国模型在欧洲失势”。</p>
+        <p><strong>反方与风险：</strong> 最强反方是“成本与能力仍决定一切”：企业可能因安全焦虑迁移，但若 Mistral 或开源模型的性能、稳定性和工具链无法满足业务，迁回美国模型会很快发生；自托管的总成本常被低估，尤其是模型更新、GPU 供应与安全漏洞修复；多供应商还会增加合同、合规与运维复杂度。反过来，如果跨境访问限制长期化，或客户把“可退出性”写入采购要求，多元供应会从备选变成硬条件。</p>
+        <p><strong>接下来看什么：</strong> 一看是否有更多欧洲企业公开披露迁移比例；二看 Mistral 与欧洲云厂商能否给出可核对的 SLA、合规认证和本地模型路线；三看美国对 Fable/Mythos 等模型访问限制是否调整；四看 Anthropic/OpenAI 是否推出数据驻留与可移植性方案；五看欧盟/各国主权云与 AI 采购政策。</p>
+        <p class="small"><strong>来源：</strong> <a href="https://www.ithome.com/1/049/389.htm" target="_blank" rel="noopener noreferrer">IT之家</a></p>
+      </section>
+
+      <section class="card" id="h5">
+        <h3>5. 从 Mistral 沙盒到银企直联：AI 攻击的战场转向账户、凭证与资金流</h3>
+        <div class="factbox">
+          <p><span class="tag media">媒体报道</span> <strong>Mistral Vibe 沙盒事件：</strong> IT之家 12 月 29 日报道，Mistral 近日披露有身份不明的第三方未经授权访问了其 Vibe 沙盒环境，可能导致部分用户的源代码、上传文件及 AI 对话记录面临泄露风险。公司称攻击在数小时内得到控制，受影响的沙盒已关闭，并从 12 月 24 日起向受影响客户发送安全通知；事件仅影响攻击发生时处于活动状态的沙盒。Mistral 表示无法准确知道每个沙盒中存储了哪些数据，也无法确定攻击者实际复制了哪些内容；可能涉及的包括 GitHub 代码仓库中的源代码、上传至 Vibe 的文件、Vibe 会话内容与历史，以及用户在交互中提供的敏感信息。公司建议用户更换或撤销可能受影响的密码与 API 密钥、检查账户活动、警惕冒充 Mistral 的邮件。</p>
+          <p><span class="tag fact">官方通报</span> <strong>公安部刑侦局预警：</strong> IT之家 12 月 29 日转述公安部刑侦局官方微信文章：近日有网络黑客借助 AI 攻击全球金融系统，多家支付机构的银企直联业务端口遭到入侵，已有企业账户资金被盗。黑客利用 AI 工具批量扫描企业 OA、ERP 系统，查找漏洞、获取控制权限、伪造付款指令、盗窃资金；犯罪分子往往在周末、节假日、夜间作案，受害单位发现和报案不及时，资金拦截追缴难度大。公安机关提示企事业单位排查风险；一旦发现异常划款或怀疑被入侵，应立即断开相关网络通道、拔下认证工具，联系银行停用相关证书和直联通道、核查在途交易并申请止付，同时第一时间拨打 110 报警，切勿关机断电、重启重装，要保留完整操作日志。</p>
+          <p><span class="tag media">厂商口径</span> <strong>360 的应对叙事：</strong> 12 月 29 日，360 集团就近期银企直联系统遭 AI 攻击事件举行媒体说明会。周鸿祎称“AI 全自动攻击时代已经到来，传统安全防御体系正在失效”，并提出“以模治模、以智能体防御智能体”，推出漏洞挖掘智能体“图龙锋”、自动化攻防平台“破阵子”和自动防御体系“仪天阵”。360 称，仅一个 AI 攻击平台的任务就涉及 700 多个企业域名，部分任务从侦察到完成出款通道验证仅需约 12 小时。该文由 360 提供、量子位授权转载，数据与观点均为厂商口径。</p>
+        </div>
+        <p><strong>来龙去脉：</strong> 上一期报道了中国 50 多家第三方支付机构在圣诞周遭遇 AI 辅助攻击、以及新加坡等国点名 ARTEX 等智能体攻击框架；今天的进展是官方预警与事件范围扩展：公安部刑侦局把“银企直联”列为高风险入口，Mistral 则把风险从企业自建系统扩展到提供 AI 编程/沙盒服务的第三方平台。当 AI 工具能读取代码、保存对话与文件、生成并执行代码，攻击面就不只是模型输出，而是平台上的数据、密钥与身份。</p>
+        <p><strong>技术与商业机制：</strong> 这类攻击通常遵循“侦察—漏洞利用—提权与横向移动—伪造指令—资金转移”的链条，AI 把批量扫描、脚本生成、流程分析与指令构造自动化，降低对资深攻击者的依赖。防御若仍依赖人工研判，窗口只剩小时甚至分钟级；但自动化并非万能，多因素认证、网络分段、最小权限、端口治理、付款复核与日志留存仍是前提。对平台而言，沙盒隔离、密钥隔离与事件响应速度直接决定客户信任。</p>
+        <p><strong>影响对象：</strong> 企业客户采购 AI 编程/沙盒平台时，需要把“沙盒隔离”“源代码与对话数据隔离”“密钥轮换与审计”写入合同；银行与支付机构需重新审视银企直联的证书、IP 白名单、交易限额与异常检测；安全厂商将迎来需求，但效果需第三方评测；AI 辅助攻击的归因、责任与报告义务仍不清晰。</p>
+        <p><span class="tag media">证据边界</span> Mistral 未公布受影响用户数量、具体被复制内容与攻击者身份，事件仍在调查；公安机关通报是安全提示，未给出具体案件数、损失金额或完整涉案名单；360 的“700 多个企业域名”“12 小时”为厂商口径，未给出可复核数据；韩国国情院的报告是前景评估，不是已发生事件的统计。AI 在这些事件中的具体作用、归因与责任仍待官方调查。</p>
+        <p><strong>反方与风险：</strong> 最强反方是“不要把所有攻击都归因于 AI”：传统钓鱼、弱密码与未打补丁同样能导致资金被盗，安全厂商借用叙事也可能扭曲采购；反过来，只买“AI 安全”而不修复基础安全，损失仍会发生；若平台把代码、密钥和对话放在同一沙盒，第三方泄露会成为系统性风险。</p>
+        <p><strong>接下来看什么：</strong> 一看 Mistral 事件的调查结果、受影响规模与监管动作；二看中国警方/银行是否披露更多案件进展与拦截金额；三看支付机构与 ERP 厂商的补丁、MFA 与限额措施；四看 360、奇安信等安全产品的第三方测试与客户案例；五看韩国 NIS 对“自主黑客 AI”的后续跟踪。</p>
+        <p class="small"><strong>来源：</strong> <a href="https://www.ithome.com/1/049/346.htm" target="_blank" rel="noopener noreferrer">IT之家</a>、<a href="https://www.ithome.com/1/049/169.htm" target="_blank" rel="noopener noreferrer">IT之家</a>、<a href="https://www.qbitai.com/2026/12/520070.html" target="_blank" rel="noopener noreferrer">量子位（360 授权转载）</a>、<a href="https://www.ithome.com/1/049/156.htm" target="_blank" rel="noopener noreferrer">IT之家</a></p>
+      </section>
+
+      <section class="card" id="tech">
+        <h2>论文与技术深读：88/88 通过之后，OpenAI 强 BSD 证明的独立验证走到哪一步（此前报道更新）</h2>
+        <p><span class="tag fact">事实与状态</span> 12 月 27 日 07:10 UTC，OpenAI 在 GitHub 的 openai/math 仓库公开 8 篇手稿及 Lean 4 形式化证明，宣称证明了数域上阿贝尔簇与有理数域上椭圆曲线的强 BSD 猜想，以及椭圆曲线黎曼假设、Sato–Tate 等程分布、指定 p-主 Tate–Shafarevich 群的实现、Kato 主猜想等结果。仓库把它们写成 11 个 Comparator 挑战，使用 Lean v4.34.1 与同版本 Mathlib，公理限于 propext、Classical.choice、Quot.sound。上一期报道时验证尚在运行；今天的更新是：独立检查已到“关键检查通过，但部分复核仍在收尾”的阶段。</p>
+        <p><span class="tag fact">MIT 页面</span> <strong>Andrew Sutherland 的检查（页面更新于 2026-12-29 06:46 UTC）：</strong> 11 项挑战共 88 项检查全部通过（每项挑战 8 项检查，exit code 0）。其中 2 项（MonodromyIndependence、EllipticCurveRiemannHypothesis）在 OpenAI 发表提交 0364b3e06d1c 上通过；其余 9 项是在该提交加上 OpenAI 作者的两份补丁后通过。补丁只修改解证明文件，不修改挑战文件，合计修改六个解文件，增加 31 行、删除 12 行，挑战文件与挑战导出哈希未变。作者早期在未打补丁的提交上，Lean 内核在 1.5TB 内存机器上运行 5.5 小时、内存升至约 1.46TB 后仍被保护机制中止——这是“该机器上未能完成检查”，不是拒绝。补丁后，Comparator 耗时约 1 小时 11 分至 3 小时 17 分、峰值内存 10–14GB；paranoid 内核耗时约 1 小时 20 分至 4 小时 07 分。所有检查都在与构建机隔离的检查机上重新执行。</p>
+        <p><span class="tag fact">滑铁卢页面</span> <strong>Michael Rubinstein 的独立检查（页面状态时间 2026-12-29 22:31 UTC）：</strong> 在未打补丁的发表提交上，18,108 个模块全部编译通过，11/11 条证明的公理检查干净，11/11 组挑战/解导出对通过 con-ron --compare 与 con-leche --compare（v4.37.1），3/6 个组合内核通过，2/11 个官方 Comparator 通过，18,085/18,108 个模块回放通过、0 个拒绝。另一个“两补丁树”上，18,108/18,108 个模块回放全部通过，con-ron、con-leche、nanoda 各 10/10 通过；完整 Comparator（9/10）、leanchecker-paranoid（2/10）和组合内核（3/6）仍在运行。两所大学采用不同机器、检查器组合与进度口径，结论正在收敛：主要检查已经通过，但“所有官方检查完成”还需时间。</p>
+        <p><strong>技术机制：</strong> Lean 是交互式定理证明器，数学定义、定理与证明被写成可由内核逐步检查的形式语言。一次可信检查通常包括：用 Comparator 对比挑战命题与解证明中定理的陈述完全一致；确认证明只依赖允许的公理；再把导出的全部声明交给多个独立内核重放。多个内核的意义在于分散工具链 bug 的风险——Lean 自带内核、paranoid 内核、nanoda、con-leche、con-ron 各自独立实现，关键是它们同时接受。两所大学都强调，检查的是 OpenAI 挑战文件中的命题；这些命题是否准确表达 scope 文档与论文声称的数学对象，是另一个需要人工审查的问题。</p>
+        <p><strong>为什么重要：</strong> 如果最终形式化结果与人工审查都通过，这将是 AI 参与解决顶级数学问题的重要案例，也把 AI for Science 从“提出猜想”推进到“可机器验证的证明”。更现实的产业意义是验证基础设施：约 1.8 万个模块、357 万行证明代码（两所大学的统计口径略有差异）需要大规模计算与工程协作；若流程可复用，它同样适用于芯片设计、编译器、密码协议与关键软件验证。AI 生成证明的成本下降，并不意味着“验证”变得廉价，反而可能让验证成为新的稀缺环节。</p>
+        <p><span class="tag media">证据边界</span> 第一，形式化检查通过不等于数学界接受：命题的定义是否忠实、证明是否具有数学解释、同行评审是否认可，都还需要时间；第二，验证对象包含作者提供的两份补丁，虽然挑战文件未改，但“发表提交”和“最终被检查的代码树”并不完全相同；第三，滑铁卢大学的完整 Comparator 与 paranoid 检查仍在运行，页面状态会继续更新；第四，目前没有证据表明 Lean 内核或公理体系存在被利用的漏洞，也没有证据表明这些证明改变了克雷数学研究所对千禧年难题的正式评估。</p>
+        <p><strong>反方与风险：</strong> “AI 证明了 BSD”是最容易传播、也最容易过度简化的标题。即使形式化检查全部通过，若挑战命题没有准确表达数学家公认的 BSD 表述，结论仍会落空；反之，命题准确、证明无误，也需要人类数学家理解其结构。补丁依赖作者、检查成本高企、人工命题审查缺位，都是落地障碍。</p>
+        <p><strong>接下来看什么：</strong> 一看滑铁卢页面剩余 Comparator、paranoid 与组合内核检查是否完成；二看 OpenAI 是否把两份补丁合并回仓库并更新说明；三看数学家社区与克雷研究所的正式评审；四看是否出现第三方独立重写挑战命题的验证；五看形式化验证工具链是否能把这套流程产品化。</p>
+        <p class="small"><strong>来源：</strong> <a href="https://math.mit.edu/~drew/full-bsd/" target="_blank" rel="noopener noreferrer">MIT · Andrew Sutherland</a>、<a href="https://www.math.uwaterloo.ca/~mrubinst/openai_bsd/" target="_blank" rel="noopener noreferrer">University of Waterloo · Michael Rubinstein</a></p>
+      </section>
+
+      <section class="card" id="products">
+        <h2>模型、产品与开源动态</h2>
+        <p class="small">下表只列 12 月 29 日至 30 日早间可核实的更新；已在头条展开的内容只做简短标注。厂商口径与媒体报道已分别标明。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>名称/机构</th><th>类型</th><th>更新内容</th><th>可用性/价格/许可</th><th>值得关注的原因</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>MAGI-2</strong><br>Sand.ai</td><td>开源视频生成模型</td><td>开放基础模型权重与推理代码；据量子位，4820 亿参数、MoE、每 token 激活约 270 亿，支持 540p/720p 有声视频与多模态参考生成。</td><td>GitHub 开源；许可以仓库为准。</td><td>旗舰视频模型开放权重；但 965GB 权重与 8 卡参考配置意味着推理成本仍高（头条 3 展开）。</td></tr>
+              <tr><td><strong>Codex Cloud 的 iPhone/iPad 预览</strong><br>OpenAI</td><td>AI 编程/云端开发</td><td>在云端任务中描述应用，Codex 在浏览器中给出可实时交互的 iPhone/iPad 预览；用户可在手机上继续修改，无需先配置 Xcode。</td><td>ChatGPT Plus/Pro/Business 且拥有 Codex Cloud 权限；环境需先在桌面端或网页端创建并发布；VM 状态默认最长保留 7 天；不支持 Android 与 Apple Watch 预览。</td><td>AI 编程入口从 IDE 推向手机；但原生应用的构建、签名与真机安装仍需 Mac 与 Xcode，打开预览链接也不会安装应用。</td></tr>
+              <tr><td><strong>Claude Desktop 移除反欺诈测试</strong><br>Anthropic</td><td>客户端/隐私</td><td>关闭 12 月 15–27 日的反欺诈测试，删除已收集数据，推送移除“Umber Finch”相关代码的更新。</td><td>稳定版 20.3155.2；latest ≥20.9373.0；staggered ≥19.39161.8；iOS/安卓后续更新移除。</td><td>桌面 AI 客户端的权限边界与透明度成为焦点（头条 1 展开）。</td></tr>
+              <tr><td><strong>AI 全自动防御体系</strong><br>360</td><td>安全产品</td><td>推出漏洞挖掘智能体“图龙锋”、自动化攻防平台“破阵子”、自动防御体系“仪天阵”；称一个 AI 攻击平台任务涉及 700+ 企业域名、部分任务约 12 小时完成从侦察到出款通道验证。</td><td>企业安全方案；价格未披露；内容为厂商提供、量子位授权转载。</td><td>安全厂商以“智能体对智能体”叙事卡位，但效果与数据需第三方验证（头条 5 展开）。</td></tr>
+              <tr><td><strong>个人 AI 助手“小元”</strong><br>腾讯</td><td>个人智能体</td><td>12 月 25 日上架 App Store（iPhone/iPad 免费）；12 月 29 日上架小米、华为、vivo 等安卓商店，目前需邀请码。支持一句话点外卖、叫车、订餐厅、订票、会议/待办，屏幕共享与浏览器代操作；下单、拨号等需用户确认，仅在授权后使用通讯录、相册、日历、健康等数据。</td><td>免费下载；安卓邀请制。</td><td>大厂个人智能体竞争升温（字节“小豆”已于 11 月邀测），AI 助手从聊天转向实际事务执行；权限与确认机制是观察重点。</td></tr>
+              <tr><td><strong>PlayStation 隐私政策与 AI 训练</strong><br>Sony/PlayStation</td><td>平台/用户数据</td><td>The Verge 报道称，Sony 更新后的隐私政策允许其使用个人信息开发和训练“人工智能与机器学习模型”，政策变更自 2026 年 9 月 29 日生效；通知于 12 月 26 日前后发给用户，报道称索尼可能已用自动收集的账号数据训练 AI 数月。</td><td>面向 PlayStation 用户；The Verge 单一媒体报道，官方细节以政策原文为准。</td><td>消费平台把用户数据用于 AI 训练的知情同意与监管风险成为新议题。</td></tr>
+              <tr><td><strong>人形机器人盈利预期</strong><br>小鹏汽车</td><td>机器人/战略</td><td>TechCrunch 独家采访：小鹏创始人兼 CEO 何小鹏预计，公司人形机器人业务将在三到四年内比汽车业务更赚钱。</td><td>管理层预测，尚无财务数据或量产订单支撑。</td><td>车企把人形机器人视为第二增长曲线；需观察量产、成本、订单与安全合规能否兑现。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>横向看，AI 助手正从“回答问题的界面”变成“执行事务的入口”。</strong> 腾讯“小元”把点外卖、叫车、订票、会议与浏览器代操作放进手机 App；OpenAI 把 Codex Cloud 的预览能力推到 iPhone/iPad；Claude Desktop 的争议则提醒，入口越靠近本地文件、设备与支付，权限治理越不能缺位。产品差异化越来越取决于“能完成什么任务、需要确认什么、数据留在哪里”。</p>
+        <p><strong>视频模型的开源竞争，正把成本压力从训练转向推理与治理。</strong> MAGI-2 的权重与参考配置说明，开源并不自动带来低价：量化、蒸馏、国产芯片适配和推理框架优化才是主战场。同日一则 AI 制作的《鬼灭之刃》同人电影在 YouTube/X 因版权投诉下架（B站仍可播放），说明低成本高质量生成会更快撞上版权与内容治理边界。</p>
+        <p class="small"><strong>来源：</strong> <a href="https://www.qbitai.com/2026/12/520025.html" target="_blank" rel="noopener noreferrer">量子位</a>、<a href="https://github.com/SandAI-org/MAGI-2" target="_blank" rel="noopener noreferrer">GitHub · SandAI-org</a>、<a href="https://help.openai.com/en/articles/20001545-using-codex-cloud" target="_blank" rel="noopener noreferrer">OpenAI Help Center</a>、<a href="https://www.qbitai.com/2026/12/520014.html" target="_blank" rel="noopener noreferrer">量子位</a>、<a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" target="_blank" rel="noopener noreferrer">Anthropic Claude 帮助中心</a>、<a href="https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner" target="_blank" rel="noopener noreferrer">The Verge</a>、<a href="https://www.ithome.com/1/049/283.htm" target="_blank" rel="noopener noreferrer">IT之家</a>、<a href="https://www.qbitai.com/2026/12/520070.html" target="_blank" rel="noopener noreferrer">量子位（360 授权转载）</a>、<a href="https://www.ithome.com/1/049/362.htm" target="_blank" rel="noopener noreferrer">IT之家</a>、<a href="https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training" target="_blank" rel="noopener noreferrer">The Verge</a>、<a href="https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/" target="_blank" rel="noopener noreferrer">TechCrunch</a></p>
+      </section>
+
+      <section class="card" id="industry">
+        <h2>产业、资本与政策</h2>
+        <p><strong>车企押注人形机器人。</strong> TechCrunch 12 月 29 日（美国时间）独家采访小鹏汽车 CEO 何小鹏，何小鹏预计公司人形机器人业务将在三到四年内创造比汽车业务更高的利润。样本意义在于，车企拥有制造、供应链与销售渠道，可能把人形机器人视为第二增长曲线；但截至目前这是管理层预测，没有披露量产时间表、订单或财务模型，投资者应以实际交付与毛利数据为准。如果车企把汽车产线的成本控制迁移到机器人，供应链玩家（关节、减速器、传感器、电池）可能受益；反方则是人形机器人的商业化路径仍不清晰，通用性与安全性尚未经过大规模验证。</p>
+        <p><strong>市场情绪的另一面：AI 更便宜，也更贵。</strong> TechCrunch 另一篇分析汇总了投资人与创业者的 2027 年判断：使用侧（推理/调用）会继续变便宜，建设侧（算力、数据中心、模型训练）会更昂贵，基础设施可能进一步整合，前沿实验室的定价权承压。该文属于前瞻观点而非既成事实，需结合实际价格与订单验证。</p>
+        <p><strong>政策时间表临近。</strong> The Verge 12 月 29 日发布美国新一届国会科技政策前瞻：民主党在 2026 年中期选举中同时赢得两院多数，2027 年 1 月 3 日就职后将有机会推进科技与 AI 立法；竞选议题包括问责、可负担性、AI 数据中心推高电价与科技巨头影响力。这意味着联邦层面的隐私、竞争、数据中心能源与安全立法可能进入议程；但法案文本、两党妥协与总统否决仍是变量。</p>
+        <p><strong>就业与版权的两条社会回声。</strong> 英国最大招聘公司 Reed 的 CEO 詹姆斯·里德称 AI 正“吞噬”大量岗位，Reed 平台毕业生岗位广告四年间从 18 万降至 4 万、降幅近八成，编程与数据录入受冲击最明显；但 IT之家指出，该 80% 是 Reed 自家平台的广告数据，不能等同全国毕业生空缺总量。同日，一部耗时约 5 天、用可灵 4.5、Claude、Suno 等工具制作的 103 分钟《鬼灭之刃》AI 同人电影在 YouTube/X 被版权方投诉下架（B站仍有播放），把生成式 AI 的版权与授权问题再次推上台面。两件事共同提示：AI 的生产力提升若没有配套的再培训、社会保障与版权清算机制，社会摩擦会以就业和版权争议的形式出现。</p>
+        <p class="small"><strong>来源：</strong> <a href="https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/" target="_blank" rel="noopener noreferrer">TechCrunch</a>、<a href="https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/" target="_blank" rel="noopener noreferrer">TechCrunch</a>、<a href="https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers" target="_blank" rel="noopener noreferrer">The Verge</a>、<a href="https://www.ithome.com/1/049/359.htm" target="_blank" rel="noopener noreferrer">IT之家</a>、<a href="https://www.ithome.com/1/049/416.htm" target="_blank" rel="noopener noreferrer">IT之家</a></p>
+      </section>
+
+      <section class="card" id="observe">
+        <h2>今日观察：三条可检验的判断</h2>
+        <div class="analysis-box">
+          <p><span class="tag analysis">编辑分析</span> <strong>判断一：“可验证性”正在成为 AI 产品的分发门槛，而不只是合规成本。</strong> 从 BSD 证明必须经过多内核复核，到 Claude Desktop 必须解释自己采集了什么，再到企业采购 AI 编程平台时要问数据隔离与密钥轮换，买方关注点正从“效果好不好”扩展到“我能否相信、能否审计、能否退出”。这对头部厂商是成本，但对能提供透明权限、可验证构建与本地部署的厂商是差异化壁垒。反方在于：安全事件在任何软件行业都存在，过度强调信任可能导致“安全剧场”；部分指控仅来自媒体与个人，尚无监管认定。要推翻这一判断，需要看到企业客户并不为透明度付费，或透明产品无法证明其有效性。</p>
+          <p><span class="tag analysis">编辑分析</span> <strong>判断二：算力与模型的地缘分叉会继续加速，但“国产替代已经完成”被高估。</strong> 昇腾出货目标、中芯国际高开工率、DeepSeek/Kimi/MiniMax 的适配，以及欧洲企业对 Mistral 与中国开源模型的兴趣，共同指向供给多元化。但高端训练和前沿能力仍高度依赖英伟达与先进制程，IDC 的份额是出货量而非性能，97% 的开工率既可能是需求旺盛，也可能是产能瓶颈；欧洲只有 6 家企业受访，不能代表整体。更可检验的信号是：下一代中国旗舰模型是否公开披露大规模国产芯片训练，以及华为能否兑现 2027 年 200 万颗目标。</p>
+          <p><span class="tag analysis">编辑分析</span> <strong>判断三：开源视频模型的竞争，会从“谁能训练”转向“谁能把推理成本打下来”。</strong> MAGI-2 把第一梯队权重重到 965GB，既降低研发起点，也把门槛集中到显存、通信、量化与蒸馏；真正的赢家可能是能把模型跑得最便宜的芯片厂商、推理平台与系统团队。反方是：开源模型可能在质量与工作流上长期落后闭源，权重许可与商用限制也需核对；若推理优化不能显著降本，开源就只是“大公司的技术展示”。观察点是第三方复现、量化后的质量/延迟曲线与 API 价格变化。</p>
+        </div>
+        <p>把三条判断放在一起：今天的 AI 行业不是处在某个单点突破的前夜，而是在为“大规模进入核心流程”补基础设施——证明、权限、供应链、版权与社会接受度。短期内，榜单和参数仍会吸引注意力；中期看，谁能以可审计方式交付稳定结果，谁才更可能穿越周期。</p>
+      </section>
+
+      <section class="card" id="watch">
+        <h2>未来 24–72 小时看什么</h2>
+        <ul>
+          <li><strong>12 月 30 日（已确认/进行中）：</strong> 摩尔线程 2026 MUSA 开发者大会继续举行（此前已预告 12 月 29–30 日），关注 MTT S6000、T1000 等新品的规格、价格、软件栈与客户订单；公司此前提示新品尚未形成销售收入。</li>
+          <li><strong>12 月 31 日（预计/待官方）：</strong> 十四届全国人大常委会第二十六次会议预计结束，关注人工智能法草案一审的更多官方信息；具体表决与公布以官方为准。</li>
+          <li><strong>2027 年 1 月 1 日（预计生效）：</strong> 美国《2026 年出口管制现代化法案》预计自动成法，关注实施细则、中国反制与企业合规指引。</li>
+          <li><strong>2027 年 1 月 3 日（已确认）：</strong> 美国新一届国会就职，AI、数据中心能源与科技监管立法可能进入议程（The Verge 前瞻，属于媒体分析）。</li>
+          <li><strong>2027 年 1 月 4 日（法院期限）：</strong> 苹果诉 OpenAI 商业秘密案中被告移交 15 个搜索词相关文件的截止日。</li>
+          <li><strong>持续观察：</strong> MIT/滑铁卢大学 BSD 验证页剩余检查；Mistral Vibe 事件调查与客户披露；DeepSeek/华为是否确认昇腾用于训练；MAGI-2 社区复现、量化与国产芯片适配数据。</li>
+        </ul>
+      </section>
+
+      <section class="card" id="reading">
+        <h2>延伸阅读</h2>
+        <ol>
+          <li><a href="https://math.mit.edu/~drew/full-bsd/" target="_blank" rel="noopener noreferrer">MIT Andrew Sutherland：OpenAI BSD 证明的 Lean 验证文件与逐项结果</a>——最适合核对 88 项检查、作者补丁与内存问题的完整说明。</li>
+          <li><a href="https://www.math.uwaterloo.ca/~mrubinst/openai_bsd/" target="_blank" rel="noopener noreferrer">滑铁卢大学 Michael Rubinstein：强 BSD 证明的独立检查</a>——可看到不同工具链、内核组合与实时进度口径。</li>
+          <li><a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" target="_blank" rel="noopener noreferrer">Anthropic：移除 Claude 中的反欺诈测试</a>——官方对测试范围、采集字段、版本与 FAQ 的完整说明。</li>
+          <li><a href="https://www.qbitai.com/2026/12/520025.html" target="_blank" rel="noopener noreferrer">量子位：Sand.ai 开源 MAGI-2 的技术与成本拆解</a>——适合理解 MoE、显存、量化与蒸馏的系统约束。</li>
+          <li><a href="https://www.ithome.com/1/049/169.htm" target="_blank" rel="noopener noreferrer">IT之家：公安部刑侦局银企直联 AI 攻击预警全文</a>——企业财务与技术团队可直接对照执行的处置步骤。</li>
+        </ol>
+      </section>
+
+      <section class="card" id="sources">
+        <h2>来源与说明</h2>
+        <p class="small">本期共核对 23 个来源，覆盖官方公告、大学独立验证页面、官方仓库、监管/警方转述与媒体报道。来源类型用于区分证据强度；部分外文报道经中文媒体转述，且部分页面只能核对可见内容，已在相应条目注明“媒体报道/厂商口径/个人说法”。</p>
+        <ol class="source-list">
+          <li><span class="src-title">Anthropic Claude 帮助中心｜Removing a fraud prevention test from Claude</span><br><a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" target="_blank" rel="noopener noreferrer">https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude</a></li>
+          <li><span class="src-title">The Verge｜Anthropic removes Claude feature that silently scanned your devices</span><br><a href="https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner" target="_blank" rel="noopener noreferrer">https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner</a></li>
+          <li><span class="src-title">IT之家｜Anthropic 承认 Claude Desktop 反欺诈检测测试：仅涉及不到 10% 个人账号，正在删除已收集数据</span><br><a href="https://www.ithome.com/1/049/283.htm" target="_blank" rel="noopener noreferrer">https://www.ithome.com/1/049/283.htm</a></li>
+          <li><span class="src-title">量子位｜A社无底线！白嫖完开源工具转头就封作者，AlphaFold2作者还质疑Claude会泄密</span><br><a href="https://www.qbitai.com/2026/12/520049.html" target="_blank" rel="noopener noreferrer">https://www.qbitai.com/2026/12/520049.html</a></li>
+          <li><span class="src-title">MIT · Andrew Sutherland｜Verification files for Lean proofs of the Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields and related results</span><br><a href="https://math.mit.edu/~drew/full-bsd/" target="_blank" rel="noopener noreferrer">https://math.mit.edu/~drew/full-bsd/</a></li>
+          <li><span class="src-title">University of Waterloo · Michael Rubinstein｜OpenAI's proof of the strong Birch and Swinnerton-Dyer conjecture</span><br><a href="https://www.math.uwaterloo.ca/~mrubinst/openai_bsd/" target="_blank" rel="noopener noreferrer">https://www.math.uwaterloo.ca/~mrubinst/openai_bsd/</a></li>
+          <li><span class="src-title">量子位｜视频模型新源神来了！Sand.ai开源MAGI-2，放出全套代码权重</span><br><a href="https://www.qbitai.com/2026/12/520025.html" target="_blank" rel="noopener noreferrer">https://www.qbitai.com/2026/12/520025.html</a></li>
+          <li><span class="src-title">GitHub · SandAI-org｜MAGI-2：Inference code for MAGI-2, an open-weight audio-video generation model (T2V, I2V, R2V)</span><br><a href="https://github.com/SandAI-org/MAGI-2" target="_blank" rel="noopener noreferrer">https://github.com/SandAI-org/MAGI-2</a></li>
+          <li><span class="src-title">IT之家｜日媒称中国 AI 向华为半导体集结：昇腾代工厂开工率达 97%，明年出货目标超 200 万颗</span><br><a href="https://www.ithome.com/1/049/101.htm" target="_blank" rel="noopener noreferrer">https://www.ithome.com/1/049/101.htm</a></li>
+          <li><span class="src-title">IT之家｜美国 AI 随时可能断供，多家欧洲企业转向 Mistral 及中国开源模型</span><br><a href="https://www.ithome.com/1/049/389.htm" target="_blank" rel="noopener noreferrer">https://www.ithome.com/1/049/389.htm</a></li>
+          <li><span class="src-title">IT之家｜Mistral 坦言无法确认遭黑客复制走的具体数据内容，敦促用户速换密码及 API 密钥</span><br><a href="https://www.ithome.com/1/049/346.htm" target="_blank" rel="noopener noreferrer">https://www.ithome.com/1/049/346.htm</a></li>
+          <li><span class="src-title">IT之家｜公安部刑侦局：银企直联遭 AI 攻击，请企事业单位立即排查安全风险</span><br><a href="https://www.ithome.com/1/049/169.htm" target="_blank" rel="noopener noreferrer">https://www.ithome.com/1/049/169.htm</a></li>
+          <li><span class="src-title">量子位（360 授权转载）｜周鸿祎：智能体将成未来网络攻防主体，360推出AI全自动防御体系</span><br><a href="https://www.qbitai.com/2026/12/520070.html" target="_blank" rel="noopener noreferrer">https://www.qbitai.com/2026/12/520070.html</a></li>
+          <li><span class="src-title">IT之家｜韩国国家情报院预计 2027 年自主黑客 AI 将扩散，家用电器都会成为目标</span><br><a href="https://www.ithome.com/1/049/156.htm" target="_blank" rel="noopener noreferrer">https://www.ithome.com/1/049/156.htm</a></li>
+          <li><span class="src-title">OpenAI Help Center｜Using Codex Cloud</span><br><a href="https://help.openai.com/en/articles/20001545-using-codex-cloud" target="_blank" rel="noopener noreferrer">https://help.openai.com/en/articles/20001545-using-codex-cloud</a></li>
+          <li><span class="src-title">量子位｜用iPhone直接开发App，OpenAI新功能把Mac省了</span><br><a href="https://www.qbitai.com/2026/12/520014.html" target="_blank" rel="noopener noreferrer">https://www.qbitai.com/2026/12/520014.html</a></li>
+          <li><span class="src-title">IT之家｜腾讯推出个人 AI 助手“小元”：一句话点外卖、叫车、订餐厅，已上架苹果 App Store 及安卓应用商店</span><br><a href="https://www.ithome.com/1/049/362.htm" target="_blank" rel="noopener noreferrer">https://www.ithome.com/1/049/362.htm</a></li>
+          <li><span class="src-title">The Verge｜PlayStation has been training AI on your personal data for months</span><br><a href="https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training" target="_blank" rel="noopener noreferrer">https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training</a></li>
+          <li><span class="src-title">The Verge｜A guide to Congress’ big plans for Big Tech</span><br><a href="https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers" target="_blank" rel="noopener noreferrer">https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers</a></li>
+          <li><span class="src-title">TechCrunch｜XPeng CEO says humanoid robots could become more profitable than its cars</span><br><a href="https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/" target="_blank" rel="noopener noreferrer">https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/</a></li>
+          <li><span class="src-title">TechCrunch｜AI will get cheaper to use, and pricier to build, in 2027</span><br><a href="https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/" target="_blank" rel="noopener noreferrer">https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/</a></li>
+          <li><span class="src-title">IT之家｜英国最大招聘公司掌门人：AI 正“吞噬”就业岗位，毕业生岗位四年暴跌近八成</span><br><a href="https://www.ithome.com/1/049/359.htm" target="_blank" rel="noopener noreferrer">https://www.ithome.com/1/049/359.htm</a></li>
+          <li><span class="src-title">IT之家｜狂揽数百万播放量：UP 主耗时 5 天用 AI 打造 103 分钟《鬼灭之刃》电影，最终还是撞上版权红线</span><br><a href="https://www.ithome.com/1/049/416.htm" target="_blank" rel="noopener noreferrer">https://www.ithome.com/1/049/416.htm</a></li>
+        </ol>
+        <p class="small"><strong>方法说明：</strong>本期以 2026-12-29 11:18 至 2026-12-30 06:40（北京时间）为覆盖窗口；对上一期已报道事件，仅在有实质进展时单列并标注“此前报道更新”；对窗口外或 48–72 小时内的背景，仅在解释所需处使用并标明来源属性。所有链接均在生成前打开核对；部分页面受地区限制、反爬或登录墙影响，只能核对可见内容。本文不构成投资建议。</p>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <p>生成时间：2026-12-30 06:40（北京时间）｜覆盖窗口：2026-12-29 11:18 — 2026-12-30 06:40｜来源数量：23｜阅读时长估算：约 30–34 分钟（按正文约 350–400 字/分钟计算，网址、来源清单、代码、导航与页脚不计入正文）。</p>
+    <p>内容可能存在遗漏或更新，以原始来源为准。涉及诉讼、监管草案、媒体报道、个人说法与厂商自测的内容，请以正式文本、法院认定、官方调查或独立评测为准。</p>
+  </footer>
+</div>
+
+<button class="back-top" id="backTop" type="button" aria-label="回到顶部">↑</button>
+<script>
+(function () {
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem('ai-daily-theme'); } catch (e) {}
+  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  var btn = document.getElementById('themeBtn');
+  if (btn) btn.addEventListener('click', function () {
+    var dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('ai-daily-theme', next); } catch (e) {}
+  });
+  var bar = document.getElementById('progress');
+  var back = document.getElementById('backTop');
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    if (bar) bar.style.width = p.toFixed(2) + '%';
+    if (back) back.classList.toggle('show', h.scrollTop > 600);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+  if (back) back.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+})();
+</script>
+</body>
+</html>
