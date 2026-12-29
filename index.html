@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="AI 深度日报：每天用 30 分钟读透 AI 行业最重要的进展——模型、产品、开源、论文、算力、资本、监管与安全。">
-  <title>AI 深度日报 · 每日 AI 行业深读</title>
+  <meta name="description" content="AI 深度日报与财经日报的最新一期及往期归档。">
+  <title>日报总览 · AI 与财经</title>
   <script>
     (function () {
       try {
@@ -106,235 +106,176 @@
       font-family: inherit;
     }
     .navlinks a:hover, #themeBtn:hover { color: var(--text); background: var(--card); border-color: var(--line); text-decoration: none; }
-    .hero { padding: clamp(26px, 5vw, 54px) 4px clamp(22px, 4vw, 38px); }
-    .eyebrow { color: var(--accent); font-weight: 800; letter-spacing: .14em; font-size: 12px; text-transform: uppercase; }
-    h1 { margin: 12px 0 16px; font-size: clamp(34px, 5.6vw, 58px); line-height: 1.14; letter-spacing: -.02em; max-width: 19ch; }
-    h1 .grad { background: linear-gradient(120deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .lead { margin: 0; max-width: 780px; color: var(--muted); font-size: clamp(16px, 1.7vw, 18px); }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .hero { padding: clamp(28px, 6vw, 64px) 4px clamp(28px, 4vw, 42px); }
+    h1 { margin: 0 0 12px; font-size: clamp(36px, 6vw, 60px); line-height: 1.14; letter-spacing: -.02em; }
+    .lead { margin: 0; color: var(--muted); font-size: clamp(16px, 1.7vw, 18px); }
+    .reports { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2.5vw, 24px); }
+    .report {
+      --series-accent: var(--accent);
+      display: flex; flex-direction: column; gap: 22px;
+      border: 1px solid var(--line); border-top: 4px solid var(--series-accent);
+      border-radius: var(--radius); background: var(--card);
+      padding: clamp(20px, 3vw, 32px); box-shadow: var(--shadow);
+      overflow-wrap: anywhere;
+    }
+    .report.finance { --series-accent: var(--accent-2); }
+    .report h2 { margin: 0 0 6px; font-size: clamp(22px, 3vw, 30px); line-height: 1.3; }
+    .report p { margin: 0; color: var(--muted); }
+    .edition { padding-top: 17px; border-top: 1px solid var(--line); }
+    .edition-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; font-size: 13.5px; }
+    .edition-meta time { color: var(--series-accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .edition h3 { margin: 8px 0 6px; font-size: 18px; line-height: 1.45; }
+    .edition .summary { font-size: 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 15px; border: 1px solid var(--line);
-      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 9px 15px; border: 1px solid var(--line); border-radius: 10px;
+      color: var(--text); font-weight: 700; font-size: 14px;
     }
-    .btn:hover { text-decoration: none; transform: translateY(-1px); }
-    .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-color: transparent; box-shadow: 0 10px 24px var(--accent-soft); }
-    html[data-theme="dark"] .btn.primary { color: #071018; }
-    @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .btn.primary { color: #071018; } }
-    .btn.ghost { background: var(--card); color: var(--text); }
-    .btn.small { padding: 9px 15px; font-size: 14px; border-radius: 10px; }
-    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--line); }
-    .stat b { display: block; font-size: clamp(20px, 2.6vw, 26px); line-height: 1.25; }
-    .stat span { color: var(--muted); font-size: 13.5px; }
-    section { margin-top: clamp(34px, 6vw, 56px); }
-    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
-    h2 { margin: 0; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.3; }
-    .section-head p { margin: 0; color: var(--muted); font-size: 14px; }
-    .latest {
-      position: relative; overflow: hidden;
-      border: 1px solid var(--line); border-radius: var(--radius); background: var(--card);
-      padding: clamp(22px, 4vw, 38px); box-shadow: var(--shadow);
-    }
-    .latest::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); }
-    .latest-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; color: var(--muted); font-size: 13.5px; }
-    .pill { display: inline-flex; align-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 800; letter-spacing: .04em; border-radius: 999px; padding: 3px 11px; font-size: 13px; }
-    .latest h3 { margin: 12px 0 10px; font-size: clamp(23px, 3.2vw, 36px); line-height: 1.28; }
-    .latest h3 a { color: var(--text); }
-    .latest h3 a:hover { color: var(--accent); }
-    .latest p { margin: 0 0 20px; color: var(--muted); max-width: 880px; }
-    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-    .card { border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 18px 18px 16px; transition: transform .15s ease, border-color .15s ease; }
-    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .card .ico { font-size: 20px; line-height: 1; }
-    .card h3 { margin: 10px 0 6px; font-size: 16px; line-height: 1.4; }
-    .card p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
-    .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .principle { border: 1px solid var(--line); border-radius: 16px; background: var(--card-2); padding: 18px; }
-    .principle h3 { margin: 0 0 8px; font-size: 16px; }
-    .principle p { margin: 0; color: var(--muted); font-size: 13.5px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .tag { font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
-    footer { margin-top: clamp(36px, 6vw, 60px); padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-    footer p { margin: 0; max-width: 720px; }
-    @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 640px) {
+    .btn.primary { color: var(--series-accent); background: var(--card-2); border-color: var(--series-accent); }
+    .btn:hover { text-decoration: underline; text-underline-offset: 4px; }
+    footer { margin-top: 42px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    footer p { margin: 0; }
+    @media (max-width: 720px) {
       .page { width: min(100% - 28px, 1120px); padding-top: 14px; }
-      .stats { grid-template-columns: 1fr; gap: 10px; }
-      .principles { grid-template-columns: 1fr; }
+      .reports { grid-template-columns: 1fr; }
       .navlinks { gap: 2px; }
-      h1 { max-width: none; }
     }
     @media print {
-      .topbar, .actions, .section-head p { display: none; }
+      .topbar, .actions { display: none; }
       body { background: #fff; color: #000; }
-      .latest, .card, .principle { box-shadow: none; }
+      .report { box-shadow: none; break-inside: avoid; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .btn, .card { transition: none; }
-      .btn:hover, .card:hover { transform: none; }
-    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
   <div class="page">
     <header class="topbar">
-      <a class="brand" href="index.html" aria-label="AI 深度日报 首页">
+      <a class="brand" href="index.html">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span>AI 深度日报</span>
+        <span>日报首页</span>
       </a>
       <nav class="navlinks" aria-label="主导航">
-        <a href="#latest">最新一期</a>
-        <a href="AI%20reports/index.html">往期归档</a>
+        <a href="#ai">AI 日报</a>
+        <a href="#finance">财经日报</a>
         <a href="https://github.com/lyao972/ai-daily.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
         <button id="themeBtn" type="button" aria-label="切换深浅色">深浅色</button>
       </nav>
     </header>
 
     <main>
-      <section class="hero" style="margin-top:0" aria-labelledby="siteTitle">
-        <div class="eyebrow">AI Daily Deep Dive · 每日更新</div>
-        <h1 id="siteTitle">把 AI 行业的<span class="grad">一天</span>，读成 30 分钟的<span class="grad">深度判断</span></h1>
-        <p class="lead">每天梳理过去 24 小时内人工智能领域最重要的进展：模型与产品、开源、论文、算力、资本、监管与安全。关键事实都经过多来源核对，并明确区分官方确认、媒体报道、待核实信息与编辑分析。</p>
-        <div class="actions">
-          <a class="btn primary" href="AI%20reports/latest.html">阅读最新一期 →</a>
-          <a class="btn ghost" href="AI%20reports/index.html">浏览往期归档</a>
-        </div>
-        <div class="stats">
-          <div class="stat"><b>每天 11:10</b><span>北京时间更新（以实际发布为准）</span></div>
-          <div class="stat"><b>25–35 分钟</b><span>深读时长，约 9,000–12,000 字</span></div>
-          <div class="stat"><b>多来源交叉核对</b><span>原始公告、论文、监管文件与可信媒体</span></div>
-        </div>
-      </section>
+      <header class="hero">
+        <h1>日报总览</h1>
+        <p class="lead">阅读 AI 行业进展与财经市场动态。</p>
+      </header>
 
-      <section id="latest" aria-labelledby="latestHeading">
-        <div class="section-head">
-          <h2 id="latestHeading">最新一期</h2>
-          <p>页面会自动读取归档中的最新条目。</p>
-        </div>
-        <article class="latest" id="latestCard">
-          <div class="latest-meta">
-            <span class="pill" id="latestDate">2026-12-29</span>
-            <span id="latestReading">预计深读 32.1 分钟 · 正文约 11,891 字</span>
+      <div class="reports" id="latest">
+        <article class="report" id="ai" data-report-base="AI%20reports" aria-labelledby="ai-heading">
+          <div>
+            <h2 id="ai-heading">AI 深度日报</h2>
+            <p>模型、产品、开源、论文与 AI 产业趋势。</p>
           </div>
-          <h3><a id="latestTitle" href="AI%20reports/2026/12/2026-12-29.html">AI规则落地前夜：安全审查、芯片管制与可验证智能</a></h3>
-          <p id="latestSummary">中国AI法草案首次审议、美国芯片出口法案将自动成法、前OpenAI和Anthropic研究员在诉讼中指称安全测试被压缩，叠加亚太AI辅助攻击、Gemini密码分析护栏与OpenAI BSD形式化验证进展：今天的AI竞争正从模型能力转向规则、算力与可验证性。</p>
-          <div class="actions" style="margin-top:0">
-            <a class="btn primary small" id="latestLink" href="AI%20reports/2026/12/2026-12-29.html">阅读本期</a>
-            <a class="btn ghost small" href="AI%20reports/index.html">全部归档</a>
+          <div class="edition" hidden>
+            <p class="edition-meta"><time></time><span class="reading"></span></p>
+            <h3 class="issue-title"></h3>
+            <p class="summary" hidden></p>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="AI%20reports/latest.html" aria-label="阅读 AI 深度日报最新一期">最新一期</a>
+            <a class="btn" href="AI%20reports/index.html" aria-label="浏览 AI 深度日报往期归档">往期归档</a>
           </div>
         </article>
-      </section>
 
-      <section aria-labelledby="insideHeading">
-        <div class="section-head">
-          <h2 id="insideHeading">每一期里有什么</h2>
-          <p>信息密度优先，不堆砌快讯。</p>
-        </div>
-        <div class="grid">
-          <div class="card"><div class="ico" aria-hidden="true">⚡</div><h3>3 分钟速览</h3><p>5–7 条要点讲清今天最重要的事实，以及为什么值得关注。</p></div>
-          <div class="card"><div class="ico" aria-hidden="true">🧭</div><h3>今日主线</h3><p>把分散的新闻连成线索，并标明哪些只是分析视角。</p></div>
-          <div class="card"><div class="ico" aria-hidden="true">🔍</div><h3>头条深读</h3><p>4–5 条重点，拆解事实、来龙去脉、机制、影响、证据边界与风险。</p></div>
-          <div class="card"><div class="ico" aria-hidden="true">📄</div><h3>论文与技术</h3><p>研究问题、核心方法、实验结论、局限与产业意义。</p></div>
-          <div class="card"><div class="ico" aria-hidden="true">🧩</div><h3>模型·产品·开源</h3><p>用表格汇总经过核实的更新，并补充横向分析。</p></div>
-          <div class="card"><div class="ico" aria-hidden="true">🏛️</div><h3>产业·资本·政策</h3><p>融资并购、算力芯片、监管、诉讼与企业合作。</p></div>
-          <div class="card"><div class="ico" aria-hidden="true">💡</div><h3>今日观察</h3><p>明确标注为编辑判断的趋势分析，附上反方与不确定性。</p></div>
-          <div class="card"><div class="ico" aria-hidden="true">🗓️</div><h3>后续观察</h3><p>未来 24–72 小时可验证的信号，以及值得延伸阅读的原始资料。</p></div>
-        </div>
-      </section>
-
-      <section aria-labelledby="principleHeading">
-        <div class="section-head">
-          <h2 id="principleHeading">阅读约定</h2>
-          <p>让事实归事实，让判断有边界。</p>
-        </div>
-        <div class="principles">
-          <div class="principle">
-            <h3>证据强度清晰可见</h3>
-            <p>每条关键信息标注来源性质；厂商自测与第三方评测分开表述，传闻与匿名爆料默认不进入头条。</p>
-            <div class="tags" aria-label="证据标签">
-              <span class="tag">官方确认</span><span class="tag">媒体报道</span><span class="tag">待核实</span><span class="tag">编辑分析</span>
-            </div>
+        <article class="report finance" id="finance" data-report-base="Finance%20reports" aria-labelledby="finance-heading">
+          <div>
+            <h2 id="finance-heading">财经日报</h2>
+            <p>主要市场行情、宏观政策与公司动态。</p>
           </div>
-          <div class="principle">
-            <h3>覆盖窗口与去重</h3>
-            <p>默认覆盖过去 24 小时内首次发布或出现实质进展的事件；已报道且无重大更新的事件不重复收录，重大更新会单独标注。</p>
+          <div class="edition" hidden>
+            <p class="edition-meta"><time></time><span class="reading"></span></p>
+            <h3 class="issue-title"></h3>
+            <p class="summary" hidden></p>
           </div>
-          <div class="principle">
-            <h3>可核对、不编造</h3>
-            <p>关键事实来自实际打开的来源页面，并尽量用原始公告与独立来源交叉确认。内容可能存在遗漏，以原始来源为准。</p>
+          <div class="actions">
+            <a class="btn primary" href="Finance%20reports/latest.html" aria-label="阅读财经日报最新一期">最新一期</a>
+            <a class="btn" href="Finance%20reports/index.html" aria-label="浏览财经日报往期归档">往期归档</a>
           </div>
-        </div>
-      </section>
+        </article>
+      </div>
     </main>
 
     <footer>
-      <p>AI 深度日报 · 内容可能存在遗漏或更新，以原始来源为准；不构成投资建议。</p>
-      <p><a href="AI%20reports/index.html">往期归档</a> · <a href="https://github.com/lyao972/ai-daily.github.io" target="_blank" rel="noopener noreferrer">GitHub 仓库</a></p>
+      <p>以原始来源为准。财经内容仅供资讯参考。</p>
     </footer>
   </div>
 
   <script>
     (function () {
-      var btn = document.getElementById('themeBtn');
-      function systemTheme() {
-        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
+      var themeButton = document.getElementById('themeBtn');
+      var themePreference = window.matchMedia('(prefers-color-scheme: dark)');
+
       function currentTheme() {
-        return document.documentElement.dataset.theme || systemTheme();
-      }
-      function label() {
-        if (!btn) return;
-        btn.textContent = currentTheme() === 'dark' ? '☀ 浅色模式' : '☾ 深色模式';
-      }
-      if (btn) {
-        label();
-        btn.addEventListener('click', function () {
-          var next = currentTheme() === 'dark' ? 'light' : 'dark';
-          document.documentElement.dataset.theme = next;
-          try { localStorage.setItem('ai-daily-theme', next); } catch (e) {}
-          label();
-        });
+        return document.documentElement.dataset.theme || (themePreference.matches ? 'dark' : 'light');
       }
 
-      // 从归档数据动态读取最新一期；失败时保留上面的静态内容。
-      (async function () {
+      function updateThemeLabel() {
+        themeButton.textContent = currentTheme() === 'dark' ? '浅色模式' : '深色模式';
+      }
+
+      updateThemeLabel();
+      themePreference.addEventListener('change', updateThemeLabel);
+      themeButton.addEventListener('click', function () {
+        var next = currentTheme() === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('ai-daily-theme', next); } catch (error) {}
+        updateThemeLabel();
+      });
+
+      async function readJson(path) {
         try {
-          var res = await fetch('AI%20reports/data/coverage.json', { cache: 'no-store' });
-          if (!res.ok) return;
-          var data = await res.json();
-          var issues = Array.isArray(data.issues) ? data.issues.slice() : [];
-          issues = issues.filter(function (i) { return i && /^\d{4}-\d{2}-\d{2}$/.test(i.date || ''); });
-          if (!issues.length) return;
-          issues.sort(function (a, b) { return b.date.localeCompare(a.date); });
-          var latest = issues[0];
-          var meta = {};
-          try {
-            var mr = await fetch('AI%20reports/data/' + encodeURIComponent(latest.date) + '.json', { cache: 'no-store' });
-            if (mr.ok) meta = await mr.json();
-          } catch (e) {}
-          var parts = latest.date.split('-');
-          var href = 'AI%20reports/' + parts[0] + '/' + parts[1] + '/' + latest.date + '.html';
-          var title = latest.title || meta.title || '最新一期';
-          var dateEl = document.getElementById('latestDate');
-          var titleEl = document.getElementById('latestTitle');
-          var linkEl = document.getElementById('latestLink');
-          var readingEl = document.getElementById('latestReading');
-          var summaryEl = document.getElementById('latestSummary');
-          if (dateEl) dateEl.textContent = latest.date;
-          if (titleEl) { titleEl.textContent = title; titleEl.href = href; }
-          if (linkEl) linkEl.href = href;
-          var reading = latest.readingTimeMinutes;
-          if (reading === undefined || reading === null) reading = meta.readingTimeMinutes;
-          var words = latest.wordCount;
-          if (words === undefined || words === null) words = meta.wordCount;
-          var metaText = '预计深读 ' + (reading ? reading + ' 分钟' : '约 30 分钟');
-          if (words) metaText += ' · 正文约 ' + Number(words).toLocaleString('zh-CN') + ' 字';
-          if (readingEl) readingEl.textContent = metaText;
-          var summary = meta.summary || latest.summary || '';
-          if (summary && summaryEl) summaryEl.textContent = summary;
-        } catch (e) {}
-      })();
+          var response = await fetch(path, { cache: 'no-store' });
+          if (response.ok) return await response.json();
+        } catch (error) {}
+        return null;
+      }
+
+      async function showLatestIssue(card) {
+        var base = card.dataset.reportBase;
+        var coverage = await readJson(base + '/data/coverage.json');
+        if (!coverage || !Array.isArray(coverage.issues)) return;
+
+        var issues = coverage.issues.filter(function (issue) {
+          return issue && typeof issue.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(issue.date);
+        });
+        if (!issues.length) return;
+        issues.sort(function (a, b) { return b.date.localeCompare(a.date); });
+
+        var latest = issues[0];
+        var metadata = await readJson(base + '/data/' + latest.date + '.json') || {};
+        var title = metadata.title || latest.title;
+        if (typeof title !== 'string' || !title.trim()) return;
+
+        var date = card.querySelector('time');
+        date.dateTime = latest.date;
+        date.textContent = latest.date;
+        card.querySelector('.issue-title').textContent = title;
+
+        var minutes = Number(metadata.readingTimeMinutes || latest.readingTimeMinutes);
+        if (Number.isFinite(minutes) && minutes > 0) {
+          card.querySelector('.reading').textContent = '约 ' + minutes + ' 分钟';
+        }
+
+        var summary = metadata.summary || latest.summary;
+        if (typeof summary === 'string' && summary.trim()) {
+          var summaryElement = card.querySelector('.summary');
+          summaryElement.textContent = summary;
+          summaryElement.hidden = false;
+        }
+        card.querySelector('.edition').hidden = false;
+      }
+
+      document.querySelectorAll('[data-report-base]').forEach(showLatestIssue);
     })();
   </script>
 </body>
