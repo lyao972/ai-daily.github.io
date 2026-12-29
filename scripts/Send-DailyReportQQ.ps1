@@ -6,19 +6,31 @@ param(
     [string] $Date,
 
     [Parameter(Mandatory)]
-    [ValidateSet('Published', 'SummaryOnly', 'Failed')]
+    [ValidateSet('Published', 'SummaryOnly', 'Failed', 'BeforePublish')]
     [string] $Status,
 
     [ValidatePattern('^[a-z][a-z0-9-]*$')]
     [string] $Type = 'ai',
 
-    [string] $Reason
+    [string] $Reason,
+
+    [ValidatePattern('^[a-f0-9]{64}$')]
+    [string] $DraftVersion
 )
 
 $ErrorActionPreference = 'Stop'
+if ($PSVersionTable.PSEdition -eq 'Desktop') {
+    # Use Windows PowerShell modules even when the caller inherits a PowerShell 7 module path.
+    Import-Module "$PSHOME/Modules/Microsoft.PowerShell.Management/Microsoft.PowerShell.Management.psd1"
+    Import-Module "$PSHOME/Modules/Microsoft.PowerShell.Utility/Microsoft.PowerShell.Utility.psd1"
+}
 $root = Split-Path -Parent $PSScriptRoot
 $config = Import-PowerShellDataFile (Join-Path $PSScriptRoot 'report-types.psd1')
 if (-not $config.Types.ContainsKey($Type)) { throw "未配置日报类型 $Type。" }
+$reportType = $config.Types[$Type]
+if ($Status -eq 'BeforePublish' -and (-not $reportType.NotifyBeforePublish -or -not $DraftVersion)) {
+    throw '发布前投递需要启用该流程的日报类型和草稿版本。'
+}
 $dateValue = [DateTime]::ParseExact($Date, 'yyyy-MM-dd', [cultureinfo]::InvariantCulture)
 $displayDate = $dateValue.ToString('yyyy年MM月dd日', [cultureinfo]::InvariantCulture)
 $utf8 = [Text.UTF8Encoding]::new($false, $true)
@@ -53,7 +65,7 @@ try {
         throw '请在定时任务环境中配置 AI_REPORT_QQ_BOT_ID、AI_REPORT_QQ_TARGET_ID 和有效的 DSH_WEB_URL。'
     }
 
-    $title = $config.Types[$Type].Title
+    $title = $reportType.Title
     if ($Status -eq 'Failed') {
         if ([string]::IsNullOrWhiteSpace($Reason)) { throw 'Failed 状态需要简短的 -Reason。' }
         $text = "$title｜$displayDate`n本期未能生成。$Reason"
@@ -76,6 +88,9 @@ try {
         }
         $text += "`n`n📖 完整深读版`n$($verified.urls.report)`n`n📚 往期归档`n$($verified.urls.archive)"
     }
+    elseif ($Status -eq 'BeforePublish') {
+        $text += "`n`n完整版将在日报首页更新`n$($config.SiteUrl.TrimEnd('/'))/"
+    }
     elseif ($Status -eq 'SummaryOnly') {
         $text += "`n`n完整版已生成，但网页链接暂不可用。"
     }
@@ -83,6 +98,7 @@ try {
     Add-Type -AssemblyName System.Net.Http
     $payload = @{ botId = $bot; targetId = $target; text = $text; format = 'plain' } | ConvertTo-Json -Compress
     $outcome = [ordered]@{ state = 'Attempted'; date = $Date; type = $Type; delivery = $Status }
+    if ($Status -eq 'BeforePublish') { $outcome['draftVersion'] = $DraftVersion }
     $handler = [Net.Http.HttpClientHandler]::new()
     $handler.AllowAutoRedirect = $false
     $client = [Net.Http.HttpClient]::new($handler)

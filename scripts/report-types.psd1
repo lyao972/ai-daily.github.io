@@ -13,5 +13,11 @@
             Title = '财经日报'
             Standard = 'docs/财经日报生成规范.md'
         }
+        industry = @{
+            Directory = 'Industry reports'
+            Title = '每日一个随机行业洞察'
+            Standard = 'docs/行业洞察生成规范.md'
+            NotifyBeforePublish = $true
+        }
     }
 }

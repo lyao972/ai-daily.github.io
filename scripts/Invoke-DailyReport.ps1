@@ -16,6 +16,11 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+if ($PSVersionTable.PSEdition -eq 'Desktop') {
+    # Use Windows PowerShell modules even when the caller inherits a PowerShell 7 module path.
+    Import-Module "$PSHOME/Modules/Microsoft.PowerShell.Management/Microsoft.PowerShell.Management.psd1"
+    Import-Module "$PSHOME/Modules/Microsoft.PowerShell.Utility/Microsoft.PowerShell.Utility.psd1"
+}
 $PSNativeCommandUseErrorActionPreference = $false
 $onWindows = $env:OS -eq 'Windows_NT'
 $root = Split-Path -Parent $PSScriptRoot
@@ -225,6 +230,7 @@ function New-PublicationFiles([object[]] $Entries) {
 
     # Use a fixed field order so a retry produces the same page marker.
     $digestInput = $html + "`n" + (Read-ReportText $draftJson) + "`n" + (Read-ReportText $draftCoverage)
+    if ($reportType.NotifyBeforePublish) { $digestInput += "`n$summary" }
     $sha256 = [Security.Cryptography.SHA256]::Create()
     try {
         $version = [BitConverter]::ToString($sha256.ComputeHash($utf8.GetBytes($digestInput))).Replace('-', '').ToLowerInvariant()
@@ -256,8 +262,8 @@ function New-PublicationFiles([object[]] $Entries) {
 
     $files = [ordered]@{}
     $files[$reportPath] = $html
-    $files[$dataPath] = ($metadata | ConvertTo-Json -Depth 100) + "`n"
-    $files[$coveragePath] = ($coverage | ConvertTo-Json -Depth 100) + "`n"
+    $files[$dataPath] = ($metadata | ConvertTo-Json -Depth 100).Replace("`r`n", "`n") + "`n"
+    $files[$coveragePath] = ($coverage | ConvertTo-Json -Depth 100).Replace("`r`n", "`n") + "`n"
     $files[$archivePath] = (New-Archive $indexEntries $metadata $marker).Replace("`r`n", "`n")
     $files[$latestPath] = $html
     foreach ($value in $files.Values) {
@@ -393,12 +399,20 @@ try {
                 throw "文件有其他本地改动，已保留：$path"
             }
         }
+        $null = $files[$reportPath] -match "<!-- daily-report:$($Date):(?<version>[a-f0-9]{64}) -->"
+        $marker = $Matches[0]
+        if ($reportType.NotifyBeforePublish) {
+            $draftVersion = $Matches.version
+            $notification = & (Join-Path $PSScriptRoot 'Send-DailyReportQQ.ps1') -Type $Type -Date $Date -Status BeforePublish -DraftVersion $draftVersion | ConvertFrom-Json
+            if ($notification.state -ne 'Sent' -or $notification.type -ne $Type -or $notification.date -ne $Date -or
+                $notification.delivery -ne 'BeforePublish' -or $notification.draftVersion -ne $draftVersion) {
+                throw '缺少与本期草稿相符的 QQ 投递成功回执。'
+            }
+        }
         foreach ($path in $files.Keys) { Write-ReportFile (Join-Path $root $path) $files[$path] }
         Invoke-ReportGit (@('add', '--') + $managedPaths) | Out-Null
         Invoke-ReportGit (@('diff', '--cached', '--check', '--') + $managedPaths) | Out-Null
         Invoke-ReportGit (@('commit', '--only', '-m', $subject, '--') + $managedPaths) | Out-Null
-        $null = $files[$reportPath] -match '<!-- daily-report:[^>]+-->'
-        $marker = $Matches[0]
     }
 
     Invoke-ReportGit @('push', '--quiet', $config.Remote, "HEAD:refs/heads/$($config.Branch)") | Out-Null
