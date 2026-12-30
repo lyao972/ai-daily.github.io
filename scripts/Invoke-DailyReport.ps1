@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('Prepare', 'Publish')]
+    [ValidateSet('Prepare', 'Publish', 'Verify')]
     [string] $Action,
 
     [ValidatePattern('^[a-z][a-z0-9-]*$')]
@@ -21,17 +21,23 @@ if ($PSVersionTable.PSEdition -eq 'Desktop') {
     Import-Module "$PSHOME/Modules/Microsoft.PowerShell.Management/Microsoft.PowerShell.Management.psd1"
     Import-Module "$PSHOME/Modules/Microsoft.PowerShell.Utility/Microsoft.PowerShell.Utility.psd1"
 }
+. (Join-Path $PSScriptRoot 'DailyReportQQ.ps1')
+. (Join-Path $PSScriptRoot 'DailyReportRun.ps1')
+. (Join-Path $PSScriptRoot 'DailyReportValidation.ps1')
 $PSNativeCommandUseErrorActionPreference = $false
 $onWindows = $env:OS -eq 'Windows_NT'
 $root = Split-Path -Parent $PSScriptRoot
 $config = Import-PowerShellDataFile (Join-Path $PSScriptRoot 'report-types.psd1')
 if (-not $config.Types.ContainsKey($Type)) { throw "未配置日报类型 $Type。" }
 $reportType = $config.Types[$Type]
+$delivery = Get-ReportQQDelivery $reportType
+$summaryMin = if ($reportType.SummaryMinCharacters) { $reportType.SummaryMinCharacters } else { $config.SummaryMinCharacters }
+$summaryMax = if ($reportType.SummaryMaxCharacters) { $reportType.SummaryMaxCharacters } else { $config.SummaryMaxCharacters }
 $folder = $reportType.Directory
 if ($folder -notmatch '^[\p{L}\p{N}][\p{L}\p{N} _-]*$') { throw '日报目录必须是仓库下的单层目录。' }
 
 if (-not $Date) {
-    if ($Action -eq 'Publish') { throw 'Publish 需要传入 Prepare 返回的 -Date。' }
+    if ($Action -ne 'Prepare') { throw "$Action 需要传入 Prepare 返回的 -Date。" }
     $zoneId = if ($onWindows) { 'China Standard Time' } else { 'Asia/Shanghai' }
     $zone = [TimeZoneInfo]::FindSystemTimeZoneById($zoneId)
     $Date = [TimeZoneInfo]::ConvertTime([DateTimeOffset]::UtcNow, $zone).ToString('yyyy-MM-dd', [cultureinfo]::InvariantCulture)
@@ -48,15 +54,6 @@ $remoteRef = "$($config.Remote)/$($config.Branch)"
 $subject = "report($($Type)): $Date"
 $gitOptions = @('-c', 'core.quotepath=false')
 $proxy = $null
-$utf8 = [Text.UTF8Encoding]::new($false, $true)
-$jsonParser = $null
-if (-not (Get-Command ConvertFrom-Json).Parameters.ContainsKey('DateKind')) {
-    if ($PSVersionTable.PSEdition -ne 'Desktop') { throw '请使用 Windows PowerShell 5.1 或 PowerShell 7.5+。' }
-    Add-Type -AssemblyName System.Web.Extensions
-    $jsonParser = [System.Web.Script.Serialization.JavaScriptSerializer]::new()
-    $jsonParser.MaxJsonLength = [int]::MaxValue
-    $jsonParser.RecursionLimit = 100
-}
 
 function Invoke-ReportGit([string[]] $Arguments) {
     # Windows PowerShell represents native stderr as error records even for a successful command.
@@ -66,6 +63,33 @@ function Invoke-ReportGit([string[]] $Arguments) {
         throw "git $($Arguments[0]) 失败（退出码 $LASTEXITCODE）。$($output -join [Environment]::NewLine)"
     }
     $output | Where-Object { $_ -is [string] }
+}
+
+function Invoke-ReportNetworkGit([string[]] $Arguments) {
+    for ($attempt = 1; $attempt -le 2; $attempt++) {
+        try {
+            Invoke-ReportGit $Arguments
+            return
+        }
+        catch {
+            $transient = $_.Exception.Message -match '(?i)connection.*reset|connection.*timed out|failed to connect|could not resolve|operation too slow|remote end hung up|http (502|503|504)'
+            if (-not $transient -or $attempt -eq 2) { throw }
+            [Console]::Error.WriteLine("Git $($Arguments[0]) 暂时无法连接，2 秒后重试一次。")
+            Start-Sleep -Seconds 2
+        }
+    }
+}
+
+function Test-ReportWriteAccess([string] $Directory) {
+    $probe = Join-Path $Directory ('.daily-report-' + [guid]::NewGuid().ToString('N') + '.tmp')
+    try {
+        $stream = [IO.File]::Open($probe, 'CreateNew', 'Write', 'None')
+        $stream.Dispose()
+        Remove-Item -LiteralPath $probe
+    }
+    catch {
+        throw "预检无法在 $Directory 写入或清理文件。请检查定时任务账号的写权限。$($_.Exception.Message)"
+    }
 }
 
 function Sync-ReportBranch {
@@ -78,7 +102,7 @@ function Sync-ReportBranch {
         throw '暂存区有本期产物以外的改动，请先处理暂存内容。'
     }
 
-    Invoke-ReportGit @('fetch', '--quiet', $config.Remote) | Out-Null
+    Invoke-ReportNetworkGit @('fetch', '--quiet', $config.Remote) | Out-Null
     $behindAndAhead = (Invoke-ReportGit @('rev-list', '--left-right', '--count', "$remoteRef...HEAD")) -split '\s+'
     $behind = [int] $behindAndAhead[0]
     $ahead = [int] $behindAndAhead[1]
@@ -95,38 +119,6 @@ function Sync-ReportBranch {
             throw "本地分支落后于 $remoteRef 且有未提交改动，请先处理这些改动。"
         }
         Invoke-ReportGit @('merge', '--ff-only', $remoteRef) | Out-Null
-    }
-}
-
-function Read-ReportText([string] $Path) {
-    [IO.File]::ReadAllText($Path, $utf8).Replace("`r`n", "`n")
-}
-
-function Read-ReportJson([string] $Path) {
-    $text = Read-ReportText $Path
-    if ($jsonParser) {
-        $jsonParser.DeserializeObject($text)
-    }
-    else {
-        $text | ConvertFrom-Json -AsHashtable -DateKind String
-    }
-}
-
-function Write-ReportFile([string] $Path, [string] $Content) {
-    $parent = Split-Path -Parent $Path
-    New-Item -ItemType Directory -Path $parent -Force | Out-Null
-    $temporary = Join-Path $parent ('.daily-report-' + [guid]::NewGuid().ToString('N') + '.tmp')
-    try {
-        [IO.File]::WriteAllText($temporary, $Content, $utf8)
-        if ([IO.File]::Exists($Path)) {
-            [IO.File]::Replace($temporary, $Path, [NullString]::Value)
-        }
-        else {
-            [IO.File]::Move($temporary, $Path)
-        }
-    }
-    finally {
-        if (Test-Path -LiteralPath $temporary) { Remove-Item -LiteralPath $temporary }
     }
 }
 
@@ -198,46 +190,105 @@ $($rows -join "`n")
 "@ + "`n"
 }
 
+function Get-ReportDrafts($Plan) {
+    $paths = [ordered]@{ html = $draftHtml; json = $draftJson; coverage = $draftCoverage; summary = $draftSummary }
+    if ($draftFacts) { $paths['facts'] = $draftFacts }
+    if ($draftTopic -and (($Plan -and $Plan.mode -ne 'Legacy') -or (Test-Path -LiteralPath $draftTopic -PathType Leaf))) {
+        $paths['topic'] = $draftTopic
+    }
+    $paths
+}
+
+function Test-ReportFactChecks {
+    if (-not (Test-Path -LiteralPath $draftFacts -PathType Leaf)) {
+        throw '财经日报缺少事实核验记录。请按生成规范填写 Prepare 返回的 draftFacts。'
+    }
+    $evidence = Read-ReportJson $draftFacts
+    if ($evidence.date -ne $Date -or $evidence.checks -isnot [array] -or
+        (-not $evidence.checks.Count -and [string]::IsNullOrWhiteSpace($evidence.note))) {
+        throw '财经日报事实核验记录需要本期日期、checks 数组。无关键事实时须填写 note。'
+    }
+    foreach ($check in $evidence.checks) {
+        $source = $null
+        if ($check.kind -notin 'fact', 'calculation', 'judgment' -or
+            [string]::IsNullOrWhiteSpace($check.claim) -or [string]::IsNullOrWhiteSpace($check.locator) -or
+            [string]::IsNullOrWhiteSpace($check.basis) -or
+            -not [uri]::TryCreate($check.sourceUrl, [UriKind]::Absolute, [ref] $source) -or
+            $source.Scheme -notin 'https', 'http' -or $source.UserInfo) {
+            throw '事实核验条目须注明主张、类型、可直接访问的来源、原文定位和核验依据。'
+        }
+    }
+}
+
 function New-PublicationFiles([object[]] $Entries) {
+    if ($draftFacts) { Test-ReportFactChecks }
     $html = Read-ReportText $draftHtml
     $metadata = Read-ReportJson $draftJson
     $coverageEntry = Read-ReportJson $draftCoverage
     $summary = Read-ReportText $draftSummary
-    foreach ($field in 'date', 'title', 'generatedAt', 'timeWindow', 'readingTimeMinutes', 'wordCount', 'summary', 'sections', 'items', 'sourceCount') {
-        if (-not $metadata.ContainsKey($field) -or $null -eq $metadata[$field]) { throw "日报 JSON 缺少 $field。" }
-    }
-    if ($metadata.date -ne $Date -or [string]::IsNullOrWhiteSpace($metadata.title) -or
-        $metadata.summary -isnot [string] -or [string]::IsNullOrWhiteSpace($metadata.summary) -or
-        -not $metadata.timeWindow.start -or -not $metadata.timeWindow.end -or
-        -not $html.Contains($Date) -or $html -notmatch '</head\s*>' -or $html -notmatch '</html\s*>' -or
-        $html.Contains('<!-- daily-report:')) {
-        throw '日报 HTML 或 JSON 的日期、标题、摘要、覆盖窗口或 HTML 结构不符合规范。'
-    }
-    foreach ($item in $metadata.items) {
-        foreach ($field in 'title', 'category', 'status', 'summary', 'whyItMatters', 'facts', 'analysis', 'risks', 'watchNext', 'sources') {
-            if (-not $item.ContainsKey($field)) { throw "日报条目缺少 $field。" }
-        }
-        foreach ($source in $item.sources) {
-            foreach ($field in 'name', 'title', 'url', 'type') {
-                if ([string]::IsNullOrWhiteSpace($source[$field])) { throw "日报来源缺少 $field。" }
-            }
+    Test-PublicationDrafts $metadata $coverageEntry $summary
+    Test-ReportQQBody $summary
+    if ($draftTopic -and (Test-Path -LiteralPath $draftTopic -PathType Leaf)) {
+        $topic = ((Read-ReportText $draftTopic) -split [char]10, 2)[0].Trim()
+        if (-not $topic -or $coverageEntry.keywords.Count -eq 0 -or $coverageEntry.keywords[0] -cne $topic) {
+            throw 'topic.txt 的选题名称必须与查重条目的第一项关键词相同。'
         }
     }
-    if ($coverageEntry.date -ne $Date -or $coverageEntry.keywords -isnot [array] -or $coverageEntry.sourceLinks -isnot [array]) {
-        throw '查重条目必须使用本期日期，并提供 keywords 和 sourceLinks 数组。'
+    $plan = (Get-ReportReceipt).timingPlan
+    $timing = Get-ReportTiming $metadata $plan
+    $document = Test-ReportHtml $html $timing ($null -ne $plan -and $plan.mode -ne 'Legacy')
+
+    foreach ($field in 'coverageStart', 'coverageEnd') {
+        if ($coverageEntry.ContainsKey($field)) {
+            $actual = Read-ReportTime $coverageEntry[$field] "查重条目 $field"
+            $expected = if ($field -eq 'coverageStart') { $timing.coverageStart } else { $timing.cutoff }
+            if ((Format-ReportTime $actual) -cne $expected) { throw "查重条目 $field 与日报 JSON 不一致。" }
+        }
     }
-    if ([string]::IsNullOrWhiteSpace($summary)) { throw 'QQ 摘要为空。' }
+    $min = $reportType.MinBodyCharacters
+    $max = $reportType.MaxBodyCharacters
+    $warnings = @()
+    if ($document.BodyCharacters -lt $min -or $document.BodyCharacters -gt $max) {
+        $note = $metadata.wordCountNote
+        if ($note -isnot [string] -or [string]::IsNullOrWhiteSpace($note)) {
+            $note = '稿件未填写篇幅说明，请核对统计口径与编辑取舍。'
+        }
+        $warnings += "正文实测 $($document.BodyCharacters) 个汉字，目标 $min–$max。说明：$note"
+    }
+    if ($document.BodyCharacters -ne $metadata.wordCount) {
+        $warnings += "正文实测 $($document.BodyCharacters) 个汉字，稿件估算 $($metadata.wordCount)，请核对统计口径。"
+    }
+    $summaryCharacters = Get-ReportChineseCharacterCount $summary
+    if ($summaryCharacters -lt $summaryMin -or $summaryCharacters -gt $summaryMax) {
+        $warnings += "QQ 速览实测 $summaryCharacters 个汉字，目标 $summaryMin–$summaryMax。"
+    }
+    foreach ($warning in $warnings) { [Console]::Error.WriteLine("日报质量提示：$warning") }
+    $validation = @{
+        bodyCharacters = $document.BodyCharacters
+        reportedWordCount = $metadata.wordCount
+        summaryCharacters = $summaryCharacters
+        minBodyCharacters = $min
+        maxBodyCharacters = $max
+        warnings = $warnings
+    }
+    if ($document.UsesTimingMarker) {
+        $metadata.timeWindow.start = $timing.coverageStart
+        $metadata.timeWindow.end = $timing.cutoff
+        $metadata.generatedAt = $timing.generatedAt
+        if ($timing.plannedCutoff) { $metadata.timeWindow['plannedCutoff'] = $timing.plannedCutoff }
+        if ($timing.cutoffAdjustmentReason) { $metadata.timeWindow['cutoffAdjustmentReason'] = $timing.cutoffAdjustmentReason }
+    }
 
     # Use a fixed field order so a retry produces the same page marker.
     $digestInput = $html + "`n" + (Read-ReportText $draftJson) + "`n" + (Read-ReportText $draftCoverage)
-    if ($reportType.NotifyBeforePublish) { $digestInput += "`n$summary" }
+    if ($delivery -eq 'BeforePublish' -or ($plan -and $plan.mode -ne 'Legacy')) { $digestInput += "`n$summary" }
     $sha256 = [Security.Cryptography.SHA256]::Create()
     try {
         $version = [BitConverter]::ToString($sha256.ComputeHash($utf8.GetBytes($digestInput))).Replace('-', '').ToLowerInvariant()
     }
     finally { $sha256.Dispose() }
     $marker = "<!-- daily-report:$($Date):$version -->"
-    $html = $html -ireplace '</head\s*>', "$marker`n</head>"
+    $html = $document.Html.Insert($document.HeadEnd, "$marker`n")
 
     $coverageFile = Join-Path $root $coveragePath
     $coverage = if (Test-Path -LiteralPath $coverageFile) { Read-ReportJson $coverageFile } else {
@@ -272,15 +323,21 @@ function New-PublicationFiles([object[]] $Entries) {
             if ($privateValue -and $value.Contains($privateValue)) { throw '发布内容包含私有投递配置。' }
         }
     }
-    $files
+    $notificationPayload = [ordered]@{
+        type = $Type; date = $Date; marker = $marker; version = $version
+        summary = $summary.Trim()
+        readingTimeMinutes = $metadata.readingTimeMinutes
+    }
+    @{ Files = $files; Timing = $timing; Validation = $validation; Notification = $notificationPayload }
 }
 
-function Test-DeployedPages([string] $Marker, [System.Collections.IDictionary] $Urls) {
+function Test-DeployedPages([string] $Marker, [System.Collections.IDictionary] $Urls, [bool] $ArchivedIssue) {
+    $pages = if ($ArchivedIssue) { @('report', 'archive') } else { @($Urls.Keys) }
     $deadline = [Diagnostics.Stopwatch]::StartNew()
     $pending = [System.Collections.Generic.List[string]]::new()
     do {
         $pending.Clear()
-        foreach ($page in $Urls.Keys) {
+        foreach ($page in $pages) {
             $remaining = $DeploymentTimeoutSec - $deadline.Elapsed.TotalSeconds
             if ($remaining -le 0) { $pending.Add($page); continue }
             $request = @{
@@ -292,7 +349,8 @@ function Test-DeployedPages([string] $Marker, [System.Collections.IDictionary] $
             if ($proxy -and -not ([uri] $request.Uri).IsLoopback) { $request.Proxy = $proxy }
             try {
                 $response = Invoke-WebRequest @request
-                if ($response.StatusCode -ne 200 -or -not $response.Content.Contains($Marker) -or
+                $requireMarker = -not ($ArchivedIssue -and $page -eq 'archive')
+                if ($response.StatusCode -ne 200 -or ($requireMarker -and -not $response.Content.Contains($Marker)) -or
                     ($page -eq 'archive' -and -not $response.Content.Contains('href="' + (ConvertTo-PublicPath $datedPath) + '"'))) {
                     $pending.Add($page)
                 }
@@ -303,13 +361,14 @@ function Test-DeployedPages([string] $Marker, [System.Collections.IDictionary] $
         $remainingMs = [int] (($DeploymentTimeoutSec - $deadline.Elapsed.TotalSeconds) * 1000)
         if ($remainingMs -gt 0) { Start-Sleep -Milliseconds ([Math]::Min(5000, $remainingMs)) }
     } while ($deadline.Elapsed.TotalSeconds -lt $DeploymentTimeoutSec)
-    throw "Git 推送成功，Pages 验证超时。尚未确认的页面：$($pending -join ', ')。可重新运行 Publish。"
+    throw "Git 推送成功，Pages 验证超时。尚未确认的页面：$($pending -join ', ')。可用原日期执行 Verify。"
 }
 
 $oldTerminalPrompt = $env:GIT_TERMINAL_PROMPT
 $oldInteractive = $env:GCM_INTERACTIVE
 $oldConsoleEncoding = [Console]::OutputEncoding
 $lock = $null
+$stageStarted = $null
 try {
     [Console]::OutputEncoding = $utf8
     $env:GIT_TERMINAL_PROMPT = '0'
@@ -319,11 +378,18 @@ try {
         throw '请将脚本放在日报仓库的 scripts 目录。'
     }
     $stateRoot = Join-Path $gitDirectory 'daily-reports'
-    New-Item -ItemType Directory -Path $stateRoot -Force | Out-Null
-    $lock = [IO.File]::Open((Join-Path $stateRoot 'publish.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
-    if ($onWindows -and -not ($env:HTTPS_PROXY -or $env:ALL_PROXY)) {
-        $remoteUrl = Invoke-ReportGit @('remote', 'get-url', $config.Remote)
-        if ($remoteUrl -match '^https://') {
+    try { New-Item -ItemType Directory -Path $stateRoot -Force | Out-Null }
+    catch { throw "无法创建 Git 本地状态目录。请检查定时任务的仓库写权限。$($_.Exception.Message)" }
+    $lock = Open-ReportLock (Join-Path $stateRoot 'publish.lock')
+    $runDirectory = Join-Path $stateRoot "$Type/$Date"
+    New-Item -ItemType Directory -Path $runDirectory -Force | Out-Null
+    $runReceiptPath = Join-Path $runDirectory 'run-receipt.json'
+    $stage = if ($Action -eq 'Prepare') { 'prepare' } else { 'publicationCheck' }
+    $stageStarted = Start-ReportStage $stage
+    $remoteUrl = Invoke-ReportGit @('remote', 'get-url', $config.Remote)
+    if ($remoteUrl -match '^https?://') {
+        $gitOptions += @('-c', 'http.lowSpeedLimit=1', '-c', 'http.lowSpeedTime=20')
+        if ($onWindows -and -not ($env:HTTPS_PROXY -or $env:ALL_PROXY)) {
             $explicitProxy = & git -C $root config --get-urlmatch http.proxy $remoteUrl
             if ($LASTEXITCODE -eq 1) {
                 $internet = Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings' -ErrorAction SilentlyContinue
@@ -341,56 +407,155 @@ try {
         }
     }
 
-    $runDirectory = Join-Path $stateRoot "$Type/$Date"
-    New-Item -ItemType Directory -Path $runDirectory -Force | Out-Null
     $draftHtml = Join-Path $runDirectory 'report.html'
     $draftJson = Join-Path $runDirectory 'report.json'
     $draftCoverage = Join-Path $runDirectory 'coverage-entry.json'
     $draftSummary = Join-Path $runDirectory 'summary.txt'
+    $draftFacts = if ($reportType.RequireFactChecks) { Join-Path $runDirectory 'fact-checks.json' }
+    $draftTopic = if ($reportType.TopicPool) { Join-Path $runDirectory 'topic.txt' }
+    $topicPool = if ($reportType.TopicPool) { Join-Path $root $reportType.TopicPool }
+    $payloadPath = Join-Path $runDirectory 'notification-payload.json'
     $verifiedPath = Join-Path $runDirectory 'verified.json'
     $publicationFile = Join-Path $root $reportPath
 
-    Sync-ReportBranch
+    if ($Action -ne 'Verify') { Sync-ReportBranch }
     $entries = @(Get-IssueEntries)
-    if ($entries.Count -and $entries[0].Date -gt $Date) {
-        throw "已有较新的日报 $($entries[0].Date)，本流程按日期依次发布。"
+    $archivedIssue = $entries.Count -gt 0 -and $entries[0].Date -gt $Date
+    $committedEntry = Invoke-ReportGit @('ls-tree', 'HEAD', '--', $reportPath)
+    $published = [bool] $committedEntry
+    $pushed = $published -and $committedEntry -ceq (Invoke-ReportGit @('ls-tree', $remoteRef, '--', $reportPath))
+    if ($archivedIssue -and -not $pushed) {
+        throw "已有较新的日报 $($entries[0].Date)，只能补验或补发已推送的旧期。"
     }
-    $published = @(Invoke-ReportGit @('ls-tree', '--name-only', 'HEAD', '--', $reportPath)).Count -gt 0
+    if ($Action -eq 'Verify' -and -not $pushed) {
+        throw '尚未确认本期已推送。请用原日期执行 Publish。'
+    }
+    $site = $config.SiteUrl.TrimEnd('/')
+    $urls = [ordered]@{
+        report = "$site/$(ConvertTo-PublicPath $reportPath)"
+        archive = "$site/$(ConvertTo-PublicPath $archivePath)"
+        latest = "$site/$(ConvertTo-PublicPath $latestPath)"
+    }
+    $verified = $null
+    $commit = $null
+    if ($published) {
+        $publishedHtml = Read-ReportText $publicationFile
+        if ($publishedHtml -notmatch "<!-- daily-report:$($Date):[a-f0-9]{64} -->") { throw '已提交的日报缺少发布校验标记。' }
+        $marker = $Matches[0]
+        $commit = Invoke-ReportGit @('log', '-1', '--format=%H', '--', $reportPath)
+        Write-ReportStageObservation commit @{ commit = $commit; basis = 'GitHead' }
+        if ($pushed) { Write-ReportStageObservation push @{ basis = 'RemoteTrackingRef' } }
+        if ($pushed -and (Test-Path -LiteralPath $verifiedPath -PathType Leaf)) {
+            $prior = Read-ReportJson $verifiedPath
+            if ($prior.status -eq 'Verified' -and $prior.type -eq $Type -and $prior.date -eq $Date -and
+                $prior.marker -ceq $marker -and $prior.urls.report -ceq $urls.report -and
+                $prior.urls.archive -ceq $urls.archive -and $prior.urls.latest -ceq $urls.latest) {
+                $verified = $prior
+            }
+        }
+    }
     if ($Action -eq 'Prepare') {
-        New-Item -ItemType Directory -Path (Split-Path -Parent $publicationFile) -Force | Out-Null
+        if ($verified -and -not (Get-ReportReceipt).stages.pages) {
+            Write-ReportStageObservation pages @{ basis = 'VerificationReceipt' }
+        }
+        $receipt = Get-ReportQQReceipt $runDirectory $delivery $Type $Date
+        $qqState = if ($receipt.Value) { $receipt.Value.state } else { 'Pending' }
+        if ($qqState -eq 'Sent') {
+            Write-ReportStageObservation "qq.$delivery" @{ basis = 'NotificationReceipt'; receipt = Split-Path -Leaf $receipt.Path; deliveryState = $qqState }
+        }
+        if ($qqState -eq 'Pending' -and (-not $published -or ($verified -and $delivery -ne 'BeforePublish'))) {
+            $null = Get-ReportQQSettings
+        }
+        if (-not $published) {
+            Invoke-ReportGit @('var', 'GIT_AUTHOR_IDENT') | Out-Null
+            Invoke-ReportGit @('var', 'GIT_COMMITTER_IDENT') | Out-Null
+            $outputDirectory = Split-Path -Parent $publicationFile
+            New-Item -ItemType Directory -Path $outputDirectory -Force | Out-Null
+            Test-ReportWriteAccess $runDirectory
+            Test-ReportWriteAccess $outputDirectory
+        }
         $previous = $entries | Where-Object { $_.Date -lt $Date } | Select-Object -First 1
+        $previousJson = if ($previous) { Join-Path $root "$folder/data/$($previous.Date).json" }
         $drafts = @($draftHtml, $draftJson, $draftCoverage, $draftSummary)
+        $existingDrafts = @($drafts | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf })
         $status = if ($published) { 'ResumePublish' } elseif (
-            @($drafts | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf }).Count -eq $drafts.Count
+            $existingDrafts.Count -eq $drafts.Count
         ) { 'DraftsPresent' } else { 'Generate' }
 
+        $nextAction = if (-not $published) {
+            if ($delivery -eq 'BeforePublish' -and $qqState -in 'Attempted', 'Failed') { 'ReviewQQ' }
+            else { $status }
+        }
+        elseif (-not $pushed) { 'Publish' }
+        elseif (-not $verified) { 'VerifyPages' }
+        else { Get-ReportQQNextAction $delivery $qqState }
+
+        $plan = (Get-ReportReceipt).timingPlan
+        if (-not $published -and -not $plan) {
+            $plan = if ($existingDrafts.Count) { @{ mode = 'Legacy' } } else { New-ReportTimingPlan $previousJson }
+        }
+        $requiredDrafts = Get-ReportDrafts $plan
+        $missingDrafts = @($requiredDrafts.Keys | Where-Object { -not (Test-Path -LiteralPath $requiredDrafts[$_] -PathType Leaf) })
+        if ($published) { $missingDrafts = @() }
+        else {
+            foreach ($resource in @((Join-Path $root $reportType.Standard), $topicPool)) {
+                if ($resource -and -not (Test-Path -LiteralPath $resource -PathType Leaf)) {
+                    throw "缺少日报规范或选题资料：$resource"
+                }
+            }
+        }
+        Update-ReportReceipt -Stage $stage -State Succeeded -Started $stageStarted -Finished ([DateTimeOffset]::UtcNow) -Plan $plan -Details @{ nextAction = $nextAction }
+        $stageStarted = $null
+        if ($nextAction -eq 'Generate' -and (Get-ReportGenerationStart) -eq [DateTimeOffset]::MinValue) {
+            $null = Start-ReportStage generation
+        }
         [ordered]@{
             status = $status
+            nextAction = $nextAction
+            publication = @{
+                commit = $commit
+                pushed = $pushed
+                pagesVerified = [bool] $verified
+                notification = @{ delivery = $delivery; state = $qqState; receipt = $receipt.Path }
+            }
             type = $Type
             date = $Date
             standard = Join-Path $root $reportType.Standard
             output = $publicationFile
             previousHtml = $(if ($previous) { Join-Path $root "$folder/$($previous.Path)" } else { $null })
-            previousJson = $(if ($previous) { Join-Path $root "$folder/data/$($previous.Date).json" } else { $null })
+            previousJson = $previousJson
+            timingPlan = $plan
+            runReceipt = $runReceiptPath
             coverage = $(if (Test-Path -LiteralPath (Join-Path $root $coveragePath)) { Join-Path $root $coveragePath } else { $null })
             draftHtml = $draftHtml
             draftJson = $draftJson
             draftCoverage = $draftCoverage
             draftSummary = $draftSummary
-        } | ConvertTo-Json
+            draftFacts = $draftFacts
+            draftTopic = $draftTopic
+            drafts = $requiredDrafts
+            missingDrafts = $missingDrafts
+            topicPool = $topicPool
+            qq = @{ delivery = $delivery; minSummaryCharacters = $summaryMin; maxSummaryCharacters = $summaryMax }
+        } | ConvertTo-Json -Depth 4
         return
     }
 
-    if ($published) {
-        if (Invoke-ReportGit (@('status', '--porcelain', '--untracked-files=all', '--') + $managedPaths)) {
-            throw '本期已提交，但发布文件存在未提交改动，请先检查这些改动。'
-        }
-        $publishedHtml = Read-ReportText $publicationFile
-        if ($publishedHtml -notmatch "<!-- daily-report:$($Date):[a-f0-9]{64} -->") { throw '已提交的日报缺少发布校验标记。' }
-        $marker = $Matches[0]
+    if ($published -and (Invoke-ReportGit (@('status', '--porcelain', '--untracked-files=all', '--') + $managedPaths))) {
+        throw '本期已提交，但发布文件存在未提交改动，请先检查这些改动。'
     }
-    else {
-        $files = New-PublicationFiles $entries
+    Complete-ReportStage $stage $stageStarted -Details @{ committed = $published; pushed = $pushed }
+    $stageStarted = $null
+    if (-not $published) {
+        $stage = 'validation'
+        $stageStarted = Start-ReportStage $stage
+        $draftPaths = @((Get-ReportDrafts (Get-ReportReceipt).timingPlan).Values)
+        Write-ReportGenerationObservation $draftPaths
+        foreach ($path in $draftPaths) {
+            if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "缺少本期草稿：$(Split-Path -Leaf $path)。" }
+        }
+        $publication = New-PublicationFiles $entries
+        $files = $publication.Files
         foreach ($path in $files.Keys) {
             $absolute = Join-Path $root $path
             $dirty = Invoke-ReportGit @('status', '--porcelain', '--untracked-files=all', '--', $path)
@@ -399,39 +564,74 @@ try {
                 throw "文件有其他本地改动，已保留：$path"
             }
         }
-        $null = $files[$reportPath] -match "<!-- daily-report:$($Date):(?<version>[a-f0-9]{64}) -->"
-        $marker = $Matches[0]
-        if ($reportType.NotifyBeforePublish) {
-            $draftVersion = $Matches.version
+        Write-ReportFile $payloadPath ($publication.Notification | ConvertTo-Json -Compress)
+        $publication.Validation['qqPayload'] = Split-Path -Leaf $payloadPath
+        Update-ReportReceipt -Stage $stage -State Succeeded -Started $stageStarted -Finished ([DateTimeOffset]::UtcNow) -Details $publication.Validation -Timing $publication.Timing
+        $stageStarted = $null
+        $marker = $publication.Notification.marker
+        if ($delivery -eq 'BeforePublish') {
+            $draftVersion = $publication.Notification.version
             $notification = & (Join-Path $PSScriptRoot 'Send-DailyReportQQ.ps1') -Type $Type -Date $Date -Status BeforePublish -DraftVersion $draftVersion | ConvertFrom-Json
             if ($notification.state -ne 'Sent' -or $notification.type -ne $Type -or $notification.date -ne $Date -or
                 $notification.delivery -ne 'BeforePublish' -or $notification.draftVersion -ne $draftVersion) {
                 throw '缺少与本期草稿相符的 QQ 投递成功回执。'
             }
         }
+        $stage = 'commit'
+        $stageStarted = Start-ReportStage $stage
         foreach ($path in $files.Keys) { Write-ReportFile (Join-Path $root $path) $files[$path] }
         Invoke-ReportGit (@('add', '--') + $managedPaths) | Out-Null
         Invoke-ReportGit (@('diff', '--cached', '--check', '--') + $managedPaths) | Out-Null
         Invoke-ReportGit (@('commit', '--only', '-m', $subject, '--') + $managedPaths) | Out-Null
+        Complete-ReportStage $stage $stageStarted -Details @{ commit = Invoke-ReportGit @('rev-parse', 'HEAD') }
+        $stageStarted = $null
     }
 
-    Invoke-ReportGit @('push', '--quiet', $config.Remote, "HEAD:refs/heads/$($config.Branch)") | Out-Null
-    $site = $config.SiteUrl.TrimEnd('/')
-    $urls = [ordered]@{
-        report = "$site/$(ConvertTo-PublicPath $reportPath)"
-        archive = "$site/$(ConvertTo-PublicPath $archivePath)"
-        latest = "$site/$(ConvertTo-PublicPath $latestPath)"
+    if (-not $pushed) {
+        $stage = 'push'
+        $stageStarted = Start-ReportStage $stage
+        Invoke-ReportNetworkGit @('push', '--quiet', $config.Remote, "HEAD:refs/heads/$($config.Branch)") | Out-Null
+        Complete-ReportStage $stage $stageStarted
+        $stageStarted = $null
     }
-    Test-DeployedPages $marker $urls
-    $result = [ordered]@{
-        status = 'Verified'
-        type = $Type
-        date = $Date
-        readingTimeMinutes = (Read-ReportJson (Join-Path $root $dataPath)).readingTimeMinutes
-        urls = $urls
-    } | ConvertTo-Json -Depth 4
-    Write-ReportFile $verifiedPath ($result + "`n")
-    $result
+    if (-not $verified -or $Action -eq 'Verify') {
+        $stage = 'pages'
+        $stageStarted = Start-ReportStage $stage
+        Test-DeployedPages $marker $urls $archivedIssue
+        $committedData = Read-ReportJson (Join-Path $root $dataPath)
+        $verified = [ordered]@{
+            status = 'Verified'
+            type = $Type
+            date = $Date
+            commit = Invoke-ReportGit @('log', '-1', '--format=%H', '--', $reportPath)
+            marker = $marker
+            verifiedAt = [DateTimeOffset]::UtcNow.ToString('o')
+            readingTimeMinutes = $committedData.readingTimeMinutes
+            checkedPages = $(if ($archivedIssue) { @('report', 'archive') } else { @($urls.Keys) })
+            urls = $urls
+        }
+        if (-not (Get-ReportReceipt).timing) {
+            $timing = Get-ReportTiming $committedData $null
+            if ($committedData.timeWindow.plannedCutoff) { $timing['plannedCutoff'] = $committedData.timeWindow.plannedCutoff }
+            Update-ReportReceipt -Timing $timing
+        }
+        Write-ReportFile $verifiedPath (($verified | ConvertTo-Json -Depth 4) + "`n")
+        Complete-ReportStage $stage $stageStarted
+        $stageStarted = $null
+    }
+    $notificationRecord = Get-ReportQQReceipt $runDirectory $delivery $Type $Date
+    $qqState = if ($notificationRecord.Value) { $notificationRecord.Value.state } else { 'Pending' }
+    $verified['runReceipt'] = $runReceiptPath
+    $verified['nextAction'] = Get-ReportQQNextAction $delivery $qqState
+    $verified['notification'] = @{ state = $qqState; delivery = $delivery; receipt = $notificationRecord.Path }
+    $verified | ConvertTo-Json -Depth 4
+}
+catch {
+    if ($stageStarted) {
+        try { Complete-ReportStage $stage $stageStarted -State Failed }
+        catch { [Console]::Error.WriteLine('无法写入本期运行回执。') }
+    }
+    throw
 }
 finally {
     if ($lock) { $lock.Dispose() }
