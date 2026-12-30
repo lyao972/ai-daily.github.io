@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="2026年12月31日 AI 深度日报：Gemini 4 双版本代码遭窃及 FBI 调查传闻；Meta AI 负责人闭门录音风波；Qwen-Audio-4 实时语音与国产芯片后训练；英伟达 neocloud 循环投资；Claude Desktop 设备指纹争议后续；小米机器人基座模型、高德 ABot-Sim 0 与 Kimi 生命科学。">
+  <title>AI 日报｜2026-12-31｜AI 的年末压力测试：代码泄露、算力循环与落地冲刺</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f7fb;
+      --bg-soft: #eef3ff;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --text: #182133;
+      --muted: #5c6b82;
+      --line: #dfe6f0;
+      --accent: #1d4ed8;
+      --accent-2: #0f766e;
+      --warn: #b45309;
+      --danger: #b91c1c;
+      --analysis: #6d28d9;
+      --shadow: 0 14px 34px rgba(20, 32, 56, .08);
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0a0f1d;
+        --bg-soft: #101a31;
+        --card: #101827;
+        --card-2: #0d1524;
+        --text: #e8eef8;
+        --muted: #a8b5c9;
+        --line: #263349;
+        --accent: #8ab4ff;
+        --accent-2: #5eead4;
+        --warn: #fbbf24;
+        --danger: #fca5a5;
+        --analysis: #c4b5fd;
+        --shadow: 0 14px 34px rgba(0, 0, 0, .35);
+      }
+    }
+    html[data-theme="light"] { color-scheme: light; --bg:#f5f7fb; --bg-soft:#eef3ff; --card:#fff; --card-2:#f8fafc; --text:#182133; --muted:#5c6b82; --line:#dfe6f0; --accent:#1d4ed8; --accent-2:#0f766e; --warn:#b45309; --danger:#b91c1c; --analysis:#6d28d9; }
+    html[data-theme="dark"] { color-scheme: dark; --bg:#0a0f1d; --bg-soft:#101a31; --card:#101827; --card-2:#0d1524; --text:#e8eef8; --muted:#a8b5c9; --line:#263349; --accent:#8ab4ff; --accent-2:#5eead4; --warn:#fbbf24; --danger:#fca5a5; --analysis:#c4b5fd; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 15% -10%, var(--bg-soft), transparent 42%), var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.85;
+      font-size: 16px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); z-index: 1000; }
+    .topbar { position: fixed; top: 10px; right: 14px; z-index: 999; display: flex; gap: 8px; }
+    .icon-btn { border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 999px; padding: 7px 12px; font-size: 13px; cursor: pointer; box-shadow: var(--shadow); }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 34px 0 80px; }
+    .hero { border: 1px solid var(--line); background: var(--card); border-radius: 24px; padding: clamp(22px, 4vw, 46px); box-shadow: var(--shadow); }
+    .eyebrow { color: var(--accent); font-weight: 800; letter-spacing: .12em; font-size: 12px; text-transform: uppercase; }
+    h1 { font-size: clamp(28px, 4.4vw, 46px); line-height: 1.22; margin: 12px 0 16px; letter-spacing: -.02em; }
+    .dek { font-size: 18px; color: var(--muted); margin: 0 0 24px; }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 20px 0; }
+    .meta-card { background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+    .meta-card b { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .meta-card span { font-size: 15px; font-weight: 700; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 700; line-height: 1.4; padding: 2px 9px; border-radius: 999px; border: 1px solid transparent; vertical-align: 1px; }
+    .tag.fact { color: #065f46; background: #d1fae5; border-color: #6ee7b7; }
+    .tag.media { color: #854d0e; background: #fef3c7; border-color: #fcd34d; }
+    .tag.unverified { color: #991b1b; background: #fee2e2; border-color: #fca5a5; }
+    .tag.analysis { color: #5b21b6; background: #ede9fe; border-color: #c4b5fd; }
+    html[data-theme="dark"] .tag.fact { color:#6ee7b7; background:#063d31; border-color:#0f766e; }
+    html[data-theme="dark"] .tag.media { color:#fcd34d; background:#3b2a08; border-color:#92400e; }
+    html[data-theme="dark"] .tag.unverified { color:#fca5a5; background:#3b0d0d; border-color:#7f1d1d; }
+    html[data-theme="dark"] .tag.analysis { color:#c4b5fd; background:#2e1065; border-color:#6d28d9; }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) .tag.fact { color:#6ee7b7; background:#063d31; border-color:#0f766e; }
+      html:not([data-theme="light"]) .tag.media { color:#fcd34d; background:#3b2a08; border-color:#92400e; }
+      html:not([data-theme="light"]) .tag.unverified { color:#fca5a5; background:#3b0d0d; border-color:#7f1d1d; }
+      html:not([data-theme="light"]) .tag.analysis { color:#c4b5fd; background:#2e1065; border-color:#6d28d9; }
+    }
+    .layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 26px; margin-top: 26px; align-items: start; }
+    .toc { position: sticky; top: 20px; border: 1px solid var(--line); background: var(--card); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); max-height: calc(100vh - 40px); overflow: auto; }
+    .toc h2 { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin: 0 0 10px; }
+    .toc a { display: block; padding: 5px 0; font-size: 14px; color: var(--text); }
+    .toc a:hover { color: var(--accent); }
+    main { min-width: 0; }
+    section.card { border: 1px solid var(--line); background: var(--card); border-radius: var(--radius); padding: clamp(18px, 3vw, 30px); margin: 0 0 22px; box-shadow: var(--shadow); }
+    h2 { font-size: clamp(22px, 3vw, 30px); line-height: 1.3; margin: 0 0 14px; letter-spacing: -.01em; }
+    h3 { font-size: clamp(19px, 2.4vw, 24px); line-height: 1.4; margin: 6px 0 12px; }
+    h4 { font-size: 16px; margin: 20px 0 8px; color: var(--accent); }
+    p { margin: 0 0 14px; }
+    ul, ol { padding-left: 1.25em; margin: 0 0 14px; }
+    li { margin-bottom: 8px; }
+    .lead { font-size: 17px; }
+    .quick-list li { margin-bottom: 10px; }
+    .factbox { background: var(--card-2); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 14px 16px; margin: 12px 0 18px; }
+    .factbox p { margin-bottom: 8px; }
+    .factbox p:last-child { margin-bottom: 0; }
+    .callout { background: color-mix(in srgb, var(--bg-soft) 70%, transparent); border: 1px dashed var(--line); border-radius: 12px; padding: 13px 15px; margin: 14px 0; }
+    .analysis-box { border-left: 4px solid var(--analysis); background: color-mix(in srgb, var(--analysis) 7%, var(--card)); border-radius: 12px; padding: 14px 16px; margin: 16px 0; }
+    .warn-box { border-left: 4px solid var(--warn); background: color-mix(in srgb, var(--warn) 8%, var(--card)); border-radius: 12px; padding: 14px 16px; margin: 16px 0; }
+    .danger-box { border-left: 4px solid var(--danger); background: color-mix(in srgb, var(--danger) 7%, var(--card)); border-radius: 12px; padding: 14px 16px; margin: 16px 0; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin: 14px 0 18px; }
+    .stat { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; }
+    .stat b { display: block; font-size: 20px; line-height: 1.2; color: var(--accent); }
+    .stat span { font-size: 12px; color: var(--muted); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; margin: 14px 0 18px; }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 14px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+    th { background: var(--card-2); font-size: 12px; color: var(--muted); letter-spacing: .02em; }
+    tr:last-child td { border-bottom: 0; }
+    .small { font-size: 13px; color: var(--muted); }
+    .source-list li { margin-bottom: 9px; word-break: break-word; }
+    .source-list .src-title { color: var(--muted); font-size: 13px; }
+    .back-top { position: fixed; right: 16px; bottom: 18px; z-index: 998; border: 1px solid var(--line); background: var(--card); color: var(--text); width: 42px; height: 42px; border-radius: 50%; cursor: pointer; box-shadow: var(--shadow); display: none; }
+    .back-top.show { display: block; }
+    footer { color: var(--muted); font-size: 13px; margin-top: 28px; line-height: 1.8; }
+    .toc-mobile { display: none; }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { display: none; }
+      .toc-mobile { display: block; margin-bottom: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 12px 14px; }
+      .toc-mobile summary { cursor: pointer; font-weight: 700; }
+      .toc-mobile nav { margin-top: 10px; }
+      .toc-mobile a { display: block; padding: 4px 0; }
+      .topbar { top: 8px; right: 8px; }
+    }
+    @media print {
+      body { background: #fff; color: #111; font-size: 11pt; }
+      #progress, .topbar, .toc, .toc-mobile, .back-top { display: none !important; }
+      .wrap { width: 100%; padding: 0; }
+      .hero, section.card { box-shadow: none; border: 1px solid #bbb; break-inside: avoid; }
+      .layout { display: block; }
+      a { color: #111; text-decoration: underline; }
+      .table-wrap { overflow: visible; }
+      table { min-width: 0; font-size: 9pt; }
+    }
+      p.report-timing { margin: 0 0 14px; padding: 8px 14px; border-radius: 10px; background: var(--bg-soft); color: var(--muted); font-size: 13px; border: 1px solid var(--line); }
+  </style>
+<!-- daily-report:2026-12-31:a621b8ecd144fcaa8d015924d47f3359add82d7f8da4f8d59c2d20703e0a9eac -->
+</head>
+
+<body>
+<div id="progress" aria-hidden="true"></div>
+<div class="topbar">
+  <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色">浅色/深色</button>
+</div>
+
+<div class="wrap">
+<p class="report-timing">期号 <time datetime="2026-12-31">2026-12-31</time>｜覆盖窗口（北京时间）<time datetime="2026-12-30T06:40:00+08:00">2026-12-30 06:40</time> 至 <time datetime="2026-12-31T06:30:00+08:00">2026-12-31 06:30</time>（实际截稿）</p>
+  <header class="hero" id="top">
+    <div class="eyebrow">AI Daily Deep Dive · 2026-12-31</div>
+    <h1>AI 的年末压力测试：代码泄露、算力循环与落地冲刺</h1>
+    <p class="dek">2026 年最后一天，AI 行业的三条主线同时收束：前沿实验室的代码安全被 FBI 调查放大为市场与监管事件；英伟达投资算力租赁商被指“左脚踩右脚”；中国厂商则密集发布语音、图像、科研 Agent、机器人基座模型与仿真数据平台。能力仍在快速进步，但定价权越来越取决于两件旧事——信任与现金流。</p>
+    <div class="meta-grid">
+      <div class="meta-card"><b>本期字数估算</b><span>约 11,700 字（正文中文字符）</span></div>
+      <div class="meta-card"><b>预计深读时长</b><span>约 30–34 分钟</span></div>
+      <div class="meta-card"><b>覆盖时间窗口</b><span>2026-12-30 06:40 — 2026-12-31 06:30</span></div>
+      <div class="meta-card"><b>核对来源数量</b><span>31 个来源链接（原始来源与独立媒体）</span></div>
+    </div>
+    <p class="small">计算口径：正文按约 350–400 字/分钟估算；网址、来源清单、代码、导航和页脚不计入正文字数。本期覆盖北京时间 2026 年 12 月 30 日 06:40 至 12 月 31 日 06:30 首次发布或出现实质进展的事件；此前背景只用于解释。已报道事件的后续进展标注“此前报道更新”，厂商自测、媒体转述、匿名爆料与编辑分析分别标注。</p>
+    <p><a href="#quick"><strong>→ 3 分钟速览入口</strong></a></p>
+    <div class="legend" aria-label="内容标签说明">
+      <span class="tag fact">官方确认</span>
+      <span class="tag media">媒体报道</span>
+      <span class="tag unverified">待核实/个人说法</span>
+      <span class="tag analysis">编辑分析</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="toc" aria-label="目录">
+      <h2>目录</h2>
+      <nav>
+        <a href="#quick">3 分钟速览</a>
+        <a href="#mainline">今日主线</a>
+        <a href="#headlines">头条深读</a>
+        <a href="#h1">1. Gemini 4 代码遭窃与 FBI 调查</a>
+        <a href="#h2">2. Meta AI 负责人的闭门录音</a>
+        <a href="#h3">3. Qwen-Audio-4 与自研芯片后训练</a>
+        <a href="#h4">4. 英伟达的 neocloud 循环融资</a>
+        <a href="#h5">5. Claude Desktop 指纹争议再起</a>
+        <a href="#tech">论文与技术深读</a>
+        <a href="#products">模型、产品与开源</a>
+        <a href="#industry">产业、资本与政策</a>
+        <a href="#observe">今日观察</a>
+        <a href="#watch">未来 24–72 小时</a>
+        <a href="#reading">延伸阅读</a>
+        <a href="#sources">来源与说明</a>
+      </nav>
+    </aside>
+
+    <main>
+      <details class="toc-mobile">
+        <summary>展开目录</summary>
+        <nav>
+          <a href="#quick">3 分钟速览</a>
+          <a href="#mainline">今日主线</a>
+          <a href="#h1">1. Gemini 4 代码遭窃与 FBI 调查</a>
+          <a href="#h2">2. Meta AI 负责人的闭门录音</a>
+          <a href="#h3">3. Qwen-Audio-4 与自研芯片后训练</a>
+          <a href="#h4">4. 英伟达的 neocloud 循环融资</a>
+          <a href="#h5">5. Claude Desktop 指纹争议再起</a>
+          <a href="#tech">论文与技术深读</a>
+          <a href="#products">模型、产品与开源</a>
+          <a href="#industry">产业、资本与政策</a>
+          <a href="#observe">今日观察</a>
+          <a href="#watch">未来 24–72 小时</a>
+          <a href="#reading">延伸阅读</a>
+          <a href="#sources">来源与说明</a>
+        </nav>
+      </details>
+
+      <section class="card" id="quick">
+        <h2>3 分钟速览</h2>
+        <ol class="quick-list">
+          <li><span class="tag fact">官方确认/媒体</span> <strong>谷歌 Gemini 4 两版本代码在测试环境被窃，FBI 据报介入。</strong> 谷歌称 12 月 24—25 日攻击者借涉及员工凭证的漏洞进入 AI 测试环境，取得 Gemini 4 Hydrogen 与 Carbon 两个版本的代码并阻断，称未见模型被篡改、客户与训练数据被访问；《金融时报》援引知情人士称 FBI 介入，被盗范围未确认。安全边界正从模型转向研发环境与员工凭证。</li>
+          <li><span class="tag media">媒体报道</span> <strong>Meta 首席 AI 官汪滔闭门录音曝光后致歉。</strong> 《纽约时报》称取得他在私人活动上的录音，其中用极激烈措辞称“人类太蠢了”，并称 AI 办企业肯定胜过人类；汪滔在 X 致歉，称当时在辩论语境中讨论争议情景、部分言论遭“明显断章取义”。公开乐观与私下判断的落差，是理解 AI 就业争论的暗线。</li>
+          <li><span class="tag media">媒体分析</span> <strong>The Verge 拆解英伟达对 neocloud 的“投资—采购”循环。</strong> 报道列出英伟达投资的 CoreWeave、Crusoe、Lambda 等 GPU 云厂商，回顾 CoreWeave 上市时英伟达既是投资方又是第四大客户、以每股 40 美元锚定 IPO，并判断这些厂商 2027 年可能动荡。焦点是 AI 资本开支的“收入质量”。</li>
+          <li><span class="tag media">公司发布</span> <strong>阿里发布 Qwen-Audio-4 三件套，部分后训练用自研真武 810 芯片。</strong> Live、TTS、ASR 通过千问 AI 平台提供 API，Live 每分钟低至 0.18 元。厂商称 Live 在 FDB 全双工六项中五项第一、TTS 登顶 Artificial Analysis 双榜、ASR 支持 153 种语言。但均属厂商口径。</li>
+          <li><span class="tag media">公司发布/厂商稿</span> <strong>中国具身智能密集发布：小米基座模型、高德仿真平台、元点 5000 台交付。</strong> 小米 Xiaomi-Robotics-2 称以同一套权重在未见环境完成 200 多个开放任务；高德 ABot-Sim 0 开放 3500 多个可交互 3D 资产；元点机器人在苏州宣布 M1 消费级人形机器人 5000 台量产交付。数字多来自厂商稿，需独立验证。</li>
+          <li><span class="tag media">此前报道更新/待核实</span> <strong>Claude Desktop 被指“删了 Umber Finch 仍留两套指纹脚本”；匿名“朗兰兹证明”进入独立审计。</strong> Reddit 开发者称最新修复版 20.3155.2 仍含 Sift 与 Glistening Summit 两套设备指纹机制，Anthropic 未回应；匿名 GitHub 账号发布约 1800 万行代码、近 100GB，声称证明朗兰兹纲领大部分内容，MIT 数学家萨瑟兰牵头 AI 辅助审计，截至 12 月 29 日上午未发现错误。</li>
+        </ol>
+        <div class="analysis-box"><span class="tag analysis">编辑判断</span> 今天没有单一“最强模型”发布会，却有五条线索同时指向“信任折价”：安全事件让前沿实验室的研发资产重新定价，闭门录音让 AI 领袖的公共叙事失去部分可信度，循环融资让算力需求打上问号，而大规模证明与终端指纹把“验证与披露”推到舞台中央。2027 年的竞争焦点，很可能从“谁更聪明”转向“谁更可被信任、谁的成本更能穿越周期”。</div>
+      </section>
+
+      <section class="card" id="mainline">
+        <h2>今日主线</h2>
+        <p class="lead">把今天分散在中美两地的新闻排在同一张坐标纸上，会看到三条方向不同、却互相牵制的力：信任成本上升、基础设施资本化加速、应用落地从演示转向长时任务。</p>
+        <h4>一、信任成为 AI 的“第二成本曲线”</h4>
+        <p>谷歌测试环境被窃、FBI 据报介入说明，前沿模型的竞争资产不只在权重和算力，也在测试环境、内部代码与员工凭证这些“研发周边”。同日 Claude Desktop 被指删去 Umber Finch 后仍保留两套设备指纹机制；匿名账号抛出的朗兰兹纲领“证明”要由 MIT 数学家借助 AI 审计。共同结构是：AI 的产出规模已超过人类逐项核对的带宽，安全、隐私与数学证明都进入“验证赤字”。</p>
+        <h4>二、资本与算力：需求还在，融资结构开始承压</h4>
+        <p>英伟达对 neocloud 的投资与采购循环，把“算力需求是否真实”换成了更锋利的问题——付款方是谁、钱从哪里来、折旧由谁承担。另一边，韩国拿出逾 9 万亿韩元挑战 10 万亿参数模型、给两个团队各 2000 块 B200，显示主权 AI 正把算力当国家级基础设施来投。资本并未退潮，但从“抢卡”转向“算账”的迹象在增多。</p>
+        <h4>三、落地加速：从“能演示”走向“能连续干活”</h4>
+        <p>Qwen-Audio-4 把实时语音做成低价 API，并在部分后训练中使用自研芯片；小米把机器人基座模型放进汽车工厂与家庭，用 20 小时连续折叠作证据；高德用可交互 3D 资产与 Agent 生成轨迹，试图解决机器人数据采集贵的瓶颈；元点机器人交出“5000 台量产交付”的答卷。若这些进展成立，具身智能与语音 Agent 的瓶颈正从“算法演示”转向“数据供给、可靠性工程与单位成本”。</p>
+        <div class="callout"><span class="tag analysis">分析视角</span> 三条线并非简单因果，不能把同时出现误读为相互导致。更稳妥的读法是——2026 年末，AI 估值锚正从单一的“能力提升速度”扩展为“安全可信度 × 资本回报结构 × 场景落地效率”的三维坐标；今天恰好在这三个维度上同时出现强信号。</div>
+      </section>
+
+      <section class="card" id="headlines">
+        <h2>头条深读</h2>
+        <p class="small">以下五条含两条“官方确认+独立媒体交叉”、一条“媒体报道+本人回应”、一条“媒体分析”、一条“此前报道更新且仍属个人指控”。每条按事实、背景、机制、影响、证据边界、反方与观察点展开。</p>
+
+        <article id="h1">
+          <h3>一、Gemini 4 双版本代码遭窃、FBI 据报介入：前沿实验室的“侧门”比模型本身更脆弱</h3>
+          <div class="factbox">
+            <p><strong>事实卡片（<span class="tag fact">官方确认</span>/<span class="tag media">媒体报道</span>）</strong>：谷歌官方博客（经 The Verge 转述）称，2026 年 12 月 24 日至 25 日，一名攻击者利用涉及员工凭证的漏洞进入其 AI 测试环境，取得 Gemini 4 Hydrogen 与 Gemini 4 Carbon 两个版本的代码，随后被阻断访问。谷歌表示未发现模型被篡改、内部人员参与，也无迹象显示客户、用户或训练数据被访问；其他模型（含未发布的下一代模型）未受影响。12 月 30 日，The Verge 援引《金融时报》报道称，FBI 已介入调查、谷歌正配合，被盗内容的具体范围仍未确认。</p>
+            <div class="stats">
+              <div class="stat"><b>12/24–25</b><span>攻击发生时间（谷歌公告）</span></div>
+              <div class="stat"><b>2 个版本</b><span>Hydrogen / Carbon 代码被取得</span></div>
+              <div class="stat"><b>FBI 调查</b><span>据 FT 援引知情人士，非官方确认</span></div>
+              <div class="stat"><b>0 证据</b><span>谷歌称未见权重、客户与训练数据被访问</span></div>
+            </div>
+          </div>
+          <h4>来龙去脉</h4>
+          <p>攻击发生在圣诞假期，利用的是“员工凭证”这一最传统的入口，而非模型越狱或推理漏洞。公告把损害边界钉在“两版代码、测试环境、无客户与训练数据”，随后《金融时报》把事件升级为“FBI 调查”。过去两年焦点在对齐、红队与出口管制，这次暴露的短板却是“人—凭证—测试环境”链条：测试环境虽非生产系统，却常存放预发布代码、评测脚本与部分检查点权限。</p>
+          <h4>技术与安全机制</h4>
+          <p>需要把“模型权重”与“模型代码”分开看。权重是模型能力的直接载体；代码则可能包括训练框架、推理栈、评测工具、数据管道与安全过滤逻辑。公告的措辞是取得 Hydrogen 与 Carbon 两个版本的代码，并未说权重被窃。即使只是代码，泄露仍可帮对手少走工程弯路；但它更接近商业与技术机密失窃，而非“模型能力被复制”。谷歌强调“模型未被篡改、无训练数据外泄”，是在争夺对事件性质的叙事定义权。</p>
+          <h4>影响对象</h4>
+          <p>短期看，谷歌需向企业客户证明测试环境已隔离、凭证与零信任体系已加固，FBI 调查可能牵出攻击者身份与数据流向。中期看，事件会被写进 AI 安全叙事：据彭博社（IT之家转述），12 月 29 日美股受该事件与监管担忧影响下跌；OpenAI、Anthropic、Alphabet、Meta、SpaceX 五家 CEO 将于 2 月 9 日出席众议院委员会听证会。对监管者，它强化了“AI 越强、外部性越大”的直觉。</p>
+          <h4>证据边界</h4>
+          <p>公告内容来自谷歌官方博客的转述（谷歌博客正文被截断，只能以 The Verge 转述为准）；“FBI 介入”仅有《金融时报》一名知情人士的说法，谷歌与 FBI 均未公开确认；攻击者身份、是否勒索、被盗代码量、是否包含评测数据均未披露。市场下跌与 Gemini 事件的因果关系是媒体归因，当日利率预期同样主导定价。“代码与权重之别”的判断属编辑解读。</p>
+          <h4>反方与风险</h4>
+          <p>最强反方：这是常规网络犯罪，不应被放大为“AI 安全灾难”——若泄露的只是工程代码，对模型能力竞争的实际影响有限。另一风险是市场过度反应：若调查只指向独立黑客且无数据外泄，被压制的科技股估值存在修复可能。反过来，若证实权重或评测数据也被窃，情节将完全不同；谷歌“无迹象”的措辞是“no indication”，并非“不可能”。把股指下跌主要归因于单一事件亦有误读风险。</p>
+          <h4>接下来看什么</h4>
+          <p>第一，FBI 或谷歌是否在 48 小时内给出更具体披露；第二，谷歌企业客户与安全合作伙伴的后续沟通，以及是否出现针对“测试环境访问控制”的监管问询；第三，2 月 9 日众议院听证会的议题设置。短期还要对照未来一周美债收益率与美联储 1 月预期。</p>
+          <h4>来源</h4>
+          <ul class="source-list">
+            <li>Google 官方博客 — <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener noreferrer">Unauthorized exfiltration from a testing environment</a> <span class="src-title">（抓取到 HTTP 200，但正文被截断）</span></li>
+            <li>The Verge — <a href="https://www.theverge.com/tech/1063227/google-says-a-hacker-stole-code-from-its-ai-testing-environment" target="_blank" rel="noopener noreferrer">Google says a hacker stole code from its AI testing environment</a></li>
+            <li>The Verge — <a href="https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi" target="_blank" rel="noopener noreferrer">Google's Gemini AI code breach is being investigated by the FBI</a></li>
+            <li>Financial Times — <a href="https://www.ft.com/content/85a8f4da-e83f-4b60-8903-e438df930d54" target="_blank" rel="noopener noreferrer">Google investigates AI code theft</a></li>
+            <li>IT之家 — <a href="https://www.ithome.com/1/049/568.htm" target="_blank" rel="noopener noreferrer">Gemini 代码被盗和 AI 监管加码致美股科技股承压，标普 500 现“死亡交叉”</a></li>
+          </ul>
+        </article>
+
+        <article id="h2">
+          <h3>二、Meta AI 负责人的闭门录音：公开叙事与内部判断的“人格分裂”</h3>
+          <div class="factbox">
+            <p><strong>事实卡片（<span class="tag media">媒体报道</span>/<span class="tag unverified">个人说法</span>）</strong>：《纽约时报》12 月 29 日报道称获取到 Meta 首席 AI 官汪滔在加州一场闭门活动上的录音。这位 29 岁的 AI 负责人用极具侮辱性的措辞称“我们真是一群弱智，人类太蠢了”，并称“AI 在创办企业方面肯定会比人类更出色”；他还预测后 AI 社会人类无需工作、政府可再分配其创造的财富（据 IT之家转述）。风险投资人尼尔·梅塔表示，录音出自 Greenoaks 内部活动，他当时要求汪滔讨论可能令人不安的未来情景。汪滔随后在 X 致歉，称当时本着辩论精神探讨争议情景，部分言论遭“明显的断章取义”，自己“非常重视 AI 带来的风险”并相信可以缓解。</p>
+          </div>
+          <h4>来龙去脉</h4>
+          <p>扎克伯格 2026 年 8 月公开宣言强调“未来属于每个人”；私下场合，其 AI 负责人却用“人类太蠢”论证 AI 创办企业更强。录音的震动不在“AI 会不会超越人类”这一旧预测，而在于它把“人类价值”放上被告席。</p>
+          <h4>机制：叙事也是治理的一部分</h4>
+          <p>AI 领导人的公开表态至少承担三重功能：对投资人说明长期空间，对监管者传递“可控”信号，对人才与大众解释伦理边界。当闭门讲话与公开叙事出现系统性落差，企业的“可信承诺”就被折价：候选人质疑公司是否真重视安全，企业客户担心供应商的合规文化，立法者则把这类言论当作“行业自我约束不足”的证据。汪滔的辩护即便属实，也不能完全消解问题。</p>
+          <h4>影响对象</h4>
+          <p>对 Meta，短期是公关与招聘摩擦，中期是其“开放权重、人人可用”叙事的可信度被削弱；对汪滔个人，他同时是公司公开强调风险可缓解的高管，听证会前尤其敏感；对政策制定者，它强化了“AI 公司内部价值观与外部监管可能脱节”的判断，可能进入 2 月 9 日听证会的提问清单。</p>
+          <h4>证据边界</h4>
+          <p>录音由《纽约时报》获取并由 The Verge、TechCrunch 与 IT之家转述；我们未直接打开 NYT 原文、未亲耳核对录音，只能确认“多家媒体一致转述”，不能保证每句引语的完整语境。时间口径也不一致：The Verge 称活动发生在“今年”，IT之家译称“去年夏天”。汪滔的回应只发布在 X 上、由媒体转述；他承认发言存在，但主张语境被裁剪。</p>
+          <h4>反方与风险</h4>
+          <p>最强反方是“语境论”：在私人活动、被要求推演极端未来情景时，夸张表达不应被当作公司正式立场；若完整录音包含限定条件，标题化引用确有失公允。另一反方是“转移焦点”：用几位高管的失言替代对就业结构、权力集中与安全的讨论，会让公共辩论更情绪化。风险在于：若把私人言论全部降格为无关，就等于默许领导者缺乏一致的价值观承诺；若把“人类太蠢”直接推导为治理危险，又会夸大因果。合理的边界是——私人言论不能直接证明政策，却能揭示决策者的默认假设。</p>
+          <h4>接下来看什么</h4>
+          <p>其一，完整录音或其他在场者是否公开更多上下文，Meta 是否发布正式声明；其二，2 月 9 日众议院听证会上，议员是否会就“AI 取代人类劳动”与高管言论直接发问；其三，Meta 的招聘与 AI 安全团队公开承诺是否出现可观察变化。</p>
+          <h4>来源</h4>
+          <ul class="source-list">
+            <li>The Verge — <a href="https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording" target="_blank" rel="noopener noreferrer">Meta's AI chief called humans 'stupid' and predicted a post-AI society where humans don't work</a></li>
+            <li>TechCrunch — <a href="https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/" target="_blank" rel="noopener noreferrer">Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture</a></li>
+            <li>The New York Times — <a href="https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html" target="_blank" rel="noopener noreferrer">Leaked audio of Meta AI chief Alexandr Wang</a></li>
+            <li>IT之家 — <a href="https://www.ithome.com/1/049/445.htm" target="_blank" rel="noopener noreferrer">Meta 首席 AI 官汪滔被曝私下称“人类太蠢了”，本人后续道歉、称部分言论遭断章取义</a></li>
+            <li>Meta 官方 — <a href="https://about.fb.com/news/2026/08/the-future-is-for-everyone/" target="_blank" rel="noopener noreferrer">The future is for everyone（扎克伯格 2026 年 8 月公开宣言，据 The Verge 引述）</a></li>
+          </ul>
+        </article>
+
+        <article id="h3">
+          <h3>三、Qwen-Audio-4：语音成为 Agent 的新入口，国产芯片进入“后训练”环节？</h3>
+          <div class="factbox">
+            <p><strong>事实卡片（<span class="tag media">公司发布/厂商口径</span>）</strong>：2026 年 12 月 30 日，阿里巴巴发布 Qwen-Audio-4 系列，包括实时交互 Live、语音合成 TTS 与语音识别 ASR。三款均通过千问 AI 平台提供 API，Live 每分钟低至 0.18 元。厂商称：Live 为原生全双工模型，可在对话中同时听与说、自主判断何时接话，在 FDB 全双工评测中六项五项第一；TTS 支持 138 种语言、24 种方言、新增 7 种中英文口音，登顶 Artificial Analysis 语音合成与声音复刻双榜，DRAMA-Eval 中文错误率 2.16%、英文 3.69% 为参评最低；ASR 支持 153 种语言，16 个重点语种平均错误率较上代下降 42.2%，并引入“视觉上下文”结合共享屏幕内容识别专业术语。部分后训练在阿里平头哥“真武 810”芯片上完成，用于语言模型与声学模型联合训练。</p>
+          </div>
+          <h4>来龙去脉</h4>
+          <p>过去语音多被当作聊天机器人的附加能力：“先说完再等回答”的轮流说话范式延迟以秒计。Qwen-Audio-4 把语音从“输入方式”变成“任务执行入口”：Live 借助前后台协同架构，在维持实时对话的同时让后台执行复杂任务，用户可随时用语音补充、修改或取消任务。</p>
+          <h4>技术机制</h4>
+          <p>“全双工”（full-duplex）指双方可同时发送与接收信息；放进语音模型，意味着模型要在持续收音时决定何时说话、停顿、插话，而非等待明确的结束信号。这需要流式音频编码、低延迟推理与精细的对话状态管理，难点在工程与数据标注，而不只是模型规模。TTS 的 DRAMA-Eval 用字/词错误率衡量多角色影视级演绎。真武 810 是阿里 2026 年初推出的训推一体自研芯片，厂商称单卡每小时可处理 465 万 token 与 60 小时语音；它参与的是“后训练”（在预训练模型上做对齐、蒸馏、强化学习等进一步训练），而非从零预训练全部模型。</p>
+          <h4>影响对象</h4>
+          <p>短期最直接的是语音 API 价格与能力竞争：0.18 元/分钟的门槛把实时语音 Agent 压到许多场景可试点区间，直接供给客服、外呼、车载语音、有声内容与会议记录。中期看，若 Live 的延迟与抗噪表现接近宣传，语音将成为比文本框更低门槛的 Agent 入口；对国产芯片产业链，这是从推理走向参与后训练的一步，可降低对单一海外算力路径的依赖，但“部分后训练”与“全量训练”仍有数量级差距。对内容生态，声音复刻与情绪控制会放大配音供给，也带来深度伪造与侵权治理压力。</p>
+          <h4>证据边界</h4>
+          <p>性能与榜单信息几乎全部来自阿里提供的稿件，属厂商自测与厂商援引第三方榜单；FDB 的样本、对照模型的版本配置与测量口径均未公开。Artificial Analysis 的排名来自厂商稿件，我们未在该平台独立复核。价格“低至 0.18 元/分钟”通常对应基础档或特定条件。关于真武 810，只有“部分后训练、训练稳定”的官方表述，没有第三方审计。</p>
+          <h4>反方与风险</h4>
+          <p>最强反方是“榜单与演示不等于产品”：全双工语音的难点在端到端延迟、回声消除、方言口音、网络抖动与打断恢复，厂商自选评测上的五项第一未必转化为真实座舱或电话场景的优势。第二层风险是滥用：高保真声音复刻与情绪控制降低伪造门槛，若缺少水印、授权与检测机制，会带来诈骗与版权纠纷。第三，部分后训练迁移到自研芯片值得肯定，但若被解读为“已摆脱海外算力依赖”就是高估。</p>
+          <h4>接下来看什么</h4>
+          <p>一，独立第三方对 Live 的延迟分位数（P50/P95）、打断恢复率与嘈杂环境识别表现；二，千问 AI 平台实际定价页与限流条件，以及企业客户公开的规模化部署案例。</p>
+          <h4>来源</h4>
+          <ul class="source-list">
+            <li>量子位（阿里提供，授权转载）— <a href="https://www.qbitai.com/2026/12/520085.html" target="_blank" rel="noopener noreferrer">阿里发布新一代语音模型Qwen-Audio-4，语音合成登顶全球第一</a></li>
+            <li>IT之家 — <a href="https://www.ithome.com/1/049/656.htm" target="_blank" rel="noopener noreferrer">用自研真武 810 练出世界最强音：阿里 Qwen-Audio-4-TTS 模型登顶权威 AI 榜单双第一</a></li>
+          </ul>
+        </article>
+
+        <article id="h4">
+          <h3>四、英伟达的“算力循环”：投资 neocloud、再买回芯片，风险为何指向 2027 年</h3>
+          <div class="factbox">
+            <p><strong>事实卡片（<span class="tag media">媒体报道/分析</span>）</strong>：The Verge 12 月 30 日刊文“Nvidia funded an explosion of AI companies — now it might leave them hanging”，聚焦 neocloud（新型 GPU 云）：它们购买英伟达芯片，再把算力租给 AI 公司。报道根据 Pitchbook 数据列出英伟达投资过的 CoreWeave、Crusoe、Lambda、Nebius、Nscale、GMI Cloud、Volta、IREN 等，并提到其自 2023 年以来投资的一百多家 AI 初创。文章回顾：CoreWeave 上市时，英伟达既是其投资方，也是其第四大客户；在 CoreWeave 的 IPO 一度可能失败时，英伟达以每股 40 美元锚定认购、为其托底。The Verge 判断，这些依赖英伟达资金与芯片扩张的 neocloud 可能在 2027 年迎来动荡。</p>
+          </div>
+          <h4>来龙去脉</h4>
+          <p>大型云厂商与 AI 实验室的算力需求增长快于传统数据中心建设周期，给了租赁型 GPU 云生存空间：它们更快拿到最新芯片、按需出租，并借高毛利合同融资扩张。英伟达在其中扮演芯片供应商、早期投资人，有时还是客户。这套“投资—采购”循环在需求旺盛时是增长飞轮：英伟达投资扩大生态，生态公司借钱买卡，英伟达确认收入并巩固平台地位；在需求放缓或融资成本上升时，它也可能变成风险传导链，neocloud 的债务、GPU 折旧与长期租约压力会回传到英伟达的订单质量与市场信心。</p>
+          <h4>商业机制：厂商融资与“收入质量”</h4>
+          <p>供应商通过投资、贷款或担保帮客户买自己设备，常被称为“厂商融资”（vendor financing）。它在扩张期能加速渗透，却带来三个问题：第一，收入确认与现金流向可能扭曲需求信号，订单的“最终付款方”需要穿透看；第二，GPU 折旧极快，若工艺迭代或租赁价格下滑快于折旧假设，账面利润与资产价值就会承压；第三，少数 neocloud 贡献显著订单时，其信用会与英伟达收入波动绑定。反过来，若 2027 年 AI 训练与推理需求继续超预期、长期合同带照付不误条款，这些担忧也可能被证明过度保守。</p>
+          <h4>影响对象</h4>
+          <p>对 AI 实验室与模型公司，neocloud 提供了比大云更便宜、更快的算力，但供应商财务承压时，算力连续性、迁移成本与预付款安全都值得纳入合同审查。对 neocloud，2027 年可能是分化年：有长约与低价电力、土地、机房资源的继续扩张，依赖短期租赁与债务滚续的可能被并购或出清。对英伟达，财务敞口与生态影响力是双刃剑，市场会用更严苛的“收入质量”标准审视客户结构。对投资者，AI 基础设施估值不能只看订单总额，还要看客户资金来源、剩余履约义务期限与交易对手信用。</p>
+          <h4>证据边界</h4>
+          <p>The Verge 的报道是媒体分析，核心事实（投资名单、CoreWeave 的“投资方+第四大客户”身份、40 美元锚定 IPO、CNBC 2025 年 3 月报道）可回溯至 Pitchbook 与 CNBC；但“2027 年将动荡”是判断而非既成事实。我们未获取 neocloud 公司 2026 年四季度最新财报或债务明细，也不能确认英伟达各公司最新持股比例与是否追加投资。所谓“循环”指商业结构上的相互依赖，不等于违法、欺诈或收入虚假。</p>
+          <h4>反方与风险</h4>
+          <p>最强反方：算力需求可能仍供不应求，2027 年“动荡”更可能是高增长中的波动而非泡沫破裂；英伟达的股权投资是锁定产能与生态的战略投入，科技巨头历史上也做过类似布局，未必导致系统性风险。其次，CoreWeave 的 IPO 托底发生在 2025 年，其上市后若已改善资产负债表，早期风险可能部分释放。风险在于：市场情绪一旦转向，高杠杆、高折旧的 neocloud 会成为最先被抛售的资产，而英伟达的客户集中度与“循环交易”叙事会被监管与做空机构反复放大。</p>
+          <h4>接下来看什么</h4>
+          <p>一，CoreWeave、Nebius、Lambda 等主要 neocloud 在 2027 年初的财报与融资公告：债务成本、资本开支、客户集中度与剩余履约义务；二，GPU 租赁市场价格（尤其上一代旗舰卡）与利用率，它们比宏观叙事更早反映供需；三，英伟达财报中客户集中度、应收账款与股权投资损益的披露变化。</p>
+          <h4>来源</h4>
+          <ul class="source-list">
+            <li>The Verge — <a href="https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing" target="_blank" rel="noopener noreferrer">Nvidia funded an explosion of AI companies — now it might leave them hanging</a></li>
+            <li>CNBC（2025-03-27，据 The Verge 引述）— <a href="https://www.cnbc.com/2025/03/27/nvidia-to-anchor-coreweave-ipo-at-40-a-share-source-says.html" target="_blank" rel="noopener noreferrer">Nvidia to anchor CoreWeave IPO at $40 a share, source says</a></li>
+          </ul>
+        </article>
+
+        <article id="h5">
+          <h3>五、Claude Desktop 删了 Umber Finch 却被指仍留两套指纹：信任修复比道歉更难（此前报道更新）</h3>
+          <div class="factbox">
+            <p><strong>事实卡片（<span class="tag media">此前报道更新</span>/<span class="tag unverified">待核实个人指控</span>）</strong>：上一期报道：Anthropic 12 月 29 日承认 Claude Desktop 在 12 月 15—27 日进行 Umber Finch 反欺诈测试，涉及不到 10% 的个人账号，采集设备标识、硬件、系统安全设置与网络信息；公司称未读取聊天与文档，测试已关闭、正在删除数据，并在 20.3155.2 移除代码。12 月 30 日，Reddit 用户 u/Present_Hawk5463 发帖称，分析 20.3155.2 后发现仍有 Sift 与 Glistening Summit 两套设备指纹机制：Sift 下载脚本 s-122.js，登录页向 s-cdn.anthropic.com 发起请求，返回 1×1 像素、43 字节的 GIF，URL 携带 79 个参数（屏幕尺寸、内存、CPU 线程数、时区及自动化/隐私浏览/广告拦截检测）；Glistening Summit 运行在客户端内嵌网页应用中，采集 23 项浏览器与设备属性、识别 WebGL 与 Canvas 图形指纹，并将数据提交至与 Umber Finch 相同的接口；部分采集逻辑位于 112,303 字节的 WebAssembly 模块及另 2,165 字节 JS 文件。另有 Windows 用户复核称发现 16 次成功 Sift 请求，上传未证实。IT之家称，截至其发稿 Anthropic 未回应新指称。</p>
+          </div>
+          <h4>来龙去脉</h4>
+          <p>上一期的核心是“道歉—删除—移除代码”的危机处置闭环；本期新变量是：第三方逆向分析声称被移除的只是 Umber Finch，其他设备识别组件仍在。对普通用户，这构成“你删掉的是被曝光的那一个，而不是同类机制”的观感。Claude Desktop 是可读本地文件、运行代码的桌面 Agent，信任不仅涉及隐私，还涉及本地访问边界；Reddit 帖子出现在道歉次日，说明研究者正逐行核对更新包，这会压缩企业“发声明了事”的空间。</p>
+          <h4>技术机制：1×1 GIF 信标、WebGL 指纹与 WebAssembly</h4>
+          <p>Sift 通过登录页加载脚本并发出 1×1 像素 GIF 请求。这类“图片信标”的隐蔽性在于：只要页面加载图片，浏览器就会把 URL 里的查询参数发给服务器，返回的 GIF 小到看不见。参数中的屏幕尺寸、内存、CPU 线程、时区与“是否自动化/隐私浏览/广告拦截”组合起来可形成设备指纹。Glistening Summit 采集 23 项属性并读取 WebGL 与 Canvas 渲染特征——同一型号设备的图形驱动、字体与渲染细微差异可生成稳定标识，即使无 Cookie 也能识别设备。部分逻辑放在 WebAssembly 模块中会提高静态分析难度，这也是“完整采集范围尚不明确”的技术原因。</p>
+          <h4>影响对象</h4>
+          <p>短期看，Anthropic 需决定是否公开回应、在下一版本移除或改名相关组件；企业客户与合规团队会重新评估数据处理协议与终端部署策略，受监管行业对设备指纹更敏感。中期看，这将成为“AI 桌面 Agent 信任”的案例：模型能力越强、本地权限越大，透明度要求越高。</p>
+          <h4>证据边界</h4>
+          <p>新指称来自 Reddit 用户的个人逆向分析与 IT之家转述，我们未独立拆包验证 20.3155.2 客户端，也未获 Anthropic 确认或否认；帖子报文头显示版本 20.3155.1、平台 macOS/Electron、日期 12 月 26 日，与“20.3155.2 稳定版”略有版本差，可能反映抓取时点或不同组件。Windows 用户的“16 次成功 Sift 请求”只能证明请求发生，不能证明采集内容或用途；“与 Umber Finch 相同接口”也来自该开发者。Anthropic 此前“未读取聊天与文档、测试已关闭”的声明仍是对 Umber Finch 的说明，不能自动套用于 Sift/Glistening。</p>
+          <h4>反方与风险</h4>
+          <p>反方一：Sift 这类脚本是常见反欺诈/风控组件，用于防止自动化滥用与支付欺诈，不等于“间谍软件”，与 Umber Finch 并列容易误导。反方二：设备指纹在部分法域可用于安全与防欺诈，若取得同意并符合必要原则可能合法；Reddit 帖子的证据链未经第三方安全机构核实。风险在于：若 Anthropic 不及时透明回应，企业信任损失可能大于技术本身；若行业把“反欺诈”当作不披露采集的理由，AI Agent 的本地权限与隐私边界将继续模糊。</p>
+          <h4>接下来看什么</h4>
+          <p>一，Anthropic 是否就 Sift/Glistening Summit 发声明、更新隐私政策或发布独立审计，以及后续版本的差异；二，是否有第三方安全机构（而非仅 Reddit 用户）确认或反驳。</p>
+          <h4>来源</h4>
+          <ul class="source-list">
+            <li>IT之家 — <a href="https://www.ithome.com/1/049/799.htm" target="_blank" rel="noopener noreferrer">刚道歉删完追踪程序，Claude 桌面版又被抓包暗藏两套“监控脚本”</a></li>
+            <li>IT之家（上一期来源）— <a href="https://www.ithome.com/1/049/283.htm" target="_blank" rel="noopener noreferrer">Anthropic 承认 Claude Desktop 反欺诈测试并称已移除相关代码</a></li>
+            <li>Anthropic 帮助中心（上一期来源）— <a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" target="_blank" rel="noopener noreferrer">Removing a fraud prevention test from Claude</a></li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="card" id="tech">
+        <h2>论文与技术深读</h2>
+        <p class="small">一篇是已公开技术报告与数据集的具身仿真平台，一篇是仍在验证中的“AI 数学大证明”。前者以论文摘要与厂商稿件为主，后者只记录“已提交、审计中、未获承认”。</p>
+
+        <article id="tech1">
+          <h3>技术深读一：ABot-Sim 0——把“可交互 3D 资产”变成机器人训练数据</h3>
+          <h4>研究问题与核心方法</h4>
+          <p>机器人操作策略要在物体与环境间泛化，需要规模化交互数据；真机采集的机器人时间、熟练工人与反复搭景成本高昂。仿真可扩展，但迁移取决于视觉与物理细节还原，此前公开仿真数据资产少、缺可活动部件、场景改动不便。高德 ABot-Sim 0 整合交互式环境构建、可扩展示范生成与策略评估：组件化资产保留部件级交互（微波炉门开合、旋钮范围），环境可由单图/多视角/3DGS（用高斯点云表示场景的新视角合成技术）还原并可重配货架与光照，示范生成有 VR 遥操作与自动流水线两路，后者由 Agent 编写并验证任务程序、随机化布局批量产出轨迹。公开 3,520 个 3D 物体资产与 34 个可编辑室内环境（厂商稿称 3500 多个、14 大类），并在 Hugging Face 与魔搭开放。</p>
+          <h4>实验结论与新意</h4>
+          <p>论文摘要称：仅用仿真示范做任务特定微调，补货（Shelf Stocking，对齐摆正并保持直立）与拣货（Shelf Picking，按指令取物入篮）两项任务的真机成功率均超 90%；实验覆盖三类主要操作任务与两种机器人平台；真机示范数量固定时，加入仿真示范能提升全部三项任务的真机成功率。厂商稿给出更具体的数字：约 1000 条纯仿真数据使两项成功率均达 91.67%；补货的仿真示范从 600 条增至 1000 条时成功率从 71.67% 升至 91.67%；顺序插笔任务在约 200 条真机示范基础上加约 1000 条仿真示范，成功率由 28.33% 升至 73.33%；早餐制作仅用 354 条仿真数据微调，成功率为 72.7%，略高于 261 条真机示范的 68.8%。验证载体是高德的 OpenWAM-α 世界动作模型，在多款双臂机器人上实测。相较既有工作，新意在“部件级可交互资产 + 可重配场景 + Agent 自动扩展示范 + 公开资产与评测管线”。</p>
+          <h4>局限与产业意义</h4>
+          <p>论文 2026 年 12 月 28 日提交（v1，cs.RO，39 位作者），尚未同行评审；实验仅覆盖三类任务与两种机器人平台，成功率为作者自测，不能外推到任意机器人、长时程任务与杂乱家庭环境；部分任务仍需真机示范，说明仿真无法完全替代真实数据；资产物理参数标定精度、3DGS 几何一致性、复杂光照与透明物体下的 sim-to-real 差距未见展开。产业上，机器人最缺的是可复用数据生产工具链：若资产与轨迹在更多团队复现，机器人数据的边际成本将从“逐次真机采集”转向“场景重配置 + 轨迹自动生成”，形成“数据扩大→策略泛化→更多部署→更多真实数据”的飞轮。对高德，这是从地图导航向“物理世界仿真基础设施”延伸的战略动作，成效取决于资产质量、物理真实性与生态采用率。</p>
+          <h4>来源</h4>
+          <ul class="source-list">
+            <li>arXiv:2612.45318（2026-12-28 提交，v1）— <a href="https://arxiv.org/abs/2612.45318" target="_blank" rel="noopener noreferrer">ABot-Sim 0: From Sim-Ready 3D Assets to Real-World Robotic Manipulation</a></li>
+            <li>量子位（高德提供，授权转载）— <a href="https://www.qbitai.com/2026/12/520106.html" target="_blank" rel="noopener noreferrer">高德发布具身仿真平台ABot-Sim 0，打通具身仿真训练全链路，真机补拣货成功率超90%</a></li>
+            <li>数据集与项目页（厂商公布）：<a href="https://huggingface.co/datasets/acvlab/ABot-Sim-0-Assets" target="_blank" rel="noopener noreferrer">Hugging Face</a>、<a href="https://www.modelscope.cn/datasets/amap_cvlab/ABot-Sim-0-Assets" target="_blank" rel="noopener noreferrer">ModelScope</a>、<a href="https://abot-world.amap.com/simulation-assets" target="_blank" rel="noopener noreferrer">ABot-Sim 0 官方项目页</a></li>
+          </ul>
+        </article>
+
+        <article id="tech2">
+          <h3>技术深读二：1800 万行代码的“朗兰兹纲领证明”——验证瓶颈比生成能力更稀缺</h3>
+          <h4>背景、方法与当前状态</h4>
+          <p>朗兰兹纲领由罗伯特·朗兰兹在 1966 年底致安德烈·韦伊的信中提出，核心是建立数论、表示论与代数几何之间系统性的对应关系。安德鲁·怀尔斯 1995 年证明费马大定理，只解决了其中与椭圆曲线相关的线索。据《科学美国人》12 月 29 日报道（IT之家转述），一个匿名 GitHub 账号（仓库 constantterm/gln）公开了约 1800 万行代码、近 100GB 的数学成果，声称证明了朗兰兹纲领大部分内容，覆盖所有一般线性群 GL_n 的情形。MIT 数学家安德鲁·萨瑟兰正牵头组织独立且借助 AI 的审计，截至 12 月 29 日上午尚未发现错误，评估仍在进行。发布者身份未知；此前同等规模证明均出自 OpenAI 或 Anthropic 的内部模型，因此有人推测该发布者可能有权使用其中一家公司的模型（纯属猜测）；仓库 README 的 269 字符描述风格被指与 Anthropic 数学家莱文特·阿尔珀格相似，同样是猜测；代码时间戳带有“12/25/66–12/25/26”，恰好横跨朗兰兹信件 60 周年。报道未给出具体形式化证明系统名称，也未说明多少行由模型自动生成；我们抓取仓库页面时正文被截断，未能核实内容。</p>
+          <h4>为什么值得关注</h4>
+          <p>如果被核实，意义不只在“数学难题被攻克”，更在于“AI 辅助产出的超大规模形式化证明可以被审计”——智利天主教大学数学家埃克托·帕斯滕称，如果正确，这将是自守形式领域“宝贵的工具”。产业含义在于数学证明正从“人类逐行审阅”转向“机器检查 + 专家抽检 + AI 辅助审计”的新范式，交互式定理证明器、可复现审计流程与标准化证明格式等基础设施的重要性将上升。真正稀缺的是可扩展的验证流程、可审计的证明产物与能读懂大规模形式化的专家。</p>
+          <h4>局限与反方</h4>
+          <p>这是典型的“待核实”事件：匿名发布、未经同行评审、审计仅开始一天，AI 辅助审计工具本身也可能存在盲点；1800 万行代码不等于 1800 万行有效证明，可能存在未声明公理、类型漏洞、桩定义或未被完整检查的部分。“最多一天未发现错误”不构成接受。反方还指出，这类匿名“大新闻”可能掺杂炒作甚至玩笑，GitHub 上的宏大证明声明并不总能站住脚。即便审计团队给出“未发现错误”的报告，仍需数学界长期审查；若证明成立，关于“由哪家模型生成、是否违反使用条款”的争论也不会消失——但那是归属问题，不是数学问题。我们无法确认“所有 GL_n”这一覆盖范围是否已被审计团队独立确认。</p>
+          <h4>来源</h4>
+          <ul class="source-list">
+            <li>IT之家（援引《科学美国人》12 月 29 日报道）— <a href="https://www.ithome.com/1/049/914.htm" target="_blank" rel="noopener noreferrer">AI 挑战“数学大统一理论”：约 1800 万行代码、近 100GB 的“神级证明”空降开源社区</a></li>
+            <li>GitHub — <a href="https://github.com/constantterm/gln/" target="_blank" rel="noopener noreferrer">constantterm/gln</a> <span class="src-title">（抓取到 HTTP 200，但正文被截断，仓库细节以媒体报道为准）</span></li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="card" id="products">
+        <h2>模型、产品与开源动态</h2>
+        <p class="small">下表汇总 12 月 30 日—31 日晨经核对的 9 条更新。已在头条或技术深读展开的内容只做简短标注；“可用性”以各机构公开披露为准。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>名称与机构</th><th>类型</th><th>更新内容</th><th>可用性/价格/许可</th><th>值得关注的原因</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Qwen-Audio-4（阿里千问）</td><td>语音模型三件套</td><td>Live 全双工、TTS 138 语言/24 方言、ASR 153 语种；部分后训练在真武 810 上完成。<span class="small">详见头条</span></td><td>千问 AI 平台 API；Live 低至 0.18 元/分钟；CosyVoice 可体验</td><td>实时语音 Agent 供给与价格竞争，国产芯片参与后训练</td></tr>
+              <tr><td>Qwen-Image-3.5（阿里千问）</td><td>图像生成/编辑</td><td>文生图、图生图与多轮连续编辑，最多 10 张参考图，可直出透明通道 RGBA 图像，原生渲染数十种语言；官方称“百轮操作”稳定，Arena 单图编辑 1481 分、国内第一全球第二（厂商口径）</td><td>千问 AI 平台/官方博客；IT之家 12 月 30 日报道</td><td>图像竞争转向多轮编辑一致性与透明图层</td></tr>
+              <tr><td>Kimi 生命科学（月之暗面）</td><td>科研 Agent 套件</td><td>约 20 个科研技能、10 余个生物医学数据库（PubMed、Open Targets、ChEMBL、UniProt 等），覆盖靶点评估、组学分析、蛋白质设计、论文撰写；厂商称 Kimi K3 两周后训练使 BenchBench-Protocol 由 46.9% 升至 71.8%；Neon（基于 Kimi K2.6）在 FrontierXRD 由 2.7% 升至 55.3%</td><td>Kimi Work 与 Kimi.com 上线；开源 MoonEP、Checkpoint Engine、AgentENV、Mooncake</td><td>垂直科研工作流与开放权重</td></tr>
+              <tr><td>openPangu × 昇腾（华为）</td><td>全栈实践代码</td><td>40 天接力打通昇腾 950 与 A3 训推全流程，6 大代码仓开源；厂商数据：505B MoE 在 1024 卡 MXFP8 MFU 达 51.0%，吞吐较 BF16 提升 24.0%，TPOT 9.55→4.80ms、TTFT 2504→460ms</td><td>GitCode 等 6 个代码仓开源（昇腾 CANN 公众号）</td><td>国产芯片软件栈透明度提升，但性能为厂商自测</td></tr>
+              <tr><td>ABot-Sim 0（高德）</td><td>具身仿真平台/数据集</td><td>3,520 个 3D 物体与 34 个可编辑室内环境（技术报告）；厂商称 3500 多个资产、14 大类，真机补货与拣货成功率均 91.67%<span class="small">详见技术深读</span></td><td>Hugging Face/ModelScope 数据集、官方项目页、arXiv 报告</td><td>机器人训练数据基础设施与 Real2Sim2Real 管线</td></tr>
+              <tr><td>Xiaomi-Robotics-2（小米）</td><td>机器人基座模型</td><td>单一模型/权重在未见环境完成 200+ 开放任务；RoboCasa365 平均任务成功率 69.2%，Non-agentic 组第一；汽车工厂两台机器人 20 小时折叠 3294 个料箱；20% 数据微调平均成功率超同等数据最优基线 2 倍；数据来自 20+ 机器人硬件、Ego 与 UMI</td><td>小米发布，未披露开放权重或 API/价格</td><td>长时作业与数据效率，通用大模型之外的具身路线</td></tr>
+              <tr><td>Unsloth Dynamic v3.5（Unsloth）</td><td>量化算法/GGUF 模型</td><td>首发用于 Qwen4-35B-A3B：UD-Q2_K_XL（15.7GB）保留 FP8 整体 95.06%，UD-IQ3_S（17.9GB）96.08%，UD-Q4_K_XL（24.5GB）97.08%，UD-Q8_K_XL（39.9GB）98.45%；厂商称 16GB 内存可跑、RTX 5090 上配合 UD-Q4_K_XL 与自研引擎可达 450 token/s</td><td>Hugging Face 免费；经 Unsloth Desktop 或 llama.cpp 运行</td><td>本地部署门槛下降，4-bit 级量化质量保留成为竞争点</td></tr>
+              <tr><td>Google Pixel Camera Coach</td><td>手机 AI 功能</td><td>2027 年 1 月 31 日从 Pixel 10 与 Pixel 11 相机应用移除；2025 年作为 Pixel 10 首发卖点推出，是继 2025 年 9 月 Daily Hub 后第二个被撤的 Pixel 10 AI 功能，谷歌邮件未说明原因（The Verge 报道）</td><td>Pixel 10/11 用户；移除日期 2027-01-31</td><td>消费级 AI 功能的生命周期与硬件营销承诺的可持续性</td></tr>
+              <tr><td>Claude Desktop 20.3155.2（Anthropic）</td><td>桌面客户端</td><td>Umber Finch 已移除，但被 Reddit 开发者指仍含 Sift 与 Glistening Summit 两套设备指纹机制；Anthropic 未回应新指称<span class="small">详见头条</span></td><td>已推送修复版客户端</td><td>AI Agent 本地权限与设备指纹披露的信任边界</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>第一条线是“国产模型—国产芯片—国产数据”的垂直整合加速。</strong>Qwen-Audio-4 把部分后训练搬到真武 810，华为 openPangu 开源昇腾 950/A3 训推实践代码，高德公开 3D 资产与仿真管线，小米把汽车工厂场景与 20 多种机器人硬件数据纳入同一基座模型。竞争焦点从“谁的参数更大”转向“谁能用更低成本、更可控的算力与数据把模型训练到可用”。但需克制：Qwen 是“部分后训练”，openPangu 是厂商自测，高德与小米的成功率来自提供素材的团队。</p>
+        <p><strong>第二条线是端侧与成本。</strong>Unsloth UD3.5 显示 35B 量级 MoE 在激进量化后仍保留约 95% 以上的整体指标（特定评测、厂商对比），让“单张高端显卡或大内存工作站跑大模型”更现实。但“16GB 内存”未明确是系统内存还是显存，DeepSWE 分数与 450 token/s 均为 Unsloth 自测、且需 RTX 5090 与特定引擎，不等于普通手机或轻薄本可跑。端侧可行，不等于端侧免费或易用。</p>
+        <p><strong>第三条线是垂直科研与 Agent 工作流。</strong>Kimi 生命科学套件把约 20 个科研技能、10 余个数据库与 Kimi K3 后训练结合；Neon 在 FrontierXRD 上的跃升显示“通用模型 + 领域后训练”在材料分析中的潜力。Pixel Camera Coach 的移除则提醒：消费级 AI 功能可能被随时撤下，发布会演示不等于长期承诺。</p>
+      </section>
+
+      <section class="card" id="industry">
+        <h2>产业、资本与政策</h2>
+        <h4>美股：AI 安全事件与利率预期叠加，标普 500 出现“死亡交叉”</h4>
+        <p>据 IT之家援引彭博社 12 月 29 日报道，受谷歌 Gemini 两款模型代码遭窃、叠加美国可能加强 AI 监管的消息影响，美股周二下跌、债券收益率上升。截至纽约时间 13:48，标普 500 跌 0.5%，纳斯达克 100 跌 0.6%，道琼斯跌 0.2%；Alphabet 领跌，芯片股同步走弱。标普 500 的 50 日均线跌破 200 日均线，形成“死亡交叉”；Piper Sandler 的 Craig Johnson 称该指标通常滞后，但仍反映中期下降趋势。10 年期美债收益率上涨 4 个基点至 5.06%，货币市场预计美联储 1 月加息概率约 90%。“Gemini 事件导致下跌”是彭博的归因框架，利率预期同样可能是主导因素。同一报道提到，OpenAI、Anthropic、Alphabet、Meta 与 SpaceX 五家 CEO 将于 2 月 9 日出席美国众议院委员会听证会，就技术安全问题作证。</p>
+        <h4>韩国：逾 9 万亿韩元、目标 10 万亿参数的主权 AI 计划</h4>
+        <p>据 IT之家 12 月 30 日报道，韩国政府将携手民间力量启动自主前沿 AI 开发计划，投入逾 9 万亿韩元（约合人民币 449.91 亿元），挑战 10 万亿参数级模型。计划明年 7 月组建公私合营企业，初期目标 2 万至 4 万亿参数，优先应用于国防、尖端科技及支柱产业。两个团队各获 2,000 块英伟达 B200，明年 4 月新增两个中小或初创主导的联合体、各获 500 块 GPU，最终入选前沿项目的团队需归还此前 GPU。对比美国超大规模厂商动辄数十万卡的集群，2,000 块 B200 并不算大，但韩国试图以“国家牵头 + 规模跃迁 + 产业定向”挤入前沿梯队。目标从 2–4 万亿参数跳到 10 万亿、时间表在 2027 年底至 2028 年上半年，有限算力与人才能否兑现仍是未知，也可能重复“大而不强”的路径。</p>
+        <h4>消费级人形机器人：元点 M1 宣布 5000 台量产交付，口径待独立核实</h4>
+        <p>乐享科技旗下元点机器人 12 月 29 日在苏州举行 M1 人形机器人 5000 台量产下线交付仪式（量子位 12 月 30 日获授权转载的厂商稿）。据该稿，M1 面向家庭、幼教与康养场景，2026 年初推出、10 月开启批量交付；现场 150 台同步登场、自主登车；公司自建约 2000 平方米工厂，称日产能稳定超过 100 台；可靠性测试含 15 万次手臂压测、30 万次摇摆与行走耐久及万次级跌倒爬起，并称获 TÜV 莱茵认证。“全球首款达成这一规模的消费级人形机器人”“全球首家开放量产工厂”均为厂商口径；5000 台是累计下线/交付还是终端激活、个人用户占比、是否有独立审计或订单数据，稿件均未披露。若属实且进入真实家庭，它将是消费级人形机器人商业化的重要样本；若口径模糊，则更多是营销节点。</p>
+        <h4>简讯：OpenAI 董事长谈“AI 外呼替代销售开发”</h4>
+        <p>IT之家 12 月 30 日一则报道提到，OpenAI 董事长布雷特·泰勒在播客中预测，对话式 AI 接管首次外呼会大幅压缩销售开发专员需求；他认为低成本电话能开辟低利润线索的新机会，甚至可实现两个数量级的降本。这并非已发生的裁员数据，而是行业领袖对就业结构变化的公开预判，可与 Meta 录音风波并读：从“AI 是否取代人类工作”的哲学争论，正具体化为“哪些岗位的哪些环节先被自动化”的预算决策。</p>
+      </section>
+
+      <section class="card" id="observe">
+        <h2>今日观察</h2>
+        <p class="small"><span class="tag analysis">编辑分析</span> 以下为本刊判断，不是已证实事实；每条附反方或可能推翻它的条件。</p>
+        <h4>判断一：AI 的核心瓶颈正从“生成能力”转向“验证能力”</h4>
+        <p>谷歌测试环境被窃、Claude Desktop 指纹争议、1800 万行匿名数学证明，共同点是产出规模超过人类逐项核对的带宽：企业需要第三方审计与更透明的安全披露，学术界需要可复现的机器检查。能把这套“验证基础设施”产品化的公司，可能在 2027 年获得类似审计/合规的议价权。反方：这些事件可能只是年末偶发，安全与隐私问题历来在爆发后被修补；若 FBI 调查证明只是孤立黑客事件、Anthropic 澄清 Sift 属于合规反欺诈，市场的“信任折价”可能很快消退。推翻条件：经独立验证的透明报告落地，且监管未出现实质处罚或标准收紧。</p>
+        <h4>判断二：算力资本开支进入“算账期”，2027 年更可能出现结构性分化而非总量崩塌</h4>
+        <p>英伟达—neocloud 的循环投资、CoreWeave IPO 托底、韩国国家队入场，说明算力需求仍有强买方，但资金来源越来越依赖股权、债务与政府信用。边际上，缺乏长约、现金流与低价电力的 neocloud 将承压，拥有真实推理需求与长期合同的算力资产仍可能稀缺，更可能出现“弱玩家出清、强玩家扩张”的分化。反方：若 AI 推理需求持续指数增长，当前担忧都是短期噪音，2027 年反而是业绩兑现年；GPU 租赁公司也可通过向新卡切换、签长约缓解折旧压力。推翻条件：主要 neocloud 连续两个季度下调指引、GPU 现货租赁价格大幅下滑或融资成本飙升。</p>
+        <h4>判断三：应用层“垂直工作流 + 低门槛入口”竞争已开始，但数字多是供给侧自证</h4>
+        <p>Qwen-Audio-4 的低价实时语音 API、Kimi 生命科学套件、小米机器人基座模型、高德仿真平台、元点 5000 台交付，共同描绘出 AI 从聊天走向“干活”的路径：语音做入口，行业 Agent 做形态，机器人与科研做深水区。但本期几乎所有性能、成功率与交付量都来自厂商稿件或作者自测，第三方复现寥寥；Pixel Camera Coach 被移除也提醒消费级 AI 功能可能被快速撤下。更可信的采购标准是独立复现、真实生产连续运行 1000 小时与总拥有成本，而非发布会峰值数字。反方：具身智能与垂直科研本就需要厂商先自证可行性，早期数字难免来自厂商；若生态迅速跟进复现，数字会被证实。推翻条件：独立团队在 2027 年上半年复现小米/高德任务成功率，或第三方对 Qwen-Audio-4 的延迟与意图修正给出正面评测。</p>
+      </section>
+
+      <section class="card" id="watch">
+        <h2>未来 24–72 小时看什么</h2>
+        <ul>
+          <li><strong>已确认：</strong>2027 年 1 月 1 日美股因新年休市；假期流动性偏低，对谷歌代码窃取、Meta 录音的讨论可能在低流动性中被二次放大（编辑提示）。</li>
+          <li><strong>待核实/媒体报道：</strong>美联储 12 月会议纪要（IT之家援引彭博社称周三公布，若已发布以美联储官方文本为准）。重点看市场对 1 月加息预期（当前约 90%）与 10 年期美债收益率（5.06%）的反应，这将影响科技股风险偏好。</li>
+          <li><strong>待确认回应：</strong>Anthropic 是否就 Sift / Glistening Summit 的指称发布声明、更新隐私政策或独立审计；谷歌是否就 FBI 调查范围、被盗代码性质提供更具体披露。</li>
+          <li><strong>已确认但更远期：</strong>2027 年 1 月 31 日 Pixel Camera Coach 从 Pixel 10/11 移除；2027 年 2 月 9 日 OpenAI、Anthropic、Alphabet、Meta、SpaceX CEO 出席美国众议院委员会技术安全听证会；2027 年 4 月韩国新增两个中小/初创主导联合体（各 500 块 GPU），7 月组建公私合营前沿 AI 企业，目标 2027 年底或 2028 年上半年出成果。</li>
+          <li><strong>领域跟踪（预计）：</strong>朗兰兹证明审计的阶段性结论与数学界公开评论；小米、高德、元点等具身智能成果的第三方复现或用户实拍；主要 neocloud 的融资与 2027 年指引。</li>
+        </ul>
+      </section>
+
+      <section class="card" id="reading">
+        <h2>延伸阅读</h2>
+        <ul>
+          <li><a href="https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi" target="_blank" rel="noopener noreferrer">The Verge：Google's Gemini AI code breach is being investigated by the FBI</a>——理解“官方公告只说已知事实、FBI 调查来自单一知情人士”的证据分层。</li>
+          <li><a href="https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing" target="_blank" rel="noopener noreferrer">The Verge：Nvidia funded an explosion of AI companies — now it might leave them hanging</a>——从 CoreWeave IPO 往事切入的“厂商融资”结构，是判断 AI 资本开支质量的关键背景。</li>
+          <li><a href="https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/" target="_blank" rel="noopener noreferrer">TechCrunch：Meta has been selling a sunny story about AI…</a>——把汪滔录音与 Meta 公开叙事并置，适合思考 AI 领导人的公共话语伦理。</li>
+          <li><a href="https://arxiv.org/abs/2612.45318" target="_blank" rel="noopener noreferrer">arXiv:2612.45318：ABot-Sim 0</a>——读摘要即可抓住“3,520 个 3D 资产 + 34 个可编辑室内环境 + 仅仿真微调真机成功率超 90%”的主线。</li>
+          <li><a href="https://www.ithome.com/1/049/914.htm" target="_blank" rel="noopener noreferrer">IT之家：AI 挑战“数学大统一理论”</a>——匿名、开源、AI 审计，这三个关键词足以概括当下 AI 科研最值得追踪的验证难题。</li>
+        </ul>
+      </section>
+
+      <section class="card" id="sources" data-report-count="exclude">
+        <h2>来源与说明</h2>
+        <p class="small">本期共列出 28 个来源与原文链接（含原始机构页面、独立媒体与厂商授权稿）。证据层级说明：谷歌官方博客正文抓取被截断，Google 相关转述以 The Verge 报道为准；FT、NYT 原文未直接打开，仅经 The Verge / IT之家转述；量子位四篇厂商稿件（Qwen-Audio-4、Xiaomi-Robotics-2、ABot-Sim 0、元点机器人）为获授权转载的厂商提供内容，其中的性能与交付数字未获我们独立复现；IT之家部分文章注明图片为占位图。所有外部链接均来自实际打开或由已打开报道明确引用的页面。</p>
+        <ol class="source-list">
+          <li>Google 官方博客 — <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener noreferrer">Unauthorized exfiltration from a testing environment</a></li>
+          <li>The Verge — <a href="https://www.theverge.com/tech/1063227/google-says-a-hacker-stole-code-from-its-ai-testing-environment" target="_blank" rel="noopener noreferrer">Google says a hacker stole code from its AI testing environment</a></li>
+          <li>The Verge — <a href="https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi" target="_blank" rel="noopener noreferrer">Google's Gemini AI code breach is being investigated by the FBI</a></li>
+          <li>Financial Times — <a href="https://www.ft.com/content/85a8f4da-e83f-4b60-8903-e438df930d54" target="_blank" rel="noopener noreferrer">Google investigates AI code theft（链接由 The Verge 引述，原文未直接打开）</a></li>
+          <li>IT之家 — <a href="https://www.ithome.com/1/049/568.htm" target="_blank" rel="noopener noreferrer">Gemini 代码被盗和 AI 监管加码致美股科技股承压，标普 500 现“死亡交叉”</a></li>
+          <li>The Verge — <a href="https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording" target="_blank" rel="noopener noreferrer">Meta's AI chief called humans 'stupid' and predicted a post-AI society where humans don't work</a></li>
+          <li>TechCrunch — <a href="https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/" target="_blank" rel="noopener noreferrer">Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture</a></li>
+          <li>The New York Times — <a href="https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html" target="_blank" rel="noopener noreferrer">Leaked audio of Meta AI chief Alexandr Wang（据 The Verge 链接，原文未直接打开）</a></li>
+          <li>IT之家 — <a href="https://www.ithome.com/1/049/445.htm" target="_blank" rel="noopener noreferrer">Meta 首席 AI 官汪滔被曝私下称“人类太蠢了”，本人后续道歉、称部分言论遭断章取义</a></li>
+          <li>Meta 官方 — <a href="https://about.fb.com/news/2026/08/the-future-is-for-everyone/" target="_blank" rel="noopener noreferrer">The future is for everyone（扎克伯格 2026 年 8 月公开宣言，据 The Verge 引述）</a></li>
+          <li>量子位（阿里提供，授权转载）— <a href="https://www.qbitai.com/2026/12/520085.html" target="_blank" rel="noopener noreferrer">阿里发布新一代语音模型Qwen-Audio-4，语音合成登顶全球第一</a></li>
+          <li>IT之家 — <a href="https://www.ithome.com/1/049/656.htm" target="_blank" rel="noopener noreferrer">用自研真武 810 练出世界最强音：阿里 Qwen-Audio-4-TTS 模型登顶权威 AI 榜单双第一</a></li>
+          <li>IT之家 — <a href="https://www.ithome.com/1/049/799.htm" target="_blank" rel="noopener noreferrer">刚道歉删完追踪程序，Claude 桌面版又被抓包暗藏两套“监控脚本”</a></li>
+          <li>IT之家（上一期来源）— <a href="https://www.ithome.com/1/049/283.htm" target="_blank" rel="noopener noreferrer">Anthropic 承认 Claude Desktop 反欺诈测试并称已移除相关代码</a></li>
+          <li>Anthropic 帮助中心（上一期来源）— <a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" target="_blank" rel="noopener noreferrer">Removing a fraud prevention test from Claude</a></li>
+          <li>IT之家 — <a href="https://www.ithome.com/1/049/815.htm" target="_blank" rel="noopener noreferrer">阿里千问发布 Qwen-Image-3.5 模型：生图编辑一体化，百轮操作稳如初</a></li>
+          <li>IT之家 — <a href="https://www.ithome.com/1/049/575.htm" target="_blank" rel="noopener noreferrer">实验室排错能力反超 Claude Opus 5.5：月之暗面发布 Kimi 生命科学套件</a></li>
+          <li>Kimi 官方 — <a href="https://www.kimi.com/news/open-model-for-science" target="_blank" rel="noopener noreferrer">Open Models for Science：科研工作者如何使用 Kimi</a> <span class="src-title">（抓取正文被截断）</span></li>
+          <li>量子位（小米提供，授权转载）— <a href="https://www.qbitai.com/2026/12/520099.html" target="_blank" rel="noopener noreferrer">小米发布Xiaomi-Robotics-2，走向真实世界的通用机器人基座模型</a></li>
+          <li>量子位（高德提供，授权转载）— <a href="https://www.qbitai.com/2026/12/520106.html" target="_blank" rel="noopener noreferrer">高德发布具身仿真平台ABot-Sim 0，打通具身仿真训练全链路，真机补拣货成功率超90%</a></li>
+          <li>arXiv — <a href="https://arxiv.org/abs/2612.45318" target="_blank" rel="noopener noreferrer">ABot-Sim 0: From Sim-Ready 3D Assets to Real-World Robotic Manipulation</a></li>
+          <li>量子位（元点机器人提供，授权转载）— <a href="https://www.qbitai.com/2026/12/520116.html" target="_blank" rel="noopener noreferrer">元点机器人达成全球首个5000台消费级人形机器人量产交付，全球首度开放消费级人形机器人量产工厂</a></li>
+          <li>The Verge — <a href="https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing" target="_blank" rel="noopener noreferrer">Nvidia funded an explosion of AI companies — now it might leave them hanging</a></li>
+          <li>CNBC（据 The Verge 引述）— <a href="https://www.cnbc.com/2025/03/27/nvidia-to-anchor-coreweave-ipo-at-40-a-share-source-says.html" target="_blank" rel="noopener noreferrer">Nvidia to anchor CoreWeave IPO at $40 a share, source says</a></li>
+          <li>IT之家 — <a href="https://www.ithome.com/1/049/661.htm" target="_blank" rel="noopener noreferrer">16GB 内存就能跑：Unsloth 量化阿里 Qwen4 AI 大模型，单张 RTX 5090 每秒狂飙 450 词元</a>（转述 Wccftech 12 月 29 日报道）</li>
+          <li>IT之家 — <a href="https://www.ithome.com/1/049/681.htm" target="_blank" rel="noopener noreferrer">历时 40 天接力：openPangu 打通昇腾 950 与 A3 训推全流程，6 大代码仓开源</a></li>
+          <li>IT之家 — <a href="https://www.ithome.com/1/049/956.htm" target="_blank" rel="noopener noreferrer">韩国启动前沿 AI 开发计划，将投入逾 9 万亿韩元挑战 10 万亿参数模型</a></li>
+          <li>The Verge — <a href="https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature" target="_blank" rel="noopener noreferrer">Google pulls yet another Pixel AI feature that it hyped at launch</a></li>
+          <li>IT之家 — <a href="https://www.ithome.com/1/049/999.htm" target="_blank" rel="noopener noreferrer">OpenAI 董事长布雷特·泰勒谈 AI 外呼替代销售开发（据 IT之家 12 月 30 日报道）</a></li>
+          <li>IT之家（援引《科学美国人》12 月 29 日报道）— <a href="https://www.ithome.com/1/049/914.htm" target="_blank" rel="noopener noreferrer">AI 挑战“数学大统一理论”：约 1800 万行代码、近 100GB 的“神级证明”空降开源社区</a></li>
+          <li>GitHub — <a href="https://github.com/constantterm/gln/" target="_blank" rel="noopener noreferrer">constantterm/gln</a> <span class="src-title">（抓取正文被截断，细节以媒体报道为准）</span></li>
+        </ol>
+        <p class="small">说明：本期覆盖窗口以北京时间计算，统计截至 2026-12-31 06:30。“此前报道更新”指上一期（2026-12-30）已报道事件的后续；朗兰兹匿名证明为独立新事件，与上一期 OpenAI 强 BSD 证明无关。部分报道中的“今年/去年夏天”等时间表述存在口径差异，已在正文标注。本刊不构成投资建议。</p>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <p>生成时间：2026-12-31 06:45（北京时间）｜覆盖窗口：2026-12-30 06:40 — 2026-12-31 06:30｜来源数量：31｜阅读时长估算：约 30–34 分钟（按正文约 350–400 字/分钟计算，网址、来源清单、代码、导航与页脚不计入正文）。</p>
+    <p>内容可能存在遗漏或更新，以原始来源为准。涉及诉讼、监管草案、媒体报道、个人说法与厂商自测的内容，请以正式文本、法院认定、官方调查或独立评测为准。</p>
+  </footer>
+</div>
+
+<button class="back-top" id="backTop" type="button" aria-label="回到顶部">↑</button>
+<script>
+(function () {
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem('ai-daily-theme'); } catch (e) {}
+  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  var btn = document.getElementById('themeBtn');
+  if (btn) btn.addEventListener('click', function () {
+    var dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('ai-daily-theme', next); } catch (e) {}
+  });
+  var bar = document.getElementById('progress');
+  var back = document.getElementById('backTop');
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    if (bar) bar.style.width = p.toFixed(2) + '%';
+    if (back) back.classList.toggle('show', h.scrollTop > 600);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+  if (back) back.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+})();
+</script>
+</body>
+</html>

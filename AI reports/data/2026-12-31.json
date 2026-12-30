@@ -1,0 +1,572 @@
+{
+    "date":  "2026-12-31",
+    "title":  "AI 的年末压力测试：代码泄露、算力循环与落地冲刺",
+    "generatedAt":  "2026-12-31T06:45:00+08:00",
+    "timeWindow":  {
+                       "start":  "2026-12-30T06:40:00+08:00",
+                       "end":  "2026-12-31T06:30:00+08:00",
+                       "plannedCutoff":  "2026-12-31T06:30:00+08:00",
+                       "timezone":  "Asia/Shanghai"
+                   },
+    "readingTimeMinutes":  31.7,
+    "wordCount":  11737,
+    "wordCountUnit":  "汉字（正文，不含来源清单、导航、页脚与代码）",
+    "summary":  "Gemini 4 双版本代码遭窃、FBI 调查据报介入；Meta 首席 AI 官闭门录音引发公开叙事与内部判断的反差；Qwen-Audio-4 把实时语音做成 Agent 入口并披露部分后训练落在国产真武 810 芯片上；英伟达投资 neocloud 的“算力循环”被 The Verge 质疑；Claude Desktop 设备指纹争议出现后续指称。落地侧，小米机器人基座模型、高德 ABot-Sim 0、Kimi 生命科学科研套件同时推进，消费级人形机器人元点 M1 宣称 5000 台量产交付。",
+    "sections":  [
+                     {
+                         "id":  "quick",
+                         "title":  "3 分钟速览"
+                     },
+                     {
+                         "id":  "mainline",
+                         "title":  "今日主线"
+                     },
+                     {
+                         "id":  "headlines",
+                         "title":  "头条深读"
+                     },
+                     {
+                         "id":  "tech",
+                         "title":  "论文与技术深读"
+                     },
+                     {
+                         "id":  "products",
+                         "title":  "模型、产品与开源动态"
+                     },
+                     {
+                         "id":  "industry",
+                         "title":  "产业、资本与政策"
+                     },
+                     {
+                         "id":  "observe",
+                         "title":  "今日观察"
+                     },
+                     {
+                         "id":  "watch",
+                         "title":  "未来 24–72 小时看什么"
+                     },
+                     {
+                         "id":  "reading",
+                         "title":  "延伸阅读"
+                     },
+                     {
+                         "id":  "sources",
+                         "title":  "来源与说明"
+                     }
+                 ],
+    "items":  [
+                  {
+                      "id":  "gemini4-code-theft-fbi",
+                      "title":  "Gemini 4 双版本代码遭窃，FBI 调查据报介入",
+                      "category":  "隐私与安全",
+                      "status":  "官方确认（谷歌公告，经 The Verge 转述）+ 媒体报道（FT 援引知情人士）",
+                      "summary":  "谷歌称 2026 年 12 月 24—25 日一名攻击者利用涉及员工凭证的漏洞进入其 AI 测试环境，取得 Gemini 4 Hydrogen 与 Gemini 4 Carbon 两个版本的代码后被阻断；谷歌称未发现模型被篡改、无内部人员参与，也无迹象显示客户、用户或训练数据被访问。The Verge 12 月 30 日援引《金融时报》称 FBI 已介入调查。",
+                      "whyItMatters":  "前沿实验室的竞争壁垒不只在模型权重，也在评测工具、数据管道与测试环境；一个传统凭证漏洞就能把“预发布代码”变成地缘政治与资本市场事件，AI 安全预算需要从提示层安全延伸到基础网络安全。",
+                      "facts":  [
+                                    "攻击时间为 2026 年 12 月 24 日至 25 日；攻击者经涉及员工凭证的漏洞进入 AI 测试环境。",
+                                    "被取得代码的是 Gemini 4 Hydrogen 与 Gemini 4 Carbon 两个版本；谷歌称已阻断访问。",
+                                    "谷歌称未发现模型被篡改、内部人员参与，也无迹象显示客户、用户或训练数据被访问，其他模型未受影响。",
+                                    "The Verge 援引 FT 称 FBI 已介入调查、谷歌正配合；谷歌与 FBI 均未公开确认，被盗范围未确认。",
+                                    "谷歌官方博客正文在抓取时被截断，公告内容以 The Verge 转述为准。"
+                                ],
+                      "analysis":  "代码与权重需要分开看：代码可能包括训练框架、推理栈、评测工具与安全过滤逻辑，泄露更接近商业与技术机密失窃，而非模型能力被复制；但它仍可能帮对手少走工程弯路。谷歌措辞强调“无迹象（no indication）”而非“不可能”，市场把股价下跌主要归因于该事件也可能误读，因为当日美债收益率与利率预期同样在定价。",
+                      "risks":  [
+                                    "FBI 介入仅有单一知情人士说法，尚未官方确认。",
+                                    "攻击者身份、是否勒索、被盗代码量与是否含评测数据均未披露。",
+                                    "若证实权重或评测数据亦被窃，影响性质将完全不同。"
+                                ],
+                      "watchNext":  [
+                                        "FBI 或谷歌是否在 48 小时内给出更具体披露。",
+                                        "谷歌企业客户与安全合作伙伴的后续沟通，以及是否出现监管问询。",
+                                        "2027 年 2 月 9 日美国众议院听证会的议题设置。"
+                                    ],
+                      "sources":  [
+                                      {
+                                          "name":  "Google 官方博客",
+                                          "title":  "Unauthorized exfiltration from a testing environment",
+                                          "url":  "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+                                          "type":  "official"
+                                      },
+                                      {
+                                          "name":  "The Verge",
+                                          "title":  "Google says a hacker stole code from its AI testing environment",
+                                          "url":  "https://www.theverge.com/tech/1063227/google-says-a-hacker-stole-code-from-its-ai-testing-environment",
+                                          "type":  "media"
+                                      },
+                                      {
+                                          "name":  "The Verge",
+                                          "title":  "Google\u0027s Gemini AI code breach is being investigated by the FBI",
+                                          "url":  "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+                                          "type":  "media"
+                                      },
+                                      {
+                                          "name":  "Financial Times",
+                                          "title":  "Google investigates AI code theft",
+                                          "url":  "https://www.ft.com/content/85a8f4da-e83f-4b60-8903-e438df930d54",
+                                          "type":  "media"
+                                      },
+                                      {
+                                          "name":  "IT之家",
+                                          "title":  "Gemini 代码被盗和 AI 监管加码致美股科技股承压，标普 500 现“死亡交叉”",
+                                          "url":  "https://www.ithome.com/1/049/568.htm",
+                                          "type":  "media"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "meta-wang-leaked-audio",
+                      "title":  "Meta 首席 AI 官闭门录音：公开叙事与内部判断的反差",
+                      "category":  "产业/治理",
+                      "status":  "媒体报道（NYT 获取录音，The Verge/TechCrunch/IT之家转述）+ 本人回应（媒体转述）",
+                      "summary":  "《纽约时报》12 月 29 日报道称获取 Meta 首席 AI 官汪滔在加州一场闭门活动上的录音，他用侮辱性措辞称“人类太蠢”，并称 AI 在创办企业方面肯定会比人类更出色、预测后 AI 社会人类无需工作。风险投资人尼尔·梅塔称录音出自 Greenoaks 内部活动，他当时要求汪滔讨论可能令人不安的未来情景；汪滔随后在 X 致歉，称本着辩论精神发言、部分言论遭断章取义，自己非常重视 AI 风险并相信可以缓解。",
+                      "whyItMatters":  "当负责人的私下判断与“未来属于每个人”的公开承诺出现落差，公司治理、招聘与政策游说中的可信承诺会被折价；它也把“AI 是否会取代人类工作”的抽象争论具体化为高管价值观与监管听证的质询点。",
+                      "facts":  [
+                                    "录音由《纽约时报》2026 年 12 月 29 日报道获取；汪滔 29 岁，任 Meta 首席 AI 官。",
+                                    "The Verge 与 TechCrunch 转述的措辞包括“我们真是一群弱智，人类太蠢了”“AI 在创办企业方面肯定会比人类更出色”。",
+                                    "汪滔在 X 回应称自己当时以辩论精神探讨争议情景，部分言论被断章取义，并强调重视 AI 风险。",
+                                    "扎克伯格 2026 年 8 月公开宣言强调“未来属于每个人”，与私下表达形成对照。"
+                                ],
+                      "analysis":  "AI 领导人的公开表态承担着对投资人、监管者与人才的三重功能；闭门表达与公开叙事出现系统性落差时，企业的“可信承诺”会被折价。汪滔的辩护即便属实，也不能完全消解问题：私人言论不能直接证明政策，却能暴露决策者的默认假设。",
+                      "risks":  [
+                                    "录音语境与剪辑完整性未经独立核验；NYT 原文未直接打开。",
+                                    "活动时间口径不一：The Verge 称“今年”，IT之家译称“去年夏天”。",
+                                    "把私人言论直接等同于公司政策可能夸大因果，但完全降格为无关也会削弱领导者价值观承诺的可信度。"
+                                ],
+                      "watchNext":  [
+                                        "完整录音或其他在场者是否公开更多上下文，Meta 是否发布正式声明。",
+                                        "2027 年 2 月 9 日众议院听证会上是否就 AI 取代劳动与高管言论发问。",
+                                        "Meta 招聘与 AI 安全团队公开承诺是否出现可观察变化。"
+                                    ],
+                      "sources":  [
+                                      {
+                                          "name":  "The Verge",
+                                          "title":  "Meta\u0027s AI chief called humans \u0027stupid\u0027 and predicted a post-AI society where humans don\u0027t work",
+                                          "url":  "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+                                          "type":  "media"
+                                      },
+                                      {
+                                          "name":  "TechCrunch",
+                                          "title":  "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
+                                          "url":  "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
+                                          "type":  "media"
+                                      },
+                                      {
+                                          "name":  "The New York Times",
+                                          "title":  "Leaked audio of Meta AI chief Alexandr Wang",
+                                          "url":  "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
+                                          "type":  "media"
+                                      },
+                                      {
+                                          "name":  "IT之家",
+                                          "title":  "Meta 首席 AI 官汪滔被曝私下称“人类太蠢了”，本人后续道歉、称部分言论遭断章取义",
+                                          "url":  "https://www.ithome.com/1/049/445.htm",
+                                          "type":  "media"
+                                      },
+                                      {
+                                          "name":  "Meta 官方",
+                                          "title":  "The future is for everyone（扎克伯格 2026 年 8 月公开宣言，据 The Verge 引述）",
+                                          "url":  "https://about.fb.com/news/2026/08/the-future-is-for-everyone/",
+                                          "type":  "official"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "qwen-audio-4",
+                      "title":  "Qwen-Audio-4：语音成为 Agent 新入口，部分后训练落在真武 810",
+                      "category":  "模型/语音",
+                      "status":  "公司发布/厂商口径（第三方榜单排名为厂商援引）",
+                      "summary":  "2026 年 12 月 30 日阿里巴巴发布 Qwen-Audio-4 系列，含实时交互 Live、语音合成 TTS 与语音识别 ASR，三款均通过千问 AI 平台提供 API，Live 每分钟低至 0.18 元，也可通过 CosyVoice 体验。厂商称 Live 为原生全双工模型、在 FDB 评测六项中五项第一；TTS 支持 138 种语言、24 种方言、新增 7 种中英文口音，厂商称登顶 Artificial Analysis 语音合成与声音复刻双榜；ASR 支持 153 种语言，16 个重点语种平均错误率较上代下降 42.2% 并引入视觉上下文。部分后训练在平头哥真武 810 芯片上完成。",
+                      "whyItMatters":  "实时全双工语音把“输入方式”变成“任务执行入口”，低价 API 可能成为客服、外呼、车载与会议场景的采购基线；更关键的是，国产自研芯片从推理环节走到了参与后训练，虽然仍非全量训练。",
+                      "facts":  [
+                                    "发布时间 2026 年 12 月 30 日；发布方阿里巴巴（千问）。",
+                                    "Live 每分钟低至 0.18 元；三款模型均通过千问 AI 平台 API 提供，CosyVoice 可体验。",
+                                    "TTS 支持 138 种语言、24 种方言、新增 7 种中英文口音；DRAMA-Eval 中文错误率 2.16%、英文 3.69%（厂商称参评最低）。",
+                                    "ASR 支持 153 种语言，16 个重点语种平均错误率较上代下降 42.2%，可结合共享屏幕内容识别专业术语。",
+                                    "部分后训练基于平头哥真武 810 完成语言模型与声学模型联合训练；厂商称单卡每小时 465 万 token、60 小时语音。"
+                                ],
+                      "analysis":  "全双工（full-duplex）要求模型在持续收音时判断何时说话、停顿与插话，难点在流式音频编码、低延迟推理与对话状态管理。真武 810 参与的是后训练（对齐、蒸馏、强化学习等），而非从零预训练全部模型，且训练稳定为厂商表述、无第三方审计。语音入口把 Agent 竞争从文本框推向实时交互，声音复刻与情绪控制也会放大深度伪造与侵权治理压力。",
+                      "risks":  [
+                                    "性能与榜单信息几乎全部来自阿里提供的稿件，FDB 样本、对照模型版本与测量口径未公开。",
+                                    "0.18 元/分钟通常对应基础档或特定条件；未在平台独立复核榜单。",
+                                    "全双工在噪声、回声、网络抖动与打断恢复下的真实表现仍待独立评测；声音复刻存在滥用风险。"
+                                ],
+                      "watchNext":  [
+                                        "第三方对 Live 延迟分位数（P50/P95）、打断恢复率与嘈杂环境识别表现的评测。",
+                                        "千问 AI 平台实际定价页、限流条件与企业客户公开的规模化部署案例。"
+                                    ],
+                      "sources":  [
+                                      {
+                                          "name":  "量子位（阿里提供，授权转载）",
+                                          "title":  "阿里发布新一代语音模型Qwen-Audio-4，语音合成登顶全球第一",
+                                          "url":  "https://www.qbitai.com/2026/12/520085.html",
+                                          "type":  "media"
+                                      },
+                                      {
+                                          "name":  "IT之家",
+                                          "title":  "用自研真武 810 练出世界最强音：阿里 Qwen-Audio-4-TTS 模型登顶权威 AI 榜单双第一",
+                                          "url":  "https://www.ithome.com/1/049/656.htm",
+                                          "type":  "media"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "nvidia-neocloud-loop",
+                      "title":  "英伟达的“算力循环”：投资 neocloud、再买回芯片，风险为何指向 2027 年",
+                      "category":  "产业/算力",
+                      "status":  "媒体报道/分析（The Verge，援引 Pitchbook 与 CNBC 旧闻）",
+                      "summary":  "The Verge 12 月 30 日报道聚焦 neocloud（购买英伟达芯片、再把算力租给 AI 公司的新型 GPU 云），据 Pitchbook 数据列出英伟达投资的 CoreWeave、Crusoe、Lambda、Nebius、Nscale、GMI Cloud、Volta、IREN 等，并提及英伟达自 2023 年以来投资的一百多家 AI 初创。文章称 CoreWeave 上市时英伟达既是投资方也是其第四大客户，IPO 危险时英伟达以每股 40 美元锚定认购托底，并判断这些 neocloud 可能在 2027 年迎来动荡。",
+                      "whyItMatters":  "当同一家芯片公司同时是供应商、投资人、有时还是客户，“收入质量”与需求信号的穿透难度上升；neocloud 的债务、GPU 折旧与长期租约会成为 2027 年 AI 基础设施融资与估值的关键变量。",
+                      "facts":  [
+                                    "The Verge 报道日期 2026 年 12 月 30 日；被列出的 neocloud 包括 CoreWeave、Crusoe、Lambda、Nebius、Nscale、GMI Cloud、Volta、IREN。",
+                                    "The Verge 称英伟达自 2023 年以来投资了一百多家 AI 初创。",
+                                    "CoreWeave 上市时英伟达既是投资方也是其第四大客户；Nvidia 曾以每股 40 美元为 CoreWeave IPO 托底（CNBC 2025 年 3 月 27 日报道）。",
+                                    "The Verge 判断相关 neocloud 可能在 2027 年迎来动荡；该判断为媒体分析，不是既成事实。"
+                                ],
+                      "analysis":  "厂商融资（vendor financing）在扩张期能加速渗透，但会带来收入确认与现金流扭曲、GPU 折旧假设风险以及客户集中度回传。2027 年更可能是结构性分化而非总量崩塌：有长约、低价电力与机房资源的继续扩张，依赖短期租赁与债务滚续的被并购或出清。",
+                      "risks":  [
+                                    "“2027 年动荡”是判断而非事实，也未获取 neocloud 2026 年四季度最新财报或债务明细。",
+                                    "若推理需求继续指数增长、长期合同带照付不误条款，担忧可能被证明过度保守。",
+                                    "“循环”指商业结构上的相互依赖，不等于违法、欺诈或收入虚假。"
+                                ],
+                      "watchNext":  [
+                                        "CoreWeave、Nebius、Lambda 等主要 neocloud 在 2027 年初的财报与融资公告：债务成本、资本开支、客户集中度与剩余履约义务。",
+                                        "GPU 租赁市场价格与利用率。",
+                                        "英伟达财报中客户集中度、应收账款与股权投资损益的披露变化。"
+                                    ],
+                      "sources":  [
+                                      {
+                                          "name":  "The Verge",
+                                          "title":  "Nvidia funded an explosion of AI companies — now it might leave them hanging",
+                                          "url":  "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+                                          "type":  "media"
+                                      },
+                                      {
+                                          "name":  "CNBC（据 The Verge 引述）",
+                                          "title":  "Nvidia to anchor CoreWeave IPO at $40 a share, source says",
+                                          "url":  "https://www.cnbc.com/2025/03/27/nvidia-to-anchor-coreweave-ipo-at-40-a-share-source-says.html",
+                                          "type":  "media"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "claude-desktop-fingerprint-followup",
+                      "title":  "Claude Desktop 删了 Umber Finch 却被指仍留两套指纹：信任修复比道歉更难（此前报道更新）",
+                      "category":  "隐私与安全",
+                      "status":  "此前报道更新（上一期为官方确认与媒体报道）；新指称为待核实个人指控（Reddit 用户逆向分析，Anthropic 未回应）",
+                      "summary":  "上一期报道 Anthropic 12 月 29 日承认 Claude Desktop 在 12 月 15—27 日进行 Umber Finch 反欺诈测试，涉及不到 10% 的个人账号，声称未读取聊天与文档、测试已关闭并在 20.3155.2 移除代码。12 月 30 日 Reddit 用户 u/Present_Hawk5463 称分析发现 20.3155.2 仍含 Sift 与 Glistening Summit 两套设备指纹机制：Sift 通过登录页脚本向 s-cdn.anthropic.com 发 1×1 像素、43 字节 GIF 请求，URL 带 79 个参数；Glistening Summit 采集 23 项浏览器与设备属性、识别 WebGL 与 Canvas 图形指纹，并将数据提交至与 Umber Finch 相同的接口。截至 IT之家发稿 Anthropic 未回应新指称。",
+                      "whyItMatters":  "Claude Desktop 是可读本地文件、运行代码的桌面 Agent；用户信任不仅涉及隐私，还涉及本地访问边界。若行业把“反欺诈”当作不披露采集的理由，AI Agent 的本地权限与隐私边界将继续模糊。",
+                      "facts":  [
+                                    "上一期事实：Anthropic 12 月 29 日承认 Umber Finch 测试（12 月 15—27 日、不到 10% 个人账号），称测试关闭、正在删除数据并在 20.3155.2 移除。",
+                                    "12 月 30 日 Reddit 帖称 Sift 下载脚本 s-122.js，登录页向 s-cdn.anthropic.com 发请求，返回 1×1 像素、43 字节 GIF，URL 携带 79 个参数。",
+                                    "帖称 Glistening Summit 运行在客户端内嵌网页应用中，采集 23 项浏览器与设备属性、识别 WebGL 与 Canvas 图形指纹，提交至与 Umber Finch 相同接口。",
+                                    "部分采集逻辑位于 112,303 字节 WebAssembly 模块及另 2,165 字节 JS 文件；另有 Windows 用户称发现 16 次成功 Sift 请求，上传未证实。",
+                                    "IT之家称截至其发稿 Anthropic 未回应新指称。"
+                                ],
+                      "analysis":  "1×1 GIF 是典型“图片信标”：页面加载即把 URL 查询参数发给服务器；这些参数组合可形成设备指纹，用于判断异常终端。WebGL/Canvas 渲染特征与 WebAssembly 模块提高静态分析难度。Anthropic 此前“未读取聊天与文档、测试已关闭”的声明仅针对 Umber Finch，不能自动套用于 Sift/Glistening Summit。",
+                      "risks":  [
+                                    "新指称来自个人逆向分析与 IT之家转述，未独立拆包验证，也未获 Anthropic 确认或否认。",
+                                    "帖子报文头显示版本 20.3155.1、日期 12 月 26 日，与 20.3155.2 稳定版略有版本差。",
+                                    "Sift 属常见反欺诈/风控组件，与 Umber Finch 并列可能误导；设备指纹在部分法域若取得同意并符合必要原则可能合法。"
+                                ],
+                      "watchNext":  [
+                                        "Anthropic 是否就 Sift/Glistening Summit 发声明、更新隐私政策或发布独立审计。",
+                                        "是否有第三方安全机构确认或反驳 Reddit 用户的发现。"
+                                    ],
+                      "sources":  [
+                                      {
+                                          "name":  "IT之家",
+                                          "title":  "刚道歉删完追踪程序，Claude 桌面版又被抓包暗藏两套“监控脚本”",
+                                          "url":  "https://www.ithome.com/1/049/799.htm",
+                                          "type":  "media"
+                                      },
+                                      {
+                                          "name":  "IT之家（上一期来源）",
+                                          "title":  "Anthropic 承认 Claude Desktop 反欺诈测试并称已移除相关代码",
+                                          "url":  "https://www.ithome.com/1/049/283.htm",
+                                          "type":  "media"
+                                      },
+                                      {
+                                          "name":  "Anthropic 帮助中心（上一期来源）",
+                                          "title":  "Removing a fraud prevention test from Claude",
+                                          "url":  "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+                                          "type":  "official"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "abot-sim-0",
+                      "title":  "高德 ABot-Sim 0：具身智能仿真平台与 Real2Sim2Real 数据管线",
+                      "category":  "论文与技术",
+                      "status":  "论文摘要/厂商口径",
+                      "summary":  "高德 12 月 29—30 日发布 ABot-Sim 0 具身仿真平台，官方开源 3D 资产与数据集并发布技术报告，称 3,520 个 3D 物体、34 个可编辑室内环境，用于生成机器人操作训练数据。在真机补货与拣货任务上，成功率达到 91.67%（厂商口径）。",
+                      "whyItMatters":  "机器人基础模型的瓶颈是数据。ABot-Sim 0 把 3D 资产、可编辑场景和 Real2Sim2Real 管线开放，降低了从仿真到真机迁移门槛，也可能成为具身数据的行业基础设施。",
+                      "facts":  [
+                                    "ABot-Sim 0 由高德发布，含开放数据集与 arXiv 技术报告。",
+                                    "含 3,520 个 3D 物体与 34 个可编辑室内环境（官方与论文摘要口径）。",
+                                    "真机补货与拣货成功率均 91.67%，为厂商自测。",
+                                    "管线包含 Real2Sim2Real 与可达性感知采样；VR 遥操作与自动流水线两路采集。"
+                                ],
+                      "analysis":  "高德把地图与导航时代积累的空间建模能力迁移到机器人训练场景。优势在于以较低成本规模化生成带接触标注的操作轨迹；局限在于仿真物理与真实世界的差距、场景多样性不足，且成功率高度依赖具体硬件与任务设定。",
+                      "risks":  [
+                                    "成功率、物体数量等数据来自厂商与作者自测，尚无独立复现。",
+                                    "论文细节来自公开摘要，可能存在未披露的样本与硬件选择偏差。",
+                                    "部分任务仍需真机示范，仿真无法完全替代真实数据。"
+                                ],
+                      "watchNext":  [
+                                        "第三方团队利用该数据集复现的成功率曲线与真机迁移效果。",
+                                        "高德是否持续扩充资产库与开发者工具。"
+                                    ],
+                      "sources":  [
+                                      {
+                                          "name":  "高德 ABot-Sim 0 项目页",
+                                          "title":  "ABot-Sim 0: Embodied Simulation Platform and Dataset",
+                                          "url":  "https://abot-world.amap.com/simulation-assets",
+                                          "type":  "official_project"
+                                      },
+                                      {
+                                          "name":  "Hugging Face",
+                                          "title":  "acvlab/ABot-Sim-0-Assets",
+                                          "url":  "https://huggingface.co/datasets/acvlab/ABot-Sim-0-Assets",
+                                          "type":  "official_dataset"
+                                      },
+                                      {
+                                          "name":  "量子位",
+                                          "title":  "高德首款具身仿真平台与世界模型工作台发布，开源 3500+3D 资产",
+                                          "url":  "https://www.qbitai.com/2026/12/520106.html",
+                                          "type":  "media"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "langlands-anonymous-proof",
+                      "title":  "约 1800 万行、近 100GB 的匿名“朗兰兹纲领证明”正在接受独立审计",
+                      "category":  "论文与技术",
+                      "status":  "待核实/审计中（匿名 GitHub 发布，MIT 数学家 Andrew Sutherland 牵头 AI 辅助审计，尚未获数学界正式承认）",
+                      "summary":  "GitHub 匿名用户发布约 1800 万行代码、近 100GB 内容，声称证明朗兰兹纲领大部分内容（各一般线性群 GL_n 情形）。《科学美国人》12 月 29 日报道称，MIT 数学家 Andrew Sutherland 牵头独立 AI 辅助审计，截至当日上午未发现错误、评估继续。发布者身份未知，报道推测其可能有权使用 OpenAI 或 Anthropic 内部模型，属待核实信息。",
+                      "whyItMatters":  "此前 Claude Opus 5.5 与 GPT-5.3 Pro 的公开证明都先由 AI 生成再经漫长人工审查；如果匿名发布经审计成立，将说明 AI 数学证明可能早已在公共视野之外发生。它也把学术验证流程推向“AI 辅助审查”的新范式。",
+                      "facts":  [
+                                    "匿名 GitHub 用户发布约 1800 万行代码、近 100GB，声称证明朗兰兹纲领大部分内容，涵盖所有一般线性群 GL_n 情形。",
+                                    "MIT 数学家 Andrew Sutherland 牵头独立 AI 辅助审计；截至 2026 年 12 月 29 日上午未发现错误、评估继续（《科学美国人》报道，IT之家转述）。",
+                                    "发布者身份未知，其算力与模型来源均为外界猜测，无证据。",
+                                    "朗兰兹纲领由 Robert Langlands 1960 年代末提出，联系数论、表示论与代数几何；Wiles 1995 年只证明其中一条线索（费马大定理）即轰动。",
+                                    "发布者日期标记为 12 月 25 日；代码仓库被抓取到 HTTP 200 但内容截断。"
+                                ],
+                      "analysis":  "朗兰兹纲领要把数论、表示论与代数几何统一：每个自守表示（复杂对称性的“模式”）都应有一个伽罗瓦表示（简单的“根”）负责，这有点像知道一个多项式由哪些数构成即可反推多项式。ABP 框架是串联“复杂性理论—组合学—代数几何—表示论”的地图。审稿人面对百万行级证明无法逐行检查，只能依赖 AI 辅助审计与机器检查，这使得“可验证性”本身成为瓶颈。",
+                      "risks":  [
+                                    "尚未经正式期刊评审，Sutherland 只是“未发现错误”而非“验证成功”。",
+                                    "匿名发布者身份、算力与模型来源均无证据；GitHub 上的宏大证明声明并不总能站住脚。",
+                                    "AI 辅助审计本身存在误差与可解释性风险，审计结论仍需数学界细分确认。"
+                                ],
+                      "watchNext":  [
+                                        "Sutherland 团队审计是否持续无错误并走向正式论文或期刊评审。",
+                                        "发布者身份是否会公开，以及是否披露所用 AI 模型与算力。"
+                                    ],
+                      "sources":  [
+                                      {
+                                          "name":  "IT之家",
+                                          "title":  "人类攻克黎曼猜想第一步？朗兰兹纲领大部分被证明？官方紧急调查！",
+                                          "url":  "https://www.ithome.com/1/049/914.htm",
+                                          "type":  "media"
+                                      },
+                                      {
+                                          "name":  "GitHub（匿名仓库）",
+                                          "title":  "Anonymous repository claiming Langlands program proof",
+                                          "url":  "https://github.com/constantterm/gln/",
+                                          "type":  "secondary"
+                                      },
+                                      {
+                                          "name":  "Scientific American（据 IT之家转述）",
+                                          "title":  "Coverage of the anonymous Langlands program proof claim",
+                                          "url":  "https://www.scientificamerican.com/article/mathematicians-are-scrambling-to-verify-a-possibly-revolutionary-ai-generated-proof/",
+                                          "type":  "media"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "xiaomi-robotics-2",
+                      "title":  "小米发布 Xiaomi-Robotics-2 通用机器人基座模型",
+                      "category":  "产品/具身智能",
+                      "status":  "公司发布（厂商自测）",
+                      "summary":  "12 月 30 日小米发布 Xiaomi-Robotics-2 机器人基座模型，称单一模型/权重在未见环境完成 200 多项开放任务，RoboCasa365 平均任务成功率 69.2%、Non-agentic 组第一；汽车工厂两台机器人 20 小时折叠 3294 个料箱；20% 数据微调平均成功率超同等数据最优基线 2 倍。未披露开放权重或 API 与价格。",
+                      "whyItMatters":  "通用机器人基座模型走向长时连续作业与数据效率竞争，小米用汽车工厂实景与 20 多种机器人硬件数据验证跨本体迁移，显示具身智能从演示走向产线的尝试。",
+                      "facts":  [
+                                    "单一模型/权重在未见环境完成 200 多项开放任务（厂商口径）。",
+                                    "RoboCasa365 平均任务成功率 69.2%，Non-agentic 组第一。",
+                                    "汽车工厂两台机器人 20 小时折叠 3294 个料箱。",
+                                    "20% 数据微调平均成功率为同等数据最优基线 2 倍。"
+                                ],
+                      "analysis":  "路线用 VLM、动作解码头、历史动作与仿真数据飞轮组合；若长时作业与数据效率成立，可能降低新场景适配成本。成功率的可比性仍受基准、硬件与任务设计影响。",
+                      "risks":  [
+                                    "RoboCasa365 等成绩为厂商自测，未有第三方复现。",
+                                    "未披露开放权重或 API，生态可用性不明确。",
+                                    "工厂时长与料箱数量是演示口径，不等于长期生产稳定性。"
+                                ],
+                      "watchNext":  [
+                                        "模型是否开源或开放 API，价格如何。",
+                                        "独立团队在 RoboCasa365 或真实产线的复现结果。"
+                                    ],
+                      "sources":  [
+                                      {
+                                          "name":  "量子位",
+                                          "title":  "小米发布 Xiaomi-Robotics-2 通用机器人基座模型",
+                                          "url":  "https://www.qbitai.com/2026/12/520099.html",
+                                          "type":  "media"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "qwen-image-35",
+                      "title":  "阿里 Qwen-Image-3.5 图像模型：直出透明通道 RGBA",
+                      "category":  "模型/图像",
+                      "status":  "媒体转述官方博客（厂商口径）",
+                      "summary":  "阿里 Qwen 团队 12 月 30 日发布 Qwen-Image-3.5 图像生成/编辑模型，支持文生图、图生图与多轮连续编辑，最多 10 张参考图，可直出透明通道 RGBA 图像，原生渲染数十种语言。官方称“百轮操作”稳定，Arena 单图编辑 1481 分、国内第一全球第二。",
+                      "whyItMatters":  "图像竞争从“单张出图质量”转向多轮编辑一致性与透明图层，直出 RGBA 让电商海报、游戏素材与设计工作流更容易直接复用生成结果。",
+                      "facts":  [
+                                    "支持文生图、图生图与多轮连续编辑，最多 10 张参考图。",
+                                    "可直出透明通道 RGBA 图像，原生渲染数十种语言。",
+                                    "官方称“百轮操作”稳定，Arena 单图编辑 1481 分、国内第一全球第二。"
+                                ],
+                      "analysis":  "RGBA 直出解决了“生成后还要抠图”的一段工作流，但编辑一致性与文字渲染在多轮迭代后是否真的不崩，需要独立基准验证。",
+                      "risks":  [
+                                    "ArtArena 排名与“百轮稳定”均为厂商口径。",
+                                    "透明通道边缘质量与复杂文字渲染仍待实际测试。"
+                                ],
+                      "watchNext":  [
+                                        "独立团队对多轮编辑一致性与 RGBA 边缘质量的评测。",
+                                        "千问 AI 平台上的定价与调用限制。"
+                                    ],
+                      "sources":  [
+                                      {
+                                          "name":  "IT之家",
+                                          "title":  "阿里发布 Qwen-Image-3.5 图像模型：支持多轮连续编辑与透明通道",
+                                          "url":  "https://www.ithome.com/1/049/815.htm",
+                                          "type":  "media"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "openpangu-ascend",
+                      "title":  "华为 openPangu 开源昇腾 950/A3 训推全流程实践代码",
+                      "category":  "模型/芯片",
+                      "status":  "公司发布（厂商自测）",
+                      "summary":  "华为 openPangu 与昇腾团队 12 月 30 日通过昇腾 CANN 公众号宣布，40 天接力打通昇腾 950 与 A3 训推全流程，并在 GitCode 等 6 个代码仓开源实践代码。厂商数据：505B MoE 在 1024 卡 MXFP8 下 MFU 达 51.0%，吞吐较 BF16 提升 24.0%，TPOT 9.55→4.80ms、TTFT 2504→460ms。",
+                      "whyItMatters":  "从“芯片可用”到“训推全流程可复现”需要软件栈与工程实践开放；开源代码让外部团队能验证昇腾在大模型训练与推理上的真实表现。",
+                      "facts":  [
+                                    "40 天接力打通昇腾 950 与 A3 训推全流程，6 大代码仓开源。",
+                                    "505B MoE 在 1024 卡 MXFP8 下 MFU 51.0%（厂商自测）。",
+                                    "吞吐较 BF16 提升 24.0%，TPOT 9.55→4.80ms、TTFT 2504→460ms。"
+                                ],
+                      "analysis":  "开源实践代码降低了迁移门槛，但性能数据来自厂商自测，可复现性、稳定性与规模上限仍要看外部团队的实际训练结果。",
+                      "risks":  [
+                                    "性能与稳定性均为厂商口径，无第三方审计。",
+                                    "MXFP8 等格式与具体模型/内核版本的适用条件需要核对。"
+                                ],
+                      "watchNext":  [
+                                        "外部团队在开源代码仓复现 MFU 与延迟指标的结果。",
+                                        "更多模型在昇腾 950/A3 上训练的公开案例。"
+                                    ],
+                      "sources":  [
+                                      {
+                                          "name":  "IT之家",
+                                          "title":  "华为 openPangu 开源昇腾 950/A3 训推全流程实践代码",
+                                          "url":  "https://www.ithome.com/1/049/681.htm",
+                                          "type":  "media"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "unsloth-ud35",
+                      "title":  "Unsloth Dynamic v3.5 量化：Qwen4-35B-A3B 在 15.7GB 保留 FP8 95.06%",
+                      "category":  "开源/量化",
+                      "status":  "公司发布/厂商自测",
+                      "summary":  "Unsloth 12 月 30 日发布 Unsloth Dynamic v3.5 量化算法，首发用于 Qwen4-35B-A3B：UD-Q2_K_XL（15.7GB）保留 FP8 整体 95.06%，UD-IQ3_S（17.9GB）96.08%，UD-Q4_K_XL（24.5GB）97.08%，UD-Q8_K_XL（39.9GB）98.45%。可在 Hugging Face 免费获取，经 Unsloth Desktop 或 llama.cpp 运行。",
+                      "whyItMatters":  "35B 量级 MoE 在激进量化后仍保留约 95% 以上整体指标（厂商特定评测），让单张高端显卡或大内存工作站跑大模型更现实，端侧与本地部署门槛继续下降。",
+                      "facts":  [
+                                    "UD-Q2_K_XL 15.7GB 保留 FP8 整体 95.06%；UD-IQ3_S 17.9GB 为 96.08%。",
+                                    "UD-Q4_K_XL 24.5GB 为 97.08%；UD-Q8_K_XL 39.9GB 为 98.45%。",
+                                    "厂商称 16GB 内存可跑、RTX 5090 配合 UD-Q4_K_XL 与自研引擎可达 450 token/s。",
+                                    "Hugging Face 免费获取。"
+                                ],
+                      "analysis":  "量化算法与推理引擎成为开源生态竞争点；但 16GB 未明确是系统内存还是显存，DeepSWE 分数与速度均为 Unsloth 自测且依赖特定硬件与引擎，端侧可行不等于端侧免费或易用。",
+                      "risks":  [
+                                    "性能、速度与内存门槛均为厂商自测，条件有限定。",
+                                    "量化模型在不同任务上的真实质量损失仍待独立评测。"
+                                ],
+                      "watchNext":  [
+                                        "独立评测者在真实任务上对比 UD-Q2/Q4 与 FP8 的质量差距。",
+                                        "更多模型支持 Unsloth Dynamic v3.5 的时间表。"
+                                    ],
+                      "sources":  [
+                                      {
+                                          "name":  "IT之家",
+                                          "title":  "Unsloth 发布 Dynamic v3.5 量化算法，15.7GB 版本保留 FP8 超 95% 性能",
+                                          "url":  "https://www.ithome.com/1/049/661.htm",
+                                          "type":  "media"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "korea-sovereign-ai",
+                      "title":  "韩国拟投入逾 9 万亿韩元挑战 10 万亿参数主权 AI",
+                      "category":  "产业/政策",
+                      "status":  "媒体报道（IT之家援引韩媒）",
+                      "summary":  "IT之家 12 月 30 日报道，韩国政府将携手民间力量启动自主前沿 AI 开发计划，投入逾 9 万亿韩元（约合人民币 449.91 亿元），挑战 10 万亿参数级模型。计划 2027 年 7 月组建公私合营企业，初期目标 2 万至 4 万亿参数，优先应用于国防、尖端科技及支柱产业。",
+                      "whyItMatters":  "在中美之外，主权 AI 成为国家产业政策的新载体；但 2,000 块英伟达 B200 的初始算力与 10 万亿参数目标之间仍存在明显落差。",
+                      "facts":  [
+                                    "投入逾 9 万亿韩元（约合人民币 449.91 亿元），目标 10 万亿参数级模型。",
+                                    "计划明年 7 月组建公私合营企业，初期目标 2 万至 4 万亿参数。",
+                                    "两个团队各获 2,000 块英伟达 B200；明年 4 月新增两个中小或初创主导联合体，各获 500 块 GPU。"
+                                ],
+                      "analysis":  "国家牵头 + 规模跃迁 + 产业定向是路线特征；对比美国超大规模厂商数十万卡集群，韩国试图以政策资本挤入前沿梯队，但有限算力与人才能否兑现仍存疑。",
+                      "risks":  [
+                                    "参数目标能否实现高度依赖后续预算与算力扩容。",
+                                    "既有项目转型落地支持可能削弱基础研究投入。",
+                                    "10 万亿参数的时间表为媒体报道，需以官方文件确认。"
+                                ],
+                      "watchNext":  [
+                                        "2027 年 7 月公私合营企业的正式成立与预算落地。",
+                                        "更多 GPU 采购与美韩 AI 合作细节。"
+                                    ],
+                      "sources":  [
+                                      {
+                                          "name":  "IT之家",
+                                          "title":  "韩国携手民间启动自主前沿 AI 开发计划，投入逾 9 万亿韩元",
+                                          "url":  "https://www.ithome.com/1/049/956.htm",
+                                          "type":  "media"
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "yuandian-m1-5000",
+                      "title":  "元点机器人 M1 宣称 5000 台量产交付，消费级人形机器人口径待核实",
+                      "category":  "产业/机器人",
+                      "status":  "媒体报道（量子位授权转载厂商稿，厂商口径待独立核实）",
+                      "summary":  "乐享科技旗下元点机器人 12 月 29 日在苏州举行 M1 人形机器人 5000 台量产下线交付仪式。M1 面向家庭、幼教与康养场景，2026 年初推出、10 月开启批量交付；公司称自建约 2000 平方米工厂、日产能稳定超 100 台，并称获 TÜV 莱茵多项认证。",
+                      "whyItMatters":  "若 5000 台确实进入真实家庭，它将是消费级人形机器人商业化的重要样本；若口径模糊，则更像营销节点。",
+                      "facts":  [
+                                    "12 月 29 日在苏州举行 5000 台量产下线交付仪式，现场 150 台同步登场。",
+                                    "自建约 2000 平方米工厂，称日产能稳定超过 100 台。",
+                                    "可靠性测试含 15 万次手臂压测、30 万次摇摆与行走耐久及万次级跌倒爬起，并称获 TÜV 莱茵认证。"
+                                ],
+                      "analysis":  "“全球首款达成这一规模”“全球首家开放量产工厂”均为厂商口径；5000 台是累计下线/交付还是终端激活、个人用户占比、是否有独立审计或订单数据，稿件均未披露。",
+                      "risks":  [
+                                    "交付数量与终端激活、个人用户占比口径不明。",
+                                    "可靠性测试与认证均为厂商自述，缺少第三方审计。",
+                                    "消费级人形机器人量产不等于可持续的售后与使用价值。"
+                                ],
+                      "watchNext":  [
+                                        "是否有独立机构或用户披露实际激活与使用情况。",
+                                        "元点后续订单、产能与售后网络建设。"
+                                    ],
+                      "sources":  [
+                                      {
+                                          "name":  "量子位（厂商稿，授权转载）",
+                                          "title":  "全球首个消费级人形机器人 5000 台量产交付！元点 M1 正式下线",
+                                          "url":  "https://www.qbitai.com/2026/12/520116.html",
+                                          "type":  "media"
+                                      }
+                                  ]
+                  }
+              ],
+    "sourceCount":  31
+}
