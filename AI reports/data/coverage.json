@@ -2,6 +2,61 @@
     "version":  1,
     "issues":  [
                    {
+                       "date":  "2027-01-01",
+                       "title":  "算力、监管与开源的三重关口：站在 2027 年门口的 AI 行业",
+                       "coverageStart":  "2026-12-31T06:30:00+08:00",
+                       "coverageEnd":  "2027-01-01T06:30:00+08:00",
+                       "readingTimeMinutes":  30.4,
+                       "wordCount":  11544,
+                       "keywords":  [
+                                        "SpaceX 120万块 Blackwell GB300",
+                                        "马斯克 Epoch AI 数据中心排名",
+                                        "SpaceX 第三季度超级智能营收 75.6 亿美元",
+                                        "SpaceX 第四季度资本开支 350亿至400亿美元",
+                                        "Anthropic 租用 SpaceX 算力",
+                                        "纽约时报 2500亿美元芯片采购",
+                                        "TRACE 法案 开源模型实名下载",
+                                        "戈特海默 穆勒纳尔",
+                                        "Hugging Face GitHub 下载记录 IP",
+                                        "Gemini 3.8 Flash 3.6 Flash 涨价翻倍",
+                                        "Gemini API 2027年1月1日 标准价",
+                                        "中国电信 Xing4.1-Flash 开源",
+                                        "昇腾 910C 8192张 MindSpore",
+                                        "星辰语义大模型 Apache-2.0",
+                                        "Grok 蒸馏 Claude 纽约时报",
+                                        "SpaceX 切断 Anthropic 访问权限 吴宇怀",
+                                        "Blackbox AI 蒸馏",
+                                        "马斯克 回应 130万亿 Token",
+                                        "小米 XR-2 具身基座模型",
+                                        "腾讯总办全员信 AI 革命最前线",
+                                        "马化腾 刘炽平 100T Token",
+                                        "百曜科技 Halo 生命科学 RSI",
+                                        "自变量 云深处 WALL-B 绝影X30",
+                                        "B站 AI无限竞技场",
+                                        "流形空间 Manifold AI A1轮 3亿元",
+                                        "XeeAGI-Vision 时空稀疏视觉",
+                                        "华为昇腾 Atlas 650E vLLM-Ascend"
+                                    ],
+                       "sourceLinks":  [
+                                           "https://www.ithome.com/1/050/315.htm",
+                                           "https://www.ithome.com/1/050/312.htm",
+                                           "https://www.ithome.com/1/050/618.htm",
+                                           "https://www.ithome.com/1/050/221.htm",
+                                           "https://www.ithome.com/1/050/634.htm",
+                                           "https://www.ithome.com/1/050/232.htm",
+                                           "https://www.ithome.com/1/050/668.htm",
+                                           "https://www.qbitai.com/2026/12/520277.html",
+                                           "https://www.qbitai.com/2026/12/520348.html",
+                                           "https://www.qbitai.com/2026/12/520317.html",
+                                           "https://www.qbitai.com/2026/12/520306.html",
+                                           "https://www.qbitai.com/2026/12/520408.html",
+                                           "https://www.qbitai.com/2026/12/520322.html",
+                                           "https://techcrunch.com/category/artificial-intelligence/",
+                                           "https://www.qbitai.com/"
+                                       ],
+                       "notes":  "2027-01-01 期覆盖 2026-12-31 06:30 至 2027-01-01 06:30（北京时间）。头条：SpaceX 算力家底与资本开支、TRACE 开源模型实名下载提案、Gemini Flash 价格翻倍、中国电信 Xing4.1-Flash 昇腾全栈开源、Grok 蒸馏 Claude 报道；另含 XeeAGI-Vision、小米 XR-2、腾讯全员信、流形空间融资等。"
+                   },
+                   {
                        "date":  "2026-12-31",
                        "title":  "AI 的年末压力测试：代码泄露、算力循环与落地冲刺",
                        "coverageStart":  "2026-12-30T06:40:00+08:00",
@@ -270,5 +325,5 @@
                        "notes":  "AI 日报新目录首期；覆盖过去24小时，并对12月28日已发速览中的重点做深度展开；48–72小时内关键背景已标注为背景/媒体。"
                    }
                ],
-    "lastUpdated":  "2026-12-31T06:45:00+08:00"
+    "lastUpdated":  "2027-01-01T06:43:00+08:00"
 }

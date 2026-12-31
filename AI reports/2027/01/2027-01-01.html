@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="2027年1月1日 AI 深度日报：SpaceX 逾 120 万块 Blackwell 算力与资本开支；开源模型下载实名登记的 TRACE 法案；Gemini Flash 新年起价格翻倍；中国电信昇腾全栈开源的 Xing4.1-Flash；Grok 蒸馏 Claude 的媒体报道；小米 XR-2、腾讯全员信与国产具身模型动态。">
+  <title>AI 日报｜2027-01-01｜算力、监管与开源的三重关口：站在 2027 年门口的 AI 行业</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f7fb;
+      --bg-soft: #eef3ff;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --text: #182133;
+      --muted: #5c6b82;
+      --line: #dfe6f0;
+      --accent: #1d4ed8;
+      --accent-2: #0f766e;
+      --warn: #b45309;
+      --danger: #b91c1c;
+      --analysis: #6d28d9;
+      --shadow: 0 14px 34px rgba(20, 32, 56, .08);
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0a0f1d;
+        --bg-soft: #101a31;
+        --card: #101827;
+        --card-2: #0d1524;
+        --text: #e8eef8;
+        --muted: #a8b5c9;
+        --line: #263349;
+        --accent: #8ab4ff;
+        --accent-2: #5eead4;
+        --warn: #fbbf24;
+        --danger: #fca5a5;
+        --analysis: #c4b5fd;
+        --shadow: 0 14px 34px rgba(0, 0, 0, .35);
+      }
+    }
+    html[data-theme="light"] { color-scheme: light; --bg:#f5f7fb; --bg-soft:#eef3ff; --card:#fff; --card-2:#f8fafc; --text:#182133; --muted:#5c6b82; --line:#dfe6f0; --accent:#1d4ed8; --accent-2:#0f766e; --warn:#b45309; --danger:#b91c1c; --analysis:#6d28d9; }
+    html[data-theme="dark"] { color-scheme: dark; --bg:#0a0f1d; --bg-soft:#101a31; --card:#101827; --card-2:#0d1524; --text:#e8eef8; --muted:#a8b5c9; --line:#263349; --accent:#8ab4ff; --accent-2:#5eead4; --warn:#fbbf24; --danger:#fca5a5; --analysis:#c4b5fd; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 15% -10%, var(--bg-soft), transparent 42%), var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.85;
+      font-size: 16px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); z-index: 1000; }
+    .topbar { position: fixed; top: 10px; right: 14px; z-index: 999; display: flex; gap: 8px; }
+    .icon-btn { border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 999px; padding: 7px 12px; font-size: 13px; cursor: pointer; box-shadow: var(--shadow); }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 34px 0 80px; }
+    .hero { border: 1px solid var(--line); background: var(--card); border-radius: 24px; padding: clamp(22px, 4vw, 46px); box-shadow: var(--shadow); }
+    .eyebrow { color: var(--accent); font-weight: 800; letter-spacing: .12em; font-size: 12px; text-transform: uppercase; }
+    h1 { font-size: clamp(28px, 4.4vw, 46px); line-height: 1.22; margin: 12px 0 16px; letter-spacing: -.02em; }
+    .dek { font-size: 18px; color: var(--muted); margin: 0 0 24px; }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 20px 0; }
+    .meta-card { background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+    .meta-card b { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .meta-card span { font-size: 15px; font-weight: 700; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 700; line-height: 1.4; padding: 2px 9px; border-radius: 999px; border: 1px solid transparent; vertical-align: 1px; }
+    .tag.fact { color: #065f46; background: #d1fae5; border-color: #6ee7b7; }
+    .tag.media { color: #854d0e; background: #fef3c7; border-color: #fcd34d; }
+    .tag.unverified { color: #991b1b; background: #fee2e2; border-color: #fca5a5; }
+    .tag.analysis { color: #5b21b6; background: #ede9fe; border-color: #c4b5fd; }
+    html[data-theme="dark"] .tag.fact { color:#6ee7b7; background:#063d31; border-color:#0f766e; }
+    html[data-theme="dark"] .tag.media { color:#fcd34d; background:#3b2a08; border-color:#92400e; }
+    html[data-theme="dark"] .tag.unverified { color:#fca5a5; background:#3b0d0d; border-color:#7f1d1d; }
+    html[data-theme="dark"] .tag.analysis { color:#c4b5fd; background:#2e1065; border-color:#6d28d9; }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) .tag.fact { color:#6ee7b7; background:#063d31; border-color:#0f766e; }
+      html:not([data-theme="light"]) .tag.media { color:#fcd34d; background:#3b2a08; border-color:#92400e; }
+      html:not([data-theme="light"]) .tag.unverified { color:#fca5a5; background:#3b0d0d; border-color:#7f1d1d; }
+      html:not([data-theme="light"]) .tag.analysis { color:#c4b5fd; background:#2e1065; border-color:#6d28d9; }
+    }
+    .layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 26px; margin-top: 26px; align-items: start; }
+    .toc { position: sticky; top: 20px; border: 1px solid var(--line); background: var(--card); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); max-height: calc(100vh - 40px); overflow: auto; }
+    .toc h2 { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin: 0 0 10px; }
+    .toc a { display: block; padding: 5px 0; font-size: 14px; color: var(--text); }
+    .toc a:hover { color: var(--accent); }
+    main { min-width: 0; }
+    section.card { border: 1px solid var(--line); background: var(--card); border-radius: var(--radius); padding: clamp(18px, 3vw, 30px); margin: 0 0 22px; box-shadow: var(--shadow); }
+    h2 { font-size: clamp(22px, 3vw, 30px); line-height: 1.3; margin: 0 0 14px; letter-spacing: -.01em; }
+    h3 { font-size: clamp(19px, 2.4vw, 24px); line-height: 1.4; margin: 6px 0 12px; }
+    h4 { font-size: 16px; margin: 20px 0 8px; color: var(--accent); }
+    p { margin: 0 0 14px; }
+    ul, ol { padding-left: 1.25em; margin: 0 0 14px; }
+    li { margin-bottom: 8px; }
+    .lead { font-size: 17px; }
+    .quick-list li { margin-bottom: 10px; }
+    .factbox { background: var(--card-2); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 14px 16px; margin: 12px 0 18px; }
+    .factbox p { margin-bottom: 8px; }
+    .factbox p:last-child { margin-bottom: 0; }
+    .callout { background: color-mix(in srgb, var(--bg-soft) 70%, transparent); border: 1px dashed var(--line); border-radius: 12px; padding: 13px 15px; margin: 14px 0; }
+    .analysis-box { border-left: 4px solid var(--analysis); background: color-mix(in srgb, var(--analysis) 7%, var(--card)); border-radius: 12px; padding: 14px 16px; margin: 16px 0; }
+    .warn-box { border-left: 4px solid var(--warn); background: color-mix(in srgb, var(--warn) 8%, var(--card)); border-radius: 12px; padding: 14px 16px; margin: 16px 0; }
+    .danger-box { border-left: 4px solid var(--danger); background: color-mix(in srgb, var(--danger) 7%, var(--card)); border-radius: 12px; padding: 14px 16px; margin: 16px 0; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin: 14px 0 18px; }
+    .stat { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; }
+    .stat b { display: block; font-size: 20px; line-height: 1.2; color: var(--accent); }
+    .stat span { font-size: 12px; color: var(--muted); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; margin: 14px 0 18px; }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 14px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+    th { background: var(--card-2); font-size: 12px; color: var(--muted); letter-spacing: .02em; }
+    tr:last-child td { border-bottom: 0; }
+    .small { font-size: 13px; color: var(--muted); }
+    .source-list li { margin-bottom: 9px; word-break: break-word; }
+    .source-list .src-title { color: var(--muted); font-size: 13px; }
+    .back-top { position: fixed; right: 16px; bottom: 18px; z-index: 998; border: 1px solid var(--line); background: var(--card); color: var(--text); width: 42px; height: 42px; border-radius: 50%; cursor: pointer; box-shadow: var(--shadow); display: none; }
+    .back-top.show { display: block; }
+    footer { color: var(--muted); font-size: 13px; margin-top: 28px; line-height: 1.8; }
+    .toc-mobile { display: none; }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { display: none; }
+      .toc-mobile { display: block; margin-bottom: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 12px 14px; }
+      .toc-mobile summary { cursor: pointer; font-weight: 700; }
+      .toc-mobile nav { margin-top: 10px; }
+      .toc-mobile a { display: block; padding: 4px 0; }
+      .topbar { top: 8px; right: 8px; }
+    }
+    @media print {
+      body { background: #fff; color: #111; font-size: 11pt; }
+      #progress, .topbar, .toc, .toc-mobile, .back-top { display: none !important; }
+      .wrap { width: 100%; padding: 0; }
+      .hero, section.card { box-shadow: none; border: 1px solid #bbb; break-inside: avoid; }
+      .layout { display: block; }
+      a { color: #111; text-decoration: underline; }
+      .table-wrap { overflow: visible; }
+      table { min-width: 0; font-size: 9pt; }
+    }
+      p.report-timing { margin: 0 0 14px; padding: 8px 14px; border-radius: 10px; background: var(--bg-soft); color: var(--muted); font-size: 13px; border: 1px solid var(--line); }
+  </style>
+<!-- daily-report:2027-01-01:44396dd6c9e19a3af3f14a4bf5c4f4161644f9ca5702cfaa31f6186ef009e10e -->
+</head>
+
+<body>
+<div id="progress" aria-hidden="true"></div>
+<div class="topbar">
+  <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色">浅色/深色</button>
+</div>
+
+<div class="wrap">
+<p class="report-timing">期号 <time datetime="2027-01-01">2027-01-01</time>｜覆盖窗口（北京时间）<time datetime="2026-12-31T06:30:00+08:00">2026-12-31 06:30</time> 至 <time datetime="2027-01-01T06:30:00+08:00">2027-01-01 06:30</time>（实际截稿）</p>
+  <header class="hero" id="top">
+    <div class="eyebrow">AI Daily Deep Dive · 2027-01-01</div>
+    <h1>算力、监管与开源的三重关口：站在 2027 年门口的 AI 行业</h1>
+    <p class="dek">新年第一天，没有等待中的“最强模型”发布会，却有三件事同时在收紧行业的水位：SpaceX 亮出超过 120 万块 Blackwell 的算力家底并把资本开支推向新量级；美国议员提出要求开源模型下载前实名登记的 TRACE 法案；谷歌 Gemini Flash 的优惠价在新年第一天翻倍。与之相对，中国电信以 8192 张昇腾芯片全栈训练并开源 Xing4.1-Flash，国内具身智能与视觉模型继续以“效率”和“部署”抢跑。2027 年的第一道考题，是算力扩张的账单、开源分发的规则，以及模型价格能否回到可持续的区间。</p>
+    <div class="meta-grid">
+      <div class="meta-card"><b>本期字数估算</b><span>约 11,500 字（正文中文字符）</span></div>
+      <div class="meta-card"><b>预计深读时长</b><span>约 29–33 分钟</span></div>
+      <div class="meta-card"><b>覆盖时间窗口</b><span>2026-12-31 06:30 — 2027-01-01 06:30</span></div>
+      <div class="meta-card"><b>核对来源数量</b><span>15 个来源链接（原始来源与独立媒体）</span></div>
+    </div>
+    <p class="small">计算口径：正文按约 350–400 字/分钟估算；网址、来源清单、代码、导航和页脚不计入正文字数。本期覆盖北京时间 2026 年 12 月 31 日 06:30 至 2027 年 1 月 1 日 06:30 首次发布或出现实质进展的事件；此前背景只用于解释。厂商自测、媒体转述、待核实信息与编辑分析分别标注，引用数据请以原始来源为准。</p>
+    <p><a href="#quick"><strong>→ 3 分钟速览入口</strong></a></p>
+    <div class="legend" aria-label="内容标签说明">
+      <span class="tag fact">官方确认</span>
+      <span class="tag media">媒体报道</span>
+      <span class="tag unverified">待核实/个人说法</span>
+      <span class="tag analysis">编辑分析</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="toc" aria-label="目录">
+      <h2>目录</h2>
+      <nav>
+        <a href="#quick">3 分钟速览</a>
+        <a href="#mainline">今日主线</a>
+        <a href="#headlines">头条深读</a>
+        <a href="#h1">1. SpaceX 的 120 万块 Blackwell</a>
+        <a href="#h2">2. TRACE 法案与开源实名下载</a>
+        <a href="#h3">3. Gemini Flash 价格翻倍</a>
+        <a href="#h4">4. 中国电信 Xing4.1-Flash</a>
+        <a href="#h5">5. Grok 蒸馏 Claude 争议</a>
+        <a href="#tech">论文与技术深读</a>
+        <a href="#products">模型、产品与开源</a>
+        <a href="#industry">产业、资本与政策</a>
+        <a href="#observe">今日观察</a>
+        <a href="#watch">未来 24–72 小时</a>
+        <a href="#reading">延伸阅读</a>
+        <a href="#sources">来源与说明</a>
+      </nav>
+    </aside>
+
+    <main>
+      <details class="toc-mobile">
+        <summary>展开目录</summary>
+        <nav>
+          <a href="#quick">3 分钟速览</a>
+          <a href="#mainline">今日主线</a>
+          <a href="#h1">1. SpaceX 的 120 万块 Blackwell</a>
+          <a href="#h2">2. TRACE 法案与开源实名下载</a>
+          <a href="#h3">3. Gemini Flash 价格翻倍</a>
+          <a href="#h4">4. 中国电信 Xing4.1-Flash</a>
+          <a href="#h5">5. Grok 蒸馏 Claude 争议</a>
+          <a href="#tech">论文与技术深读</a>
+          <a href="#products">模型、产品与开源</a>
+          <a href="#industry">产业、资本与政策</a>
+          <a href="#observe">今日观察</a>
+          <a href="#watch">未来 24–72 小时</a>
+          <a href="#reading">延伸阅读</a>
+          <a href="#sources">来源与说明</a>
+        </nav>
+      </details>
+
+      <section class="card" id="quick">
+        <h2>3 分钟速览</h2>
+        <ol class="quick-list">
+          <li><span class="tag media">官方口径/媒体报道</span> <strong>SpaceX 亮出算力家底：马斯克 12 月 30 日回应 Epoch AI 数据中心排名，称 SpaceX 已有超过 120 万块 Blackwell GPU 投入运行，其中 100 万块为 GB300，较 2026 年 9 月的 58 万块增长一倍以上。</strong> Epoch AI 排名覆盖全球 102 个 AI 数据中心，SpaceX 孟菲斯 Colossus 2 位列第一，算力比 OpenAI Stargate 高近 45%，相当于约 147.5 万块 H100。SpaceX 第三季度“超级智能”板块营收 75.6 亿美元，而上年同期仅 8.13 亿美元；季度资本开支 196 亿美元，管理层预计第四季度为 350 亿至 400 亿美元。《纽约时报》报道 SpaceX 2027 年将采购约 2500 亿美元英伟达芯片，或成英伟达最大客户。</li>
+          <li><span class="tag media">提案/媒体报道</span> <strong>美国两党众议员提出 TRACE 法案，要求下载开源 AI 模型前“实名登记”。</strong> 民主党众议员戈特海默与共和党众议员穆勒纳尔提出的草案要求平台在用户上传或下载特定 AI 模型、智能体、工具时收集真实姓名、来源国、经验证的邮箱与电话，涉支付时还需支付信息，并记录每次下载的日期、IP 地址与具体模型；微调、合并、量化衍生物预计同样受监管。平台每次违规最高罚 5 万美元，每条虚假注册记录最高罚 1 万美元。法案已提交众议院能源和商务委员会，尚非法律。</li>
+          <li><span class="tag fact">官方定价</span> <strong>谷歌 Gemini Flash 部分模型付费价格自 2027 年 1 月 1 日起翻倍。</strong> 此前以阶段优惠价提供的 Gemini 3.8 Flash 与 3.6 Flash 标准档，输入由每百万 Token 0.75 美元升至 1.50 美元，输出（含思考）由 3.75 美元升至 7.50 美元，缓存输入、批量与 Priority 档同步上调；Gemini 3.8 Flash TTS 音频输出由 9 美元升至 18 美元。谷歌在上线时已标注 2027 年 1 月 1 日恢复标准价，Flash-Lite 系列暂未列入同步涨价。</li>
+          <li><span class="tag media">公司发布</span> <strong>中国电信开源 Xing4.1-Flash：2850 亿总参数、170 亿激活，全套昇腾 910C 与 MindSpore 训练。</strong> 模型原生 100 万 Token 上下文，用 8192 张昇腾 910C 训练；官方称 Terminal-Bench 4.1 得 50 分、SWE-Bench ProMax 65.6 分，Artificial Analysis 智能指数 33 分。权重以 Apache-2.0 许可开源，提供 MindSpore 原生格式与 PyTorch 格式。</li>
+          <li><span class="tag media">媒体报道</span> <strong>《纽约时报》曝 SpaceX 工程师曾用 Claude 回答蒸馏训练 Grok，马斯克否认“严重问题”。</strong> 报道称 Anthropic 发现后于 2026 年 1 月切断 SpaceX 访问权限，SpaceX 随后叫停用 Anthropic 模型训练 Grok 的项目，部分员工转用个人账号或第三方工具继续。马斯克斥《纽约时报》为“地球最垃圾的报纸”，称 Grok 训练数据约 130 万亿 Token，Anthropic 的编程示例微不足道，并称双方纠纷已谈妥、访问权限几天内恢复。此事与 Anthropic 是 SpaceX 算力大客户的身份交织在一起，牵涉竞合与数据合规。</li>
+          <li><span class="tag media">公司动态</span> <strong>腾讯总办发全员信：从“连接普惠”走向“智能普惠”，要求所有核心业务站上 AI 革命最前线。</strong> 马化腾、刘炽平与全体总办署名的邮件称，2026 年 Hy 模型进入国内第一梯队，Token 调用量跃升至每天 100T 以上，WorkBuddy 成为 AI 办公行业第一，小微与元宝持续迭代。邮件提出坚定发展 AI 新业务、所有核心业务开启新一轮创业、联合作战三点主张，并强调“发展 AI 不是为了在内部再造一家 AI 公司，而是为了让整个腾讯成为 AI 时代更具创造力的公司”。</li>
+        </ol>
+        <div class="analysis-box"><span class="tag analysis">编辑判断</span> 把今天六条新闻放在一起，主线不是某一项能力的跃升，而是“扩张的代价开始显性化”。SpaceX 用千亿美元级资本开支换取算力规模，代价是折旧、融资与客户集中度；Gemini Flash 结束优惠价说明模型服务仍要回到单位经济；TRACE 法案试图给开源加上身份与责任链条；而中国电信、腾讯、小米、晰见科技与流形空间给出的应对方式是全栈自研、组织重构、效率优化与场景部署。2027 年的胜负手，可能取决于谁能把扩张真正转化为可持续的收入与部署，而不是谁在榜单上多拿零点几分。</div>
+      </section>
+
+      <section class="card" id="mainline">
+        <h2>今日主线</h2>
+        <p class="lead">今天的新闻大多发生在年末年初的交界处：一边是创纪录的算力资本开支，一边是模型价格回归、开源监管加码与国产全栈追赶。以下判断只是编辑视角，不构成已证实因果。</p>
+        <h4>一、算力的“重资产化”：AI 公司正在变成基础设施公司</h4>
+        <p>SpaceX 的 120 万块 Blackwell、第三季度 196 亿美元资本开支与第四季度 350 亿至 400 亿美元的指引，把 AI 竞争的底座从“模型参数”推到了“电力、芯片、数据中心和融资”。SpaceX 的算力既对外出租给 Anthropic，也用于训练自家 Grok 5，一家公司同时扮演芯片大买家、算力房东与模型竞争者三重角色，行业集中度进一步上升。</p>
+        <h4>二、价格与规则的“双重收紧”</h4>
+        <p>谷歌把 Flash 档优惠价翻倍，是对过去一年“用低价换 Token 份额”策略的一次修正。中国开源模型以更低价格和高性价比抢占调用量，迫使海外厂商在价格、性能与利润之间重新平衡。与此同时，TRACE 法案若推进，会把开源社区的“下载即使用”改成“注册—记录—可追责”的链条，开源模型的竞争将部分从模型质量转向分发合规与身份基础设施。这未必意味着开源衰退，但会抬高机构分发的边际成本。</p>
+        <h4>三、中国厂商的路线分化：全栈、效率与部署</h4>
+        <p>同样是算力受限，不同公司的解法已经分化：中国电信用 8192 张昇腾 910C 与 MindSpore 走“全栈训练”，并在模型结构上为国产硬件的矩阵/向量比重新设计；腾讯从组织层面推动“全员 AI”，用 Hy、WorkBuddy、元宝等内部与外部产品把调用量做大；小米具身团队则明确从“卷智能”转向“卷部署”，用 30 万小时数据与 5B 端侧模型验证长时稳定；晰见科技用时间与空间差分把视觉 Token 砍掉近九成，切入端侧常开视觉；流形空间用模拟环境做物理智能的 Scaling。它们共同说明：在顶级算力不占优的情况下，工程效率与真实场景闭环是更现实的差异化路径。</p>
+        <h4>四、竞合关系变得前所未有的复杂</h4>
+        <p>Grok 蒸馏 Claude 的报道之所以值得关注，不在于具体“抄了多少”，而在于它暴露了前沿实验室之间“既是客户、又是房东、还是对手”的三角关系。Anthropic 是 SpaceX 算力的大客户，SpaceX 又在训练与 ChatGPT、Claude 竞争的 Grok；当数据使用纠纷与数百亿美元的算力合同绑在一起，商业纠葛很容易被安全和合规话语放大。类似地，英伟达同时是算力供应商与算力租赁商的投资人，这种循环关系也会在 2027 年持续接受市场审视。</p>
+      </section>
+
+      <section class="card" id="headlines">
+        <h2>头条深读</h2>
+
+        <article id="h1">
+          <h3>一、SpaceX 的 120 万块 Blackwell：一家火箭公司如何变成全球最大算力买家之一</h3>
+          <div class="factbox">
+            <p><span class="tag fact">官方口径</span> <span class="tag media">媒体数据</span> 马斯克 12 月 30 日回应 Epoch AI 数据中心排名称，SpaceX 已有超过 120 万块 Blackwell GPU 投入运行，其中 100 万块为 GB300，较 2026 年 9 月的 58 万块增长一倍以上。Epoch AI 对全球 102 个 AI 数据中心的统计显示，SpaceX 位于孟菲斯、被称为 Colossus 2 的设施排名第一，算力比 OpenAI 的 Stargate 高近 45%，相当于约 147.5 万块 H100。</p>
+            <p>SpaceX 第三季度财报显示，“超级智能”板块营收 75.6 亿美元，占总营收 146 亿美元的一半以上，上年同期该板块仅 8.13 亿美元；当季资本开支 196 亿美元，管理层指引第四季度为 350 亿至 400 亿美元。《纽约时报》报道，SpaceX 2027 年将采购约 2500 亿美元英伟达芯片，或成为英伟达最大单一客户、约占其预期营收的三分之一。上述采购数字尚未获 SpaceX 或英伟达确认。</p>
+          </div>
+          <h4>来龙去脉：为什么算力成了 SpaceX 的第二增长曲线</h4>
+          <p>过去 SpaceX 的估值锚点是发射服务与星链用户数。2026 年，随着星链星座与星舰发射节奏成熟、Grok 并入 SpaceX 体系，公司开始把自建算力同时用于内部训练与对外出租。算力租赁成了比发射更快的短期收入来源：一个季度 75.6 亿美元的“超级智能”板块营收，已超过多数独立 AI 实验室全年收入。马斯克此时公布 120 万块 Blackwell，既是对“SpaceX 算力是否真的能支撑 Grok 5”质疑的回应，也是在潜在上市与融资前向资本市场展示资产规模。</p>
+          <h4>机制：钱变成了什么</h4>
+          <p>Blackwell 是英伟达面向大模型训练与推理的 GPU 架构，GB300 属于其机架级系统产品，单机架集成多颗 GPU，依赖高带宽内存、高速互联与液冷。算力扩张不是简单地“多买卡”：数据中心要获得电力、冷却与土地，网络要用 NVLink 与 InfiniBand 把数万卡连成一个训练集群。SpaceX 的孟菲斯园区靠近其已有数据中心资源，能够较快扩容，但当地的电力供应、环保许可与用水已经引发社区争议。算力越大，瓶颈越从“芯片交付”转向“电力接入与运营现金流”。</p>
+          <h4>影响对象：谁被这场扩容改写</h4>
+          <p>对英伟达，SpaceX 可能成为体量最大的客户，但也意味着收入集中度上升；对 Anthropic 等租用 SpaceX 算力的实验室，供应链上的“房东”同时是竞争对手；对 CoreWeave、Oracle 等云厂商，一个握有自发电、自有网络与火箭公司的超级客户兼竞争者并不友好；对投资者，SpaceX 的高资本开支意味着折旧与融资需求长期高企。只有能把算力转化为模型收入或外部租金的玩家，才能消化这些资产。</p>
+          <h4>证据与限制</h4>
+          <p>收入、资本开支与指引来自 SpaceX 第三季度财报的媒体转述；Epoch AI 的算力排名是第三方估算，其方法把不同 GPU 按算力折算为 H100 当量，并非精确的实测利用率。马斯克本人给出的 120 万块与 100 万块 GB300 属于公司口径，未披露其中多少用于对外出租、多少用于内部训练，也没有说明是否包含仍处于部署中的设备。2500 亿美元芯片采购与“占英伟达营收三分之一”仅来自《纽约时报》，是关键但尚未交叉验证的数字。</p>
+          <h4>反方与风险</h4>
+          <p>最强的反对意见是“需求与折旧错配”：AI 算力更新周期约两到三年，如果租用方削减订单或自建算力，SpaceX 可能背负大量快速贬值的资产。此外，SpaceX 的资本开支远高于当期营收，资金来自发射业务现金流、外部融资还是债务并不清晰；客户高度集中（据报道 Anthropic 是最大单一客户）也放大了违约风险。另一面，若 Grok 5 与星链的推理需求持续增长，提前锁定芯片可能是正确的卡位，批评者低估了垂直一体化带来的成本优势。</p>
+          <h4>接下来看什么</h4>
+          <p>一是第四季度资本开支是否落在 350 亿至 400 亿美元区间，以及对现金流的影响；二是 SpaceX 是否对 2027 年芯片采购规模作出官方确认；三是 Grok 5 测试版在真实工程基准上的独立评测结果；四是孟菲斯园区的电力与环保许可进展，这决定算力扩张能否按期落地。</p>
+          <p class="small">来源：IT之家《算力碾压同行：SpaceX 成全球最大 AI 超算巨头，马斯克晒 120 万块英伟达 Blackwell 芯片家底》（2026-12-31 14:49，转述 Epoch AI、《纽约时报》）。</p>
+        </article>
+
+        <article id="h2">
+          <h3>二、开源模型下载要“实名登记”？TRACE 法案试图给开源生态装上身份闸门</h3>
+          <div class="factbox">
+            <p><span class="tag media">提案</span> 美国民主党众议员乔希·戈特海默与共和党众议员约翰·穆勒纳尔近日提出《TRACE 法案》。草案要求提供 AI 模型服务的平台，在用户上传或下载特定 AI 模型、智能体及工具时收集注册信息：真实姓名、来源国、经验证的邮箱与电话，涉及支付时还需支付信息；每次下载须记录日期、IP 地址与具体模型。微调、合并、量化的衍生物预计同样受监管。平台每次违规最高罚 5 万美元，每条虚假注册记录最高罚 1 万美元。法案已提交众议院能源和商务委员会审议，通过后商务部长有权调整参数量门槛，将更多模型纳入监管。</p>
+          </div>
+          <h4>来龙去脉：为什么盯上“下载”这个动作</h4>
+          <p>开源权重与闭源 API 的关键区别在于分发方式：任何人下载权重后可以在本地运行、微调、再分发，不受平台实时监控。监管者担心，前沿开源模型（尤其具备生物、网络攻击或自主智能体能力的模型）可能被恶意行为者滥用，而当前平台几乎不知道下载者是谁。过去一年的出口管制与模型安全讨论多集中在训练算力与闭源 API，TRACE 法案把焦点前移到“分发入口”——把 Hugging Face、GitHub 及镜像站这样的平台，变成身份核验与下载日志的第一道关口。</p>
+          <h4>机制：一条注册记录能约束什么</h4>
+          <p>按草案文本，平台需要建立注册、验证与日志系统：用户在下载前提交身份信息，平台验证邮箱与电话、保存 IP 与模型指纹，并保留记录两年，执法部门可凭搜查令或传票调取。对平台而言，合规意味着大量身份数据存储与跨境法律风险；对模型开发者而言，权重一旦被微调或量化，理论上要追溯原始下载者；对 Agent 等“AI 工具”，判定哪些属于受控范围仍需细化。最关键的是，平台要承担“知道谁下载了什么”的责任，这在匿名、去中心化分发（如镜像、种子、私有网络）面前存在结构性执行难度。</p>
+          <h4>影响对象：谁会被改写</h4>
+          <p>对 Hugging Face、GitHub 与各类模型社区，这可能是从“开放市场”向“受监管分发平台”的转折，合规成本与身份数据保护压力都会上升；对独立研究者，实名与日志带来隐私与成本；对执法机构，可追溯性提升，但若被绕过，可能形成“守法者被记录、恶意者用代理和本地镜像”的错配。</p>
+          <h4>证据与限制</h4>
+          <p>目前可核实的是提案文本要点与“已提交众议院能源和商务委员会”的程序状态，消息来自 IT之家转述 TechSpot；我们未查阅国会原始文本，也未确认两名议员的办公室声明。法案距成为法律还有委员会审议、众议院表决、参议院程序与总统签署等多道关口，条款可能在游说中大幅修改。关于“微调、合并、量化衍生物预计受监管”与“Agent 工具受约束”的表述，原文使用了“预计”“范围待讨论”，不应理解为已确定规则。</p>
+          <h4>反方与风险</h4>
+          <p>反对者会提出三点：其一，实名登记并不能阻止真正恶意的行为者使用虚假身份、代理 IP 或离线镜像，却会系统性扩大普通开发者与平台的记录负担；其二，开源社区的核心优势是低摩擦，法案可能把部分开发者推向非美国平台或去中心化渠道；其三，法案的“商务部长可调整门槛”授权过大，合规边界不稳定。支持者的反驳是：前沿模型能力已足以带来现实风险，行业自律不足，监管试点仍有必要，而且罚则针对的是平台而非个人下载者。</p>
+          <h4>接下来看什么</h4>
+          <p>关注能源和商务委员会是否安排听证、Hugging Face 与 GitHub 等平台是否公开表态、草案是否出现针对研究者和中小企业的豁免条款，以及参数门槛最终如何界定。若法案推进顺利，未来数月开源社区可能出现关于“下载日志与身份验证”的新合规产品。</p>
+          <p class="small">来源：IT之家《美议员提案要求下载开源 AI 模型前“实名登记”，以防止黑客滥用》（2026-12-31 14:48，转述 TechSpot）。</p>
+        </article>
+
+        <article id="h3">
+          <h3>三、Gemini Flash 价格翻倍：优惠价的结束，还是 AI 价格战的分水岭</h3>
+          <div class="factbox">
+            <p><span class="tag fact">官方定价</span> <span class="tag media">媒体报道</span> 谷歌 Gemini API 部分 Flash 模型自 2027 年 1 月 1 日起恢复标准价，即涨价一倍。此前以阶段优惠价提供的 Gemini 3.8 Flash 与 3.6 Flash 标准档，输入由每百万 Token 0.75 美元上调至 1.50 美元，输出（含思考）由 3.75 美元上调至 7.50 美元；缓存输入由 0.075 美元升至 0.15 美元，缓存存储由 0.50 美元升至 1.00 美元；批量输入与输出分别由 0.375 美元和 1.875 美元升至 0.75 美元和 3.75 美元。Priority 档输入由 1.35 美元升至 2.70 美元、输出由 6.75 美元升至 13.50 美元；Gemini 3.8 Flash TTS 的文本输入由 0.50 美元升至 1 美元、音频输出由 9 美元升至 18 美元，每 10 秒音频成本由 0.00225 美元升至 0.0045 美元。Flash-Lite 系列暂未列入同步涨价。</p>
+          </div>
+          <h4>来龙去脉：这不是突发，而是写在上线时的“定时条款”</h4>
+          <p>谷歌在新模型上线时就把 2027 年 1 月 1 日恢复标准价写进了产品说明，因此今天的“涨价”并非临时决策，而是促销周期到期。问题在于，它恰好落在行业价格战最激烈的节点：2026 年中国厂商密集发布高性价比开源模型，Flash 档推理需求爆发，开发者已经习惯了每百万 Token 不到 1 美元的输入价格。名义上价格回到原价，体感上却是一次 100% 的成本上调。</p>
+          <h4>机制：模型价格由什么决定</h4>
+          <p>大模型 API 的价格主要覆盖推理算力（输入预填充与输出逐 Token 解码）、KV 缓存内存、网络与研发摊销。输入价格低、输出价格高，是因为逐 Token 自回归生成需要反复进行矩阵运算与显存读写，成本远高于一次性处理提示词。Flash 档模型通过更小的参数量、更激进的量化与蒸馏，把单 Token 成本压到最低，适合高并发、低延迟场景；但“便宜”往往依赖阶段性补贴或新的推理优化。一旦优惠结束，价格就会回到覆盖折旧与运营成本的区间。对开发者来说，成本优化的杠杆不只是换模型，还包括提示词压缩、缓存复用、批处理与模型路由。</p>
+          <h4>影响对象：谁最疼</h4>
+          <p>高频调用、低客单价的消费级应用（翻译、客服、内容审核、轻量代码补全）受影响最大；企业级应用可通过年度合约与批量档缓冲；对 Gemini 3.8 Flash 的竞争对手，这是争夺价格敏感客户的窗口，但前提是它们的推理供给与稳定性能够承接；对谷歌自身，涨价短期提升单位收入，长期却可能加速客户迁移与多模型路由普及。</p>
+          <h4>证据与限制</h4>
+          <p>价格数字来自 IT之家对谷歌价目表的转述，属二手信息；我们未直接打开谷歌价目页逐条复核。报道明确称涨价仅涉及“部分 Flash 模型”，Flash-Lite 暂未同步上调，因此不能概括为“Gemini 全线涨价”。此外，缓存、批量、Priority 与 TTS 各档涨幅并不完全一致，实际账单还受上下文长度、思考 Token 与区域计价影响。</p>
+          <h4>反方与风险</h4>
+          <p>最强反方是“竞争约束论”：在中国开源模型持续压低价格、推理芯片供给改善的背景下，谷歌未必有提价空间，优惠价到期可能伴随新的隐性折扣、免费额度或 Flash-Lite 降价来对冲，实际净价格未必翻倍。另一种风险是误读：如果大部分生产调用本来就走批量或缓存档，名义标准价翻倍对实际支出的影响小于表面数字。真正的风险在中小开发者：他们既没有议价能力，也难以及时完成模型迁移与成本重构。</p>
+          <h4>接下来看什么</h4>
+          <p>一是 1 月后首批账单与各档实际折扣；二是谷歌是否对 Flash-Lite 或新模型推出替代性降价；三是第三方指数（如 Artificial Analysis）与云厂商跟价或降价动作；四是开发者社区的路由迁移数据，这将验证“价格战结束”还是“分层定价成为常态”。</p>
+          <p class="small">来源：IT之家《谷歌 Gemini API 部分 Flash 模型付费价格 2027 年 1 月 1 日起翻倍》（2026-12-31 19:39，转述谷歌价目表）。</p>
+        </article>
+
+        <article id="h4">
+          <h3>四、中国电信开源 Xing4.1-Flash：8192 张昇腾 910C 上的全栈训练，能走多远</h3>
+          <div class="factbox">
+            <p><span class="tag fact">开源发布</span> <span class="tag media">厂商自测</span> 中国电信人工智能科技（北京）星辰 AGI 实验室于 12 月 30 日开源星辰语义大模型 Xing4.1-Flash。模型为稀疏 MoE 架构，总参数 2850 亿、单次激活 170 亿，原生支持 100 万 Token 上下文；使用 8192 张昇腾 910C 与国产框架 MindSpore 训练，主打智能体与编程。权重以 Apache-2.0 许可开放，提供原生 MindSpore 格式与转换后的 PyTorch safetensors，可通过 Transformers、vLLM、SGLang 加载，并附有 vLLM-Ascend 部署文档；BF16 仅权重推理约需 8 张 80GB 显卡。</p>
+          </div>
+          <h4>来龙去脉：为什么国产模型都在做“端到端适配”</h4>
+          <p>昇腾 910C 单卡的矩阵算力很强，但向量与显存带宽相对英伟达 H 系列存在比例差异；如果直接照搬为英伟达 GPU 设计的模型结构，训练效率会明显吃亏。Xing4.1-Flash 的做法是从零为 910C 定制结构，并把词表、并行策略、训练框架与后训练平台一起重做。这代表国产 AI 从“把英伟达时代的模型跑在国产卡上”，进入“为国产硬件重新设计模型”的阶段。它不只是一次模型发布，更是一次对国产算力全栈可用性的公开演示。</p>
+          <h4>机制：每一处设计都在省什么</h4>
+          <p>模型采用 MLA（多头潜在注意力）压缩 KV 缓存，降低长上下文推理的显存占用；引入 DeepSeek 提出的 DSA 稀疏注意力，只在关键位置分配注意力计算；IndexShare 让每 4 层共享一次 Top-K 索引，使索引器执行次数减少约 75%，用极小的精度代价省掉大量索引开销。为适配 910C，团队把模型做成 45 层、隐藏维度 4096 的“矮胖型”，避免更深的层结构带来的通信与调度开销；并行上采用超节点内分片、超节点间复制的混合策略，替代传统的流水线并行；专用词表让 Agent 场景 Token 压缩率提升 16%、编程场景提升 23%，直接降低推理成本。后训练使用自研 TeleGym 平台。</p>
+          <h4>证据：官方评测表里的数字</h4>
+          <div class="table-wrap">
+            <table>
+              <tr><th>基准</th><th>Xing4.1-Flash</th><th>DeepSeek-V4.1-Flash-1017</th><th>GLM-5.3</th></tr>
+              <tr><td>Terminal-Bench 4.1</td><td>50</td><td>32.3</td><td>40.9</td></tr>
+              <tr><td>SWE-Bench ProMax</td><td>65.6</td><td>45</td><td>61.8</td></tr>
+              <tr><td>SWE-Bench Science</td><td>56.3</td><td>30</td><td>42.9</td></tr>
+              <tr><td>CyberGym</td><td>89.8</td><td>84.8</td><td>82.8</td></tr>
+              <tr><td>HLE-Diamond</td><td>70</td><td>70.5</td><td>48.6</td></tr>
+              <tr><td>apex-agents</td><td>58.3</td><td>—</td><td>—</td></tr>
+            </table>
+          </div>
+          <p class="small">数据来自 IT之家转述的官方评测表（带 † 项为官方标注对比），并非独立复测。IT之家查询 Artificial Analysis 智能指数显示，Xing4.1-Flash 得 33 分，高于腾讯混元 4（32 分）、Claude Opus 5.5 low（31 分）与 DeepSeek V4.1 Flash-1017 max（31 分）。</p>
+          <h4>影响对象与风险</h4>
+          <p>对国产算力生态，这是一张可复用的工程蓝图：若 vLLM-Ascend 上游合并其优化，其他模型在昇腾上的部署门槛会整体下降；对开发者，Apache-2.0 与转换后的 PyTorch 权重降低了试用门槛，也给企业私有化部署多了一个选择；对闭源前沿模型，其官方成绩构成价格与性能竞争压力。但风险同样明显：全部成绩均为厂商自测，未看到训练成本、数据构成与独立复现结果；将 MindSpore 权重转换为 PyTorch 可能带来精度或算子兼容问题；昇腾 910C 的供给与 vLLM-Ascend 的支持成熟度，决定了它能否从“发布”走向“稳定服务”。最强反方会说：今天的大模型竞争看的是真实生产任务与生态，单次榜单领先不等于长期优势。</p>
+          <h4>接下来看什么</h4>
+          <p>关注 Hugging Face 下载量与社区复现、vLLM-Ascend 是否合入上游主干、第三方独立评测对 SWE-Bench 与 Agent 任务的验证，以及中国电信是否公布推理定价与私有化部署方案。</p>
+          <p class="small">来源：IT之家《中国电信开源星辰语义大模型 Xing4.1-Flash》（2026-12-31 12:25）。</p>
+        </article>
+
+        <article id="h5">
+          <h3>五、Grok 蒸馏 Claude：当“数据使用纠纷”撞上数百亿美元算力合同</h3>
+          <div class="factbox">
+            <p><span class="tag media">媒体报道</span> <span class="tag unverified">马斯克个人回应</span> 《纽约时报》12 月 30 日援引多名知情人士报道，过去一年多，SpaceX 工程师与 AI 训练标注人员曾对比 Grok 与 Anthropic 模型的答案，有时直接把 Claude 的回答上传给 Grok 用于“蒸馏”。Anthropic 发现后提出交涉，2026 年 1 月 SpaceX 旗下 AI 部门联合创始人吴宇怀通知工程师 Anthropic 已切断 SpaceX 的访问权限；SpaceX 随后关闭相关员工对 Claude 的访问并叫停用 Anthropic 模型训练 Grok 的项目。部分员工改用个人账号及 Blackbox AI 等第三方工具继续。此前一个拟收集 100 万个 Anthropic 编程示例（约 5000 亿 Token）的项目，在收集约 10 万个后停止。</p>
+          </div>
+          <h4>来龙去脉：谁在给谁付钱</h4>
+          <p>蒸馏通常指用强模型的输出作为训练数据，让小模型或新模型学习其能力，成本远低于从头训练。Anthropic 的服务条款禁止竞争对手利用其输出训练竞争模型，因此“未经许可用 Claude 回答训练 Grok”若属实，既涉及合同违约，也可能引发数据来源与商业秘密争议。更复杂的是双方身份重叠：报道称 Anthropic 是 SpaceX 算力最大的单一客户，2026 年 12 月起每月向 SpaceX 支付约 31 亿美元租金，合同期内最高总支出约 1205 亿美元、延续至 2029 年。SpaceX 既是 Anthropic 的“房东”，又在训练直接竞争的 Grok，纠纷因此格外敏感。</p>
+          <h4>机制与影响</h4>
+          <p>“蒸馏”并不等同于复制权重，而是通过大量输入—输出对让模型模仿教师模型的分布。若数据来自 API 被滥用的批量调用，往往需要规避账号与访问限制；若来自员工个人账号，平台难以从技术层面区分个人使用与公司项目。对 Anthropic，核心风险是付费客户同时是竞争对手的数据来源；对 SpaceX，风险在于如果被判违反合同，可能影响其作为中立算力提供商的信誉；对开发者，该事件可能促使 API 服务商加强账号风控、条款执行与蒸馏检测；对监管者，它提供了“算力—模型—数据”垂直整合时代反垄断与数据合规的新案例。</p>
+          <h4>马斯克的回应与证据边界</h4>
+          <p>马斯克在 X（Twitter）上回应称《纽约时报》是“地球最垃圾的报纸”，表示 Grok 训练数据约 130 万亿 Token，Anthropic 的编程示例相比之下微不足道；他称 SpaceX/特斯拉曾因“受污染数据”争议主动短暂停用 Anthropic 数据，是 SpaceX 先喊停；又说与 Anthropic 的纠纷已经谈妥、访问权限将在几天内恢复，并提到特斯拉上周刚与 Anthropic 签署长期协议。但马斯克并未正面否认“蒸馏”行为本身，Anthropic 官方也尚未就此发布公开声明。我们无法独立核实报道中的内部邮件、项目规模或时间线，《纽约时报》所依赖的是匿名消息源，因此应将其视为媒体报道，而非已确认事实。</p>
+          <h4>反方与风险</h4>
+          <p>最强的反方是“竞争抹黑论”：在 Grok 5 即将发布、SpaceX 冲刺上市与融资的时点，竞争对手或空头可能鼓励媒体放大此事；马斯克的解释——“我们用 130 万亿 Token，不需要抄 5000 亿”——也有商业逻辑：大模型训练早就不缺通用文本，缺的是高质量、可验证的专家轨迹，Anthropic 的编程对话或许只是评测参考而非训练主力。风险在于，即便法律上难以证明损失，持续的舆论战也会侵蚀 SpaceOPS 与 AI 实验室之间的信任；如果 Anthropic 真的重启或收紧访问权限，双方的算力合同可能被重新定价。</p>
+          <h4>接下来看什么</h4>
+          <p>关注 Anthropic 是否发表正式声明或提起诉讼；SpaceX 是否恢复访问权限以及是否有新的合作协议；Grok 5 在 SWE-Bench 等编程基准上的独立成绩是否出现“Claude 风格”的输出与蒸馏痕迹；以及 SpaceX 招股书（如推进）中对客户集中度与数据合规的披露。</p>
+          <p class="small">来源：IT之家《曝 Grok 偷偷蒸馏 Claude！SpaceX 员工账号被封禁，马斯克怒怼后放狠话》（2026-12-31 20:15，转述《纽约时报》12-30 报道）。</p>
+        </article>
+      </section>
+
+      <section class="card" id="tech">
+        <h2>论文与技术深读</h2>
+        <h3>1. 晰见科技 XeeAGI-Vision：用时间与空间差分，把视觉 Token 砍掉九成</h3>
+        <p><strong>研究问题。</strong> 主流视觉大模型把视频逐帧切成密集的图块 Token 送进 Transformer，但真实视频里相邻帧大量像素没有变化，大量算力被花在重复区域。视频越长、分辨率越高、帧率越高，Token 消耗与首字延迟就越大，这使得“Always-On”的端侧视觉与长时间机器人观测难以落地。</p>
+        <p><strong>核心方法。</strong> 量子位报道介绍，晰见科技的核心是 TD（时间差分）与 SD（空间差分）：时间维度上，仅对画面中发生变化区域高频采样，同时以定期关键帧锚定全局；空间维度上按任务需要分配分辨率与计算精度，让静态冗余区域少算、动态区域多算。其结果是视觉 Token 消耗下降近九成，同时支持 4K、30FPS 视频理解。</p>
+        <p><strong>实验与结论。</strong> 团队称在 21 项视频理解基准上平均得分 66.6，位列开源模型第一，与闭源 GPT-6 Sol 仅差 0.8 分。报道举例：4K 分辨率下视觉 Token 从 14080 降至 1478，相当于像素量为 720P 的 9 倍、首 Token 延迟 116 毫秒；在电脑操作智能体 Xeedive 上，22 秒内完成 207 步并合并为 256 步任务，最终得分 396，对比 Skydive 的 2236 分，每帧平均仅 176 个视觉 Token、上下文占用 13.9%；打靶任务 30 靶用时 2.5 秒，Skydive 为 22.8 秒；Minecraft 长程任务 48.29 秒，对比 156.03 秒。</p>
+        <p><strong>新意、局限与产业意义。</strong> 这一路线的价值不在“更大的模型”，而在于重新定义视觉计算的稀疏性：让视觉模型只在“变化”处消耗算力，天然适配监控、工业质检、机器人、智能眼镜等持续观测场景。团队核心成员来自清华类脑计算研究中心，CEO 杨哲宇、CTO 吴双、集成电路 CTO 王韬毅均为天眸芯或天机芯论文作者；公司同时推出端侧 Token Camera 与云端 Token Server，并计划在 Hugging Face 开源 XeeAGI 系列。需要强调的是，上述分数与案例均来自厂商自测与媒体转述，未看到独立复现；稀疏采样对细小、偶发事件的漏检风险、关键帧策略的开销以及“开源第一”的具体榜单口径，都需要第三方验证。产业上的直接问题是：如果“给人看的视觉”和“给 AI 看的视觉”真如杨哲宇预测在两年内分化为两条赛道，传统摄像模组与视频云厂商的价值分配将被改写。</p>
+
+        <h3>2. 流形空间的 System1/2/3：物理智能 Scaling 的瓶颈在“可验证环境”</h3>
+        <p><strong>研究问题与背景。</strong> 语言模型可以靠海量文本自我博弈与强化学习迭代，但机器人在物理世界试错成本高、速度慢，真实数据难以像网页文本一样规模化。Manifold AI 流形空间给出的答案是：用可编辑的三维世界模型充当“System3”模拟环境，让每一次真实经历都能被重建、放大成大规模实验。</p>
+        <p><strong>方法结构。</strong> 公司把体系分为三层：System1 是策略模型 WorldScape Policy，负责执行动作；System2 是物理智能模型 PhyCoder，负责理解与推理物理任务；System3 是自研世界模型 WorldScape，负责生成可学习、可交互的模拟环境。报道称 WorldScape 3.0 是唯一原生支持全部六项交互能力的系统，团队已将数十万段真实视频重建为可编辑三维场景，并扩展成数百万个可开放探索的模拟环境；其设计把物理状态与视觉渲染分离，既可单独改变感知条件，也能固定初始状态、并行比较不同决策的后果。</p>
+        <p><strong>实验与结果。</strong> 技术报告对比显示，PhyCoder 在 LIBERO 基准上平均成功率 75.0%，对比 PEAR 的 74.4%，而估算训练算力不到后者十分之一；继续强化学习后，在该基准上平均成功率达到 80.6%，超过 GPT-6 Astra 的 80.6% 对比口径。团队还与清华联合推出全双工推理框架 PhyDive：在一组动态任务中，GPT-6.3 Astra 在 5.29 秒云端动作提交时限下平均成功率 81.7%；PhyDive 仅用一张 RTX 4090 的边缘算力，在 1.13 秒内提交全部更新动作方案，平均成功率 82.1%，位于速度—成功率帕累托前沿。</p>
+        <p><strong>局限与意义。</strong> 这些结果同样来自厂商自测与量子位报道，缺少独立复现；世界模型重建的场景是否真实反映复杂接触、柔性物体与长尾物理现象，模拟中训练出的策略迁移到真机的损耗有多大，都没有公开数据。更根本的疑问是：如果世界模型本身存在系统性偏差，强化学习可能在错误环境中“刷分”。但方向值得关注：当算力受限，谁能更高效地生成可验证的训练环境，谁就可能用更少的真实数据训练机器人。公司同日宣布完成超 3 亿元 A1 轮融资、累计融资超 10 亿元、估值超 10 亿美元，并计划在 2027 年第一季度发布参数量超 100B 的 PhyCoder 2.0 与超 30B 的 PhyCoder 2.0 Flash，两款均将在发布首日适配国产芯片。</p>
+      </section>
+
+      <section class="card" id="products">
+        <h2>模型、产品与开源动态</h2>
+        <div class="table-wrap">
+          <table>
+            <tr><th>名称与机构</th><th>类型</th><th>更新内容</th><th>可用性 / 价格 / 许可</th><th>值得关注的原因</th></tr>
+            <tr><td>Xing4.1-Flash（中国电信）</td><td>开源大模型</td><td>2850 亿总参/170 亿激活 MoE，100 万上下文，8192 张昇腾 910C 全栈训练；接入 MLA、DSA 与 IndexShare</td><td>Apache-2.0；MindSpore 原生与 PyTorch safetensors；Transformers/vLLM/SGLang 加载</td><td>国产算力从“适配”走向“为硬件重设架构”，详见头条四</td></tr>
+            <tr><td>昇腾 Atlas 650E 推理优化（华为）</td><td>推理加速</td><td>vLLM-Ascend v0.35.0rc 的 POC：128K 上下文纯解码吞吐较上版 +61.7%、端到端 +44.6%；双机 16 卡 1P1D、W4A4、Engram 权重常驻 HBM、Mooncake V2 跨机 KV 传输</td><td>POC 镜像已提供，优化将合入 vLLM-Ascend 上游主干；文中模型为 5520 亿主干 + 1960 亿 Engram 参数</td><td>超长上下文推理的国产化工程细节，但为模拟负载下测试，实际性能随请求分布变化</td></tr>
+            <tr><td>Xiaomi-Robotics-2（小米）<br><span class="small">此前报道更新</span></td><td>具身基座模型</td><td>孔涛访谈补充：预训练从 XR-1 的 10 万小时 UMI/真机数据增至 30 万小时，覆盖 20+ 本体；200+ 开放任务零样本，工厂连续 20 小时叠 3294 个料箱；96 次测平均成功率 54.2%，RoboCasa365 非 Agent 榜 69.2%</td><td>5B 版本可部署英伟达 Thor 系列，百亿参数云端版后续发布</td><td>从“卷智能”转向“卷部署”，但 RoboCasa 为厂商自测，真实产线成功率仍待验证</td></tr>
+            <tr><td>Quanxta Q1（自变量机器人×云深处科技）</td><td>具身机器人</td><td>12 月 30 日宣布战略合作后的首款联合研发四足智能移动操作机器人，已在电力相关场景现场测试</td><td>未公布售价与量产时间；自变量 12 月 28 日以“衍进”MaaS 模式开放具身模型能力</td><td>四足机器人从巡检走向“移动+操作”，电力等工业场景是首个验证场</td></tr>
+            <tr><td>Vitaura Halo（百曜科技）</td><td>科研智能体</td><td>面向生命科学“假设—虚拟实验—真实验证—迭代优化”闭环；以 DeepSeek-V4.1-Flash-1017 为基座加入衰老知识图谱，经 25 轮 RSI 迭代；称 SciAgentArena 单细胞组学 87.2、空间组学 76.6，LongevityBench 平均排名 2.100 第一</td><td>内测特别版 CellAura 面向科研机构、药企邀请制内测</td><td>“AI 做科研”从问答走向闭环实验设计，但所有榜单为厂商口径，基座模型改名与数据来源需审计</td></tr>
+            <tr><td>AI 无限竞技场年度数据（B站）</td><td>平台生态</td><td>年度榜单按编程开发、画面生成、实用提效三大场景划分；近 300 个主题、135 款模型、00 后创作者占比超五成</td><td>平台活动，面向创作者与模型厂商开放</td><td>用户侧已形成以实际任务为驱动的模型横评社区，但样本与评选方法由平台定义</td></tr>
+            <tr><td>Gemini Flash 新定价（谷歌）</td><td>API 定价</td><td>3.8 Flash / 3.6 Flash 标准档输入 0.75→1.50 美元/百万 Token、输出 3.75→7.50 美元；缓存、批量、Priority 与 TTS 同步上调</td><td>2027-01-01 生效；Flash-Lite 未同步涨价</td><td>详见头条三</td></tr>
+          </table>
+        </div>
+        <p><strong>横向看，国产算力的竞争重心已经上移到“模型—框架—芯片”联合设计。</strong> 中国电信的 Xing4.1-Flash 与华为的 Atlas 650E 优化，分别代表了训练侧与推理侧的两种努力：前者用结构取舍降低 910C 的训练与推理成本，后者通过 W4A4 量化、专家并行与跨机 KV 缓存传输把长上下文的单位成本压下来。两者都还停留在官方或 POC 口径，但若 vLLM-Ascend 上游合入，昇腾生态的可用性会出现可见提升。</p>
+        <p><strong>具身智能在同一天给出了两种不同解法。</strong> 小米选择继续放大端侧模型与真实场景数据飞轮，用 5B 版本部署到 Thor 平台，并用百亿参数云端模型探索上限；自变量则联合硬件公司做“移动+操作”的整机落地，并以模型即服务（MaaS）方式输出。两者都没有公开第三方审计的产线数据，54.2% 的零样本成功率意味着机器人离“稳定打工”仍有距离，但 20 小时连续作业与 1 小时快速部署至少提供了可验证的长时运行指标。</p>
+        <p><strong>科研智能体与平台榜单则提醒我们区分“榜单 SOTA”和“研究可用”。</strong> 百曜 Halo 在 LongevityBench 上从基座模型第 16 名跃升第一，靠的是外部知识图谱与 RSI 迭代，这既说明领域数据能带来工程级提升，也暴露评测可能奖励知识覆盖而非真正推理。</p>
+      </section>
+
+      <section class="card" id="industry">
+        <h2>产业、资本与政策</h2>
+        <h4>腾讯的组织级转向：从产品线 AI 到“全公司 AI”</h4>
+        <p>腾讯总办 12 月 31 日发布全员邮件，署名为马化腾、刘炽平及全体总办。邮件称 2026 年 Hy 模型进入国内第一梯队，Token 调用量跃升到每天 100T 以上；WorkBuddy 成为 AI ToB 办公行业第一；小微向“全民 AI 私人助理”推进；元宝的产品体验和留存持续提升。三点主张中，最关键的是“让所有核心业务站上 AI 革命最前线、开启新一轮创业”，并要求管理团队打破组织壁垒、减少不必要的层级和流程。需要说明，这封邮件以“网传”原文形式由 IT之家发布，数据为公司自述，缺少第三方审计；但“不为内部再造一家 AI 公司，而是让整个腾讯成为 AI 时代的公司”这一表述，反映了大型平台对 AI 组织方式的重新理解：AI 不只是新业务部门，而是核心业务的重新编排。</p>
+        <h4>一级市场：物理智能仍在吸金</h4>
+        <p>Manifold AI 流形空间宣布完成超 3 亿元 A1 轮融资，新股东包括中关村科学城基金、北京市信息产业基金、北京市人工智能基金及某上市公司，老股东英诺基金、锦秋基金、同创伟业、达泰资本超额追加；累计融资超 10 亿元，估值超 10 亿美元。资金将用于物理智能模型的 Scaling 与国产“具身 Astra”模型建设。值得注意的是，它的叙事不是单点模型，而是 System1/2/3 与模拟环境的组合，这与具身智能从“演示能力”转向“训练基础设施”的行业趋势一致。智谱、月之暗面等尚未见 12 月 31 日至 1 月 1 日窗口内的新融资公告。</p>
+        <h4>算力合同与芯片采购成为资本关系的新形式</h4>
+        <p>《纽约时报》报道的 SpaceX 2027 年约 2500 亿美元英伟达芯片采购计划，以及 Anthropic 自 12 月起每月向 SpaceX 支付约 31 亿美元算力租金、合同期最高约 1205 亿美元的安排，若数字准确，说明前沿实验室的融资不仅用于研发，更大量流向多年度算力承诺。与此同时，IT之家报道谷歌上调 Gemini Flash 价格，显示“补贴换份额”正在退潮。一端是锁定长期算力与资本开支，一端是恢复模型服务定价，2027 年的利润表压力会比 2026 年更直接地暴露在投资者面前。</p>
+        <h4>政策与合规：TRACE 法案与数据使用争议</h4>
+        <p>TRACE 法案若进入立法程序，将首次把 AI 模型的分发平台纳入身份验证与下载记录监管，其影响不限于美国企业，也涉及任何面向美国用户提供开源权重下载的社区与公司。另一条线索是 Grok 蒸馏 Claude 报道引发的数据使用与竞合讨论，可能推动 API 服务商进一步限制输出用于竞品训练，并加快蒸馏检测技术的部署。目前这两项都停留在提案与媒体调查阶段，尚无生效法规或司法裁决。</p>
+      </section>
+
+      <section class="card" id="observe">
+        <h2>今日观察（编辑分析）</h2>
+        <div class="analysis-box">
+          <p><span class="tag analysis">判断一：2027 年的核心矛盾，是资本开支速度与收入兑现速度之间的错配。</span> SpaceX 用 120 万块 Blackwell 和 350 亿至 400 亿美元的单季资本开支指引，把 AI 从“软件生意”推向“重资产生意”。这一模式在需求持续超预期时是护城河，在租赁价格下行时则会变成折旧压力。反方观点是：SpaceX 有星链现金流、发射业务与潜在的政府订单可以分摊，且 Anthropic 等客户的长约锁定了部分需求，不能简单类比互联网泡沫。可能推翻该判断的条件是：SpaceX 披露其算力利用率长期保持在 80% 以上，且对外出租收入大幅增长。</p>
+          <p><span class="tag analysis">判断二：模型价格会分层，而不是全面“涨回原价”。</span> 谷歌选择对 Flash 的标准档翻倍、缓存与批量同步调价，但没有对 Flash-Lite 动手，说明厂商更可能在低端维持低价入口、在主流档回收利润。中国厂商的性价比竞争（如 Xing4.1-Flash 以更低价格提供接近前沿的编程与 Agent 指标）会继续压低价格下限。反方认为：若推理芯片供给在 2027 年继续紧张，所有厂商都会被成本推着涨价。验证信号是 1 月后各厂商的价目表调整是否同步，以及第三方成本指数是否上行。</p>
+          <p><span class="tag analysis">判断三：开源的竞争壁垒将部分从模型质量转向“分发合规”。</span> TRACE 法案的核心是把下载行为身份化，若真的立法，Hugging Face、GitHub 等平台需要建立身份验证、日志与跨境合规体系，中小企业与研究者可能被迫转向国内平台或自建镜像。反方是：法案离生效还很远，执行上难以覆盖镜像、VPN 与离线传播，最终可能只影响正规平台。需要观察的信号是委员会审议进度与 Hugging Face 等平台是否公开反对。</p>
+          <p><span class="tag analysis">判断四：最稀缺的不再是“更大的模型”，而是可验证的场景与数据。</span> 今天来自中国的新进展——小米 XR-2 的部署效率、晰见科技的稀疏视觉、流形空间的可编辑模拟环境、百曜的 RSI 科研知识图谱——共同指向同一件事：拥有高质量、可验证、可闭环的任务数据，比单纯堆参数更能拉开差距。但这也是风险所在：厂商自测占据几乎全部证据，若缺少第三方审计，榜单繁荣可能掩盖真实落地能力的不足。</p>
+        </div>
+      </section>
+
+      <section class="card" id="watch">
+        <h2>未来 24–72 小时看什么</h2>
+        <ul>
+          <li><span class="tag fact">已确认</span> 2027 年 1 月 1 日起，谷歌 Gemini 3.8 Flash 与 3.6 Flash 等部分 Flash 模型按新价格计费；观察首批账单与开发者成本反馈。</li>
+          <li><span class="tag media">预计/待确认</span> 马斯克称 SpaceX 与 Anthropic 的访问权限将在“几天内”恢复，关注 Anthropic 是否发布官方声明，以及 SpaceX 是否确认恢复合作。</li>
+          <li><span class="tag media">待确认</span> TRACE 法案是否被安排进众议院能源和商务委员会的听证或审议日程；Hugging Face、GitHub 等平台的公开回应。</li>
+          <li><span class="tag media">预计</span> 流形空间计划于 2027 年第一季度发布 PhyCoder 2.0（超 100B 参数）与 PhyCoder 2.0 Flash（超 30B 参数），并称发布首日适配国产芯片；关注具体日期与第三方复现。</li>
+          <li><span class="tag media">待确认</span> Xing4.1-Flash 的社区评测、Hugging Face 下载与 vLLM-Ascend 上游合入进展；中国电信是否公布私有化部署与推理定价。</li>
+          <li><span class="tag media">待确认</span> SpaceX 2027 年约 2500 亿美元英伟达芯片采购是否获得官方确认，以及第四季度资本开支最终数字。</li>
+        </ul>
+      </section>
+
+      <section class="card" id="reading">
+        <h2>延伸阅读</h2>
+        <ul>
+          <li><a href="https://www.ithome.com/1/050/315.htm" target="_blank" rel="noopener noreferrer">IT之家：SpaceX 的算力家底与 Epoch AI 数据中心排名</a>——把马斯克口径、第三方排名与季度财报放在同一页对照，是理解本期“算力重资产化”主线最省时的入口。</li>
+          <li><a href="https://www.qbitai.com/2026/12/520348.html" target="_blank" rel="noopener noreferrer">量子位：XeeAGI-Vision 的时空稀疏视觉与 Xeedive 案例</a>——想看“Token 省九成”具体如何实现、团队背景与端侧部署路线，这篇访谈提供了最多技术细节。</li>
+          <li><a href="https://www.qbitai.com/2026/12/520317.html" target="_blank" rel="noopener noreferrer">量子位：流形空间的 System1/2/3 物理智能体系</a>——适合关注“世界模型能否成为机器人训练基础设施”的读者，注意其中数据均为厂商自测。</li>
+          <li><a href="https://www.ithome.com/1/050/221.htm" target="_blank" rel="noopener noreferrer">IT之家：Xing4.1-Flash 全栈训练与官方评测表</a>——讨论国产芯片训练大模型时，这是一份少见的工程取舍样本。</li>
+          <li><a href="https://www.ithome.com/1/050/634.htm" target="_blank" rel="noopener noreferrer">IT之家：Grok 蒸馏 Claude 报道与马斯克回应</a>——如需跟进 Anthropic 与 SpaceX 的竞合关系，可从这篇中文转述入手，再回溯《纽约时报》原文。</li>
+        </ul>
+      </section>
+
+      <section class="card" id="sources">
+        <h2>来源与说明</h2>
+        <p class="small">以下为编辑在 2026-12-31 至 2027-01-01 窗口内实际打开并核对的页面。部分媒体页面（含 TechCrunch、The Verge）正文抓取存在截断，我们仅采用能由标题、RSS 摘要与中文转述共同确认的信息；未直接打开的《纽约时报》《金融时报》原文均在文中注明为媒体转述。所有厂商自测成绩、个人说法、法案提案与未获官方确认的采购数字，均已在正文对应位置标注证据强度。</p>
+        <ul class="source-list">
+          <li><a href="https://www.ithome.com/1/050/315.htm" target="_blank" rel="noopener noreferrer">IT之家：《算力碾压同行：SpaceX 成全球最大 AI 超算巨头，马斯克晒 120 万块英伟达 Blackwell 芯片家底》</a> <span class="src-title">（2026-12-31 14:49，转述 Epoch AI 与《纽约时报》）</span></li>
+          <li><a href="https://www.ithome.com/1/050/312.htm" target="_blank" rel="noopener noreferrer">IT之家：《美议员提案要求下载开源 AI 模型前“实名登记”，以防止黑客滥用》</a> <span class="src-title">（2026-12-31 14:48，转述 TechSpot）</span></li>
+          <li><a href="https://www.ithome.com/1/050/618.htm" target="_blank" rel="noopener noreferrer">IT之家：《谷歌 Gemini API 部分 Flash 模型付费价格 2027 年 1 月 1 日起翻倍》</a> <span class="src-title">（2026-12-31 19:39）</span></li>
+          <li><a href="https://www.ithome.com/1/050/221.htm" target="_blank" rel="noopener noreferrer">IT之家：《中国电信开源星辰语义大模型 Xing4.1-Flash》</a> <span class="src-title">（2026-12-31 12:25）</span></li>
+          <li><a href="https://www.ithome.com/1/050/634.htm" target="_blank" rel="noopener noreferrer">IT之家：《曝 Grok 偷偷蒸馏 Claude！SpaceX 员工账号被封禁，马斯克怒怼后放狠话》</a> <span class="src-title">（2026-12-31 20:15，转述《纽约时报》12-30 报道）</span></li>
+          <li><a href="https://www.ithome.com/1/050/232.htm" target="_blank" rel="noopener noreferrer">IT之家：《腾讯总办发布全员信：让所有核心业务站上 AI 革命最前线》</a> <span class="src-title">（2026-12-31 13:29，附“网传”邮件全文）</span></li>
+          <li><a href="https://www.ithome.com/1/050/668.htm" target="_blank" rel="noopener noreferrer">IT之家：《华为昇腾 Atlas 650E 推理提速》</a> <span class="src-title">（2026-12-31 23:33，vLLM-Ascend POC 数据）</span></li>
+          <li><a href="https://www.qbitai.com/2026/12/520277.html" target="_blank" rel="noopener noreferrer">量子位：《200+任务零样本泛化、89倍效率硬刚GPT-Ada！具身模型“支楞”起来了》</a> <span class="src-title">（2026-12-31 11:41，小米 XR-2 访谈）</span></li>
+          <li><a href="https://www.qbitai.com/2026/12/520348.html" target="_blank" rel="noopener noreferrer">量子位：《清华三兄弟：Skydive还需要更本质的创新》</a> <span class="src-title">（2026-12-31 15:40，XeeAGI-Vision）</span></li>
+          <li><a href="https://www.qbitai.com/2026/12/520317.html" target="_blank" rel="noopener noreferrer">量子位：《Manifold AI流形空间获超 3 亿元A1轮融资，构建国产「具身 Astra」》</a> <span class="src-title">（2026-12-31 13:28）</span></li>
+          <li><a href="https://www.qbitai.com/2026/12/520306.html" target="_blank" rel="noopener noreferrer">量子位：《国际双榜 SOTA！百曜科技发布 RSI 生命科学研发智能体 Halo》</a> <span class="src-title">（2026-12-31 13:21）</span></li>
+          <li><a href="https://www.qbitai.com/2026/12/520408.html" target="_blank" rel="noopener noreferrer">量子位：《这年头具身大模型的就业面，属实有点广了啊…》</a> <span class="src-title">（2026-12-31 16:16，自变量×云深处）</span></li>
+          <li><a href="https://www.qbitai.com/2026/12/520322.html" target="_blank" rel="noopener noreferrer">量子位：《全球AI最野考场竟藏在B站，还炸出了顶尖模型厂商？！》</a> <span class="src-title">（2026-12-31 20:35）</span></li>
+          <li><a href="https://techcrunch.com/category/artificial-intelligence/" target="_blank" rel="noopener noreferrer">TechCrunch AI 频道</a> <span class="src-title">（12-31 年终盘点与行业动态，正文抓取部分截断）</span></li>
+          <li><a href="https://www.qbitai.com/" target="_blank" rel="noopener noreferrer">量子位首页</a> <span class="src-title">（用于交叉确认 12-31 当日发布列表与时间）</span></li>
+        </ul>
+        <p class="small">编辑口径：本期所有“厂商自测”“官方称”均不代表第三方验证；涉及金额、融资、采购的数字以原始报道为准；涉及提案、诉讼与个人说法的内容不构成法律或投资建议。本期未使用任何未公开信息，也未收录无法核实来源的匿名爆料作为结论。</p>
+      </section>
+</main>
+  </div>
+
+  <footer>
+    <p>生成时间：2027-01-01 06:43（北京时间）｜覆盖窗口：2026-12-31 06:30 — 2027-01-01 06:30｜来源数量：15｜阅读时长估算：约 29–33 分钟（按正文约 350–400 字/分钟计算，网址、来源清单、代码、导航与页脚不计入正文）。</p>
+    <p>内容可能存在遗漏或更新，以原始来源为准。涉及诉讼、监管草案、媒体报道、个人说法与厂商自测的内容，请以正式文本、法院认定、官方调查或独立评测为准。</p>
+  </footer>
+</div>
+
+<button class="back-top" id="backTop" type="button" aria-label="回到顶部">↑</button>
+<script>
+(function () {
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem('ai-daily-theme'); } catch (e) {}
+  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  var btn = document.getElementById('themeBtn');
+  if (btn) btn.addEventListener('click', function () {
+    var dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('ai-daily-theme', next); } catch (e) {}
+  });
+  var bar = document.getElementById('progress');
+  var back = document.getElementById('backTop');
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    if (bar) bar.style.width = p.toFixed(2) + '%';
+    if (back) back.classList.toggle('show', h.scrollTop > 600);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+  if (back) back.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+})();
+</script>
+</body>
+</html>
