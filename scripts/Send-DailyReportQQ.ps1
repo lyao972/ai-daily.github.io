@@ -89,13 +89,13 @@ try {
 
     if ($Status -eq 'Failed') {
         if ([string]::IsNullOrWhiteSpace($Reason)) { throw 'Failed 状态需要简短的 -Reason。' }
-        Test-ReportQQBody $Reason
+        Test-ReportQQBody $Reason $settings
         $text = "$title｜$displayDate`n`n发布状态：本期未能生成。`n$Reason"
     }
     else {
         $edition = Get-ReportQQEdition $verified.marker $DraftVersion
         $header = "$title｜$displayDate｜约 $($edition.readingTimeMinutes) 分钟深读"
-        Test-ReportQQBody "$header`n$($edition.summary)"
+        Test-ReportQQBody "$header`n$($edition.summary)" $settings
         if ([string]::IsNullOrWhiteSpace($edition.summary)) { throw 'QQ 摘要为空。' }
         $text = "$header`n`n本期重点`n$($edition.summary)"
         switch ($Status) {

@@ -9,12 +9,12 @@
     'Published'
 }
 
-function Test-ReportQQBody([string] $Text) {
+function Test-ReportQQBody([string] $Text, $Settings) {
     if ([string]::IsNullOrWhiteSpace($Text)) { throw 'QQ 摘要或失败说明为空。' }
     if ($Text -match '(?i)(?:https?|file)://|\bwww\.|(?:^|[^a-z])[a-z]:[\\/]|(?:^|\s)\\\\\S') {
         throw 'QQ 摘要或失败说明含有链接或本地路径。'
     }
-    foreach ($privateValue in @($env:AI_REPORT_QQ_BOT_ID, $env:AI_REPORT_QQ_TARGET_ID, $env:DSH_WEB_URL)) {
+    foreach ($privateValue in @($Settings.Bot, $Settings.Target, $Settings.BaseUrl)) {
         if ($privateValue -and $Text.Contains($privateValue)) { throw 'QQ 摘要或失败说明含有私有投递配置。' }
     }
 }
@@ -49,15 +49,43 @@ function Get-ReportQQEdition([string] $ExpectedMarker, [string] $ExpectedVersion
     }
 }
 
-function Get-ReportQQSettings {
+function Get-ReportQQSettings([switch] $AllowIncomplete) {
     $bot = $env:AI_REPORT_QQ_BOT_ID
     $target = $env:AI_REPORT_QQ_TARGET_ID
     $baseUrl = $env:DSH_WEB_URL
-    $serviceUrl = $null
-    if ([string]::IsNullOrWhiteSpace($bot) -or [string]::IsNullOrWhiteSpace($target) -or
-        -not [uri]::TryCreate($baseUrl, [UriKind]::Absolute, [ref] $serviceUrl) -or
-        $serviceUrl.Scheme -notin 'http', 'https' -or $serviceUrl.UserInfo -or $serviceUrl.Query -or $serviceUrl.Fragment) {
-        throw 'QQ 配置预检失败。请在定时任务环境中配置 AI_REPORT_QQ_BOT_ID、AI_REPORT_QQ_TARGET_ID 和有效的 DSH_WEB_URL。'
+    $hasBot = -not [string]::IsNullOrWhiteSpace($bot)
+    $hasTarget = -not [string]::IsNullOrWhiteSpace($target)
+
+    if ($env:LOCALAPPDATA -and -not ($hasBot -and $hasTarget)) {
+        $localPath = Join-Path $env:LOCALAPPDATA 'DailyReports/qq.json'
+        if (Test-Path -LiteralPath $localPath -PathType Leaf) {
+            try {
+                $local = Get-Content -LiteralPath $localPath -Raw -Encoding UTF8 -ErrorAction Stop |
+                    ConvertFrom-Json -ErrorAction Stop
+            }
+            catch { throw 'QQ 配置预检失败。无法读取 %LOCALAPPDATA%\DailyReports\qq.json。' }
+            if ($local -isnot [pscustomobject] -or $local.botId -isnot [string] -or $local.targetId -isnot [string] -or
+                [string]::IsNullOrWhiteSpace($local.botId) -or [string]::IsNullOrWhiteSpace($local.targetId)) {
+                throw 'QQ 配置预检失败。本机 qq.json 必须包含有效的 botId 和 targetId。'
+            }
+            if (($hasBot -and $bot -cne $local.botId) -or ($hasTarget -and $target -cne $local.targetId)) {
+                throw 'QQ 配置预检失败。单独提供的 QQ 环境变量与本机配置不一致，请核对已保存的目标或同时设置两个 ID。'
+            }
+            $bot = $local.botId
+            $target = $local.targetId
+        }
+    }
+
+    if (-not $AllowIncomplete) {
+        if ([string]::IsNullOrWhiteSpace($bot) -or [string]::IsNullOrWhiteSpace($target)) {
+            throw 'QQ 配置预检失败。请设置 AI_REPORT_QQ_BOT_ID 和 AI_REPORT_QQ_TARGET_ID，或配置 %LOCALAPPDATA%\DailyReports\qq.json。'
+        }
+        $serviceUrl = $null
+        if ([string]::IsNullOrWhiteSpace($baseUrl) -or
+            -not [uri]::TryCreate($baseUrl, [UriKind]::Absolute, [ref] $serviceUrl) -or
+            $serviceUrl.Scheme -notin 'http', 'https' -or $serviceUrl.UserInfo -or $serviceUrl.Query -or $serviceUrl.Fragment) {
+            throw 'QQ 配置预检失败。请使用 Harness 提供的 DSH_WEB_URL，或在手动运行的进程中设置可信的 DSH Web 地址。'
+        }
     }
     @{ Bot = $bot; Target = $target; BaseUrl = $baseUrl }
 }

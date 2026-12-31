@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="AI 深度日报、财经日报与行业洞察的最新一期及往期归档。">
+  <meta name="description" content="AI 深度日报、财经日报、行业洞察与社会人文的最新一期及往期归档。">
   <title>日报总览</title>
   <script>
     (function () {
@@ -137,9 +137,6 @@
     .btn:hover { text-decoration: underline; text-underline-offset: 4px; }
     footer { margin-top: 42px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
     footer p { margin: 0; }
-    @media (min-width: 1000px) {
-      .reports { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
     @media (max-width: 720px) {
       .page { width: min(100% - 28px, 1120px); padding-top: 14px; }
       .reports { grid-template-columns: 1fr; }
@@ -164,6 +161,7 @@
         <a href="#ai">AI 日报</a>
         <a href="#finance">财经日报</a>
         <a href="#industry">行业洞察</a>
+        <a href="#culture">社会人文</a>
         <a href="https://github.com/lyao972/ai-daily.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
         <button id="themeBtn" type="button" aria-label="切换深浅色">深浅色</button>
       </nav>
@@ -172,7 +170,7 @@
     <main>
       <header class="hero">
         <h1>日报总览</h1>
-        <p class="lead">阅读 AI 行业进展、财经市场动态与细分行业洞察。</p>
+        <p class="lead">阅读 AI 行业进展、财经市场动态、细分行业洞察与各地的日常生活。</p>
       </header>
 
       <div class="reports" id="latest">
@@ -222,6 +220,23 @@
           <div class="actions" hidden>
             <a class="btn primary" href="Industry%20reports/latest.html" aria-label="阅读行业洞察最新一期">最新一期</a>
             <a class="btn" href="Industry%20reports/index.html" aria-label="浏览行业洞察往期归档">往期归档</a>
+          </div>
+        </article>
+
+        <article class="report" id="culture" data-report-base="Culture%20reports" aria-labelledby="culture-heading">
+          <div>
+            <h2 id="culture-heading">每日一地 · 社会人文</h2>
+            <p>每天随机走近一个国家或地区，从一次生活选择了解当地社会。</p>
+          </div>
+          <p class="pending">首期准备中</p>
+          <div class="edition" hidden>
+            <p class="edition-meta"><time></time><span class="reading"></span></p>
+            <h3 class="issue-title"></h3>
+            <p class="summary" hidden></p>
+          </div>
+          <div class="actions" hidden>
+            <a class="btn primary" href="Culture%20reports/latest.html" aria-label="阅读社会人文日报最新一期">最新一期</a>
+            <a class="btn" href="Culture%20reports/index.html" aria-label="浏览社会人文日报往期归档">往期归档</a>
           </div>
         </article>
       </div>

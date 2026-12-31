@@ -227,7 +227,8 @@ function New-PublicationFiles([object[]] $Entries) {
     $coverageEntry = Read-ReportJson $draftCoverage
     $summary = Read-ReportText $draftSummary
     Test-PublicationDrafts $metadata $coverageEntry $summary
-    Test-ReportQQBody $summary
+    $qqSettings = Get-ReportQQSettings -AllowIncomplete
+    Test-ReportQQBody $summary $qqSettings
     if ($draftTopic -and (Test-Path -LiteralPath $draftTopic -PathType Leaf)) {
         $topic = ((Read-ReportText $draftTopic) -split [char]10, 2)[0].Trim()
         if (-not $topic -or $coverageEntry.keywords.Count -eq 0 -or $coverageEntry.keywords[0] -cne $topic) {
@@ -319,7 +320,7 @@ function New-PublicationFiles([object[]] $Entries) {
     $files[$latestPath] = $html
     foreach ($value in $files.Values) {
         if ($value -match '(?i)\b[A-Z]:\\[^\\\s<>"]+\\') { throw '发布内容包含本地磁盘路径。' }
-        foreach ($privateValue in @($env:AI_REPORT_QQ_BOT_ID, $env:AI_REPORT_QQ_TARGET_ID, $env:DSH_WEB_URL)) {
+        foreach ($privateValue in @($qqSettings.Bot, $qqSettings.Target, $qqSettings.BaseUrl)) {
             if ($privateValue -and $value.Contains($privateValue)) { throw '发布内容包含私有投递配置。' }
         }
     }
