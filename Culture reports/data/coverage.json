@@ -1,0 +1,34 @@
+{
+    "version":  1,
+    "issues":  [
+                   {
+                       "date":  "2026-12-31",
+                       "title":  "在斯德哥尔摩找一个家：排队、转租与多坐几站地铁",
+                       "coverageStart":  "2026-12-31T10:45:00+08:00",
+                       "coverageEnd":  "2026-12-31T10:54:00+08:00",
+                       "readingTimeMinutes":  13,
+                       "wordCount":  3025,
+                       "keywords":  [
+                                        "瑞典",
+                                        "place:se",
+                                        "斯德哥尔摩 年轻人 住房选择 第二手转租 通勤",
+                                        "斯德哥尔摩 租房 第二手房租 一手排队",
+                                        "Qasa 斯德哥尔摩 租金 内外城 2025"
+                                    ],
+                       "sourceLinks":  [
+                                           "https://www.svt.se/nyheter/lokalt/stockholm/trendbrottet-hyror-pa-andrahandsbostader-sjunker",
+                                           "https://bostad.stockholm.se/statistik/summering-av-aret-20242/",
+                                           "https://bostad.stockholm.se/statistik/hur-lang-tid-tar-det/",
+                                           "https://www.hyresgastforeningen.se/stod-och-rad/andrahand-och-inneboende/uthyrning-i-andra-hand/",
+                                           "https://www.bostadsratterna.se/nyheter/guider/2026/andrahandsuthyrning-nya-regler-fran-1-juli",
+                                           "https://fastighetstidningen.se/nyhet/gapet-mellan-andrahands-och-forstahandshyror-minskar/",
+                                           "https://www.hyresgastforeningen.se/bostadsfakta/rapporter/unga-vuxna/",
+                                           "https://www.forsakringskassan.se/privatperson/studerande/bostadsbidrag-till-unga-under-29-ar",
+                                           "https://www.svt.se/nyheter/lokalt/stockholm/var-tredje-ung-vuxen-vill-flytta-hemifran--lebg4d",
+                                           "https://www.svt.se/nyheter/lokalt/stockholm/nu-halveras-priset-pa-manadskort-det-har-galler"
+                                       ],
+                       "notes":  "本期选题为瑞典斯德哥尔摩年轻人住房选择（place:se）：等待排队配租的一手出租房、第二手转租、远距离通勤或暂住父母家之间如何权衡。覆盖2026年12月31日10:45至10:54（北京时间）的检索与核验；所用统计期包括2025年官方年度配租数据、2025年Qasa平台样本、2025年Hyresgästföreningen全国青年调查，另有2023年SVT区域旧数据与2026年7月住宅合作社转租新规，已在正文和report.json中标注口径。"
+                   }
+               ],
+    "lastUpdated":  "2026-12-31T10:54:00+08:00"
+}

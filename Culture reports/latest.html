@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日一地 · 社会人文｜在斯德哥尔摩找一个家：排队、转租与多坐几站地铁</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f7f5f0; --panel:#ffffff; --ink:#1d2321; --muted:#5c6661; --line:#d9ddd7; --accent:#1f5c4d; --accent-soft:#e3efe9; --warn:#8a5520; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#151a18; --panel:#1d2421; --ink:#e7ece8; --muted:#a3afa8; --line:#34403a; --accent:#7fc6ad; --accent-soft:#20352d; --warn:#e0aa6b; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",Georgia,serif; line-height:1.9; font-size:17px; }
+  .page { max-width:860px; margin:0 auto; padding:32px 22px 56px; }
+  .kicker { font-family:"Segoe UI","Microsoft YaHei",sans-serif; font-size:12px; letter-spacing:.16em; color:var(--accent); font-weight:700; margin:0 0 8px; }
+  h1 { font-size:clamp(27px,4.6vw,40px); line-height:1.35; margin:0 0 12px; letter-spacing:.01em; text-wrap:balance; }
+  .dek { color:var(--muted); font-size:17px; margin:0 0 18px; max-width:44em; }
+  .meta { font-family:"Segoe UI","Microsoft YaHei",sans-serif; font-size:13px; color:var(--muted); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0; margin:0 0 22px; display:flex; flex-wrap:wrap; gap:6px 18px; }
+  nav.toc { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin:0 0 28px; font-family:"Segoe UI","Microsoft YaHei",sans-serif; font-size:14px; line-height:1.8; }
+  nav.toc strong { display:block; color:var(--accent); font-size:12px; letter-spacing:.14em; margin-bottom:4px; }
+  nav.toc a { color:var(--ink); text-decoration:none; margin-right:14px; white-space:nowrap; }
+  nav.toc a:hover { color:var(--accent); text-decoration:underline; }
+  main { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:28px clamp(18px,4vw,40px) 36px; }
+  section { margin:0 0 30px; }
+  h2 { font-size:23px; line-height:1.45; margin:34px 0 12px; padding-left:12px; border-left:4px solid var(--accent); }
+  h2:first-of-type { margin-top:8px; }
+  p { margin:0 0 15px; text-align:justify; }
+  .lede { font-size:19px; line-height:1.85; color:var(--ink); }
+  .lede strong { color:var(--accent); }
+  blockquote { margin:18px 0; padding:14px 18px; background:var(--accent-soft); border-left:3px solid var(--accent); border-radius:0 8px 8px 0; font-size:17px; }
+  blockquote p { margin:0 0 6px; }
+  blockquote footer { font-family:"Segoe UI","Microsoft YaHei",sans-serif; font-size:13px; color:var(--muted); }
+  .term { font-weight:700; color:var(--accent); }
+  .table-wrap { overflow-x:auto; margin:18px 0 8px; -webkit-overflow-scrolling:touch; }
+  table { border-collapse:collapse; width:100%; min-width:560px; font-family:"Segoe UI","Microsoft YaHei",sans-serif; font-size:14px; line-height:1.65; }
+  caption { caption-side:top; text-align:left; font-size:13px; color:var(--muted); padding:0 0 8px; }
+  th, td { border:1px solid var(--line); padding:9px 12px; vertical-align:top; text-align:left; }
+  thead th { background:var(--accent-soft); color:var(--ink); font-weight:700; }
+  tbody th { background:var(--panel); font-weight:600; width:34%; }
+  tfoot td { font-weight:700; background:var(--panel); color:var(--accent); }
+  .note { font-size:14px; color:var(--muted); font-family:"Segoe UI","Microsoft YaHei",sans-serif; line-height:1.75; background:var(--bg); border:1px dashed var(--line); border-radius:8px; padding:12px 14px; margin:12px 0 16px; }
+  .pill { display:inline-block; font-family:"Segoe UI","Microsoft YaHei",sans-serif; font-size:12px; color:var(--accent); background:var(--accent-soft); border-radius:999px; padding:1px 10px; margin-right:6px; }
+  .takeaway { border:1px solid var(--line); border-radius:10px; padding:16px 18px; background:var(--accent-soft); margin-top:18px; }
+  .takeaway h3 { margin:0 0 6px; font-size:17px; color:var(--accent); }
+  .takeaway p { margin:0; }
+  #sources { border-top:1px solid var(--line); margin-top:34px; padding-top:8px; }
+  #sources h2 { border-left-color:var(--muted); }
+  #sources ol { padding-left:1.4em; margin:0 0 12px; font-size:13px; line-height:1.75; color:var(--muted); font-family:"Segoe UI","Microsoft YaHei",sans-serif; }
+  #sources li { margin-bottom:5px; overflow-wrap:anywhere; }
+  #sources a { color:var(--accent); }
+  #sources .src-note { font-size:13px; color:var(--muted); font-family:"Segoe UI","Microsoft YaHei",sans-serif; line-height:1.75; }
+  footer.page-foot { margin-top:18px; font-family:"Segoe UI","Microsoft YaHei",sans-serif; font-size:12px; color:var(--muted); text-align:center; line-height:1.8; }
+  @media (max-width:640px) { body { font-size:16px; } main { padding:20px 16px 26px; } h2 { font-size:20px; } .lede { font-size:17px; } }
+  @media print { body { background:#fff; } .page { max-width:none; padding:0; } main { border:0; padding:0; } nav.toc { break-inside:avoid; } h2 { break-after:avoid; } .table-wrap { overflow:visible; } table { min-width:0; } }
+</style>
+<!-- daily-report:2026-12-31:5b394643436a8fd7154b8f99807fcc91fb6f7b45cedae39a9d3ffaedea955f79 -->
+</head>
+<body>
+<p class="report-timing">期号 <time datetime="2026-12-31">2026-12-31</time>｜覆盖窗口（北京时间）<time datetime="2026-12-31T10:45:00+08:00">2026-12-31 10:45</time> 至 <time datetime="2026-12-31T10:54:00+08:00">2026-12-31 10:54</time>（实际截稿）</p>
+<div class="page">
+<header>
+  <p class="kicker">每日一地 · 社会人文</p>
+  <h1>在斯德哥尔摩找一个家：排队、转租与多坐几站地铁</h1>
+  <p class="dek">一手房租靠排队，二手房租看地段，父母家是缓冲带。一个年轻人要在哪里落脚，往往不是偏好问题，而是一组看得见的成本与看不见的资格。</p>
+  <p class="meta"><span>本期地点：瑞典 · 斯德哥尔摩</span><span>期号：2026-12-31</span></p>
+</header>
+<nav class="toc" aria-label="目录">
+  <strong>目录</strong>
+  <a href="#s1">1 一个生活问题</a>
+  <a href="#s2">2 地方背景</a>
+  <a href="#s3">3 当地人的选择</a>
+  <a href="#s4">4 一个案例讲透原因</a>
+  <a href="#s5">5 另一种生活经验</a>
+  <a href="#sources">来源与口径</a>
+</nav>
+<main>
+  <section id="s1">
+    <h2>1 一个生活问题：多坐几站的算术</h2>
+    <p class="lede">“为了把第二手房租压低，在地铁线网上多坐几站是值得的。”19 岁的 Alice Gejrot 这样对瑞典电视台（SVT）说。她的判断听上去像一句普通的省钱经验，却把斯德哥尔摩年轻人找房时的三道算术摆到了台面上：住得离中心近一点，房租会高多少；通勤远一点，时间和月票又值多少；如果这些都负担不起，是否只能继续住在父母家？</p>
+    <p>把她的选择放进数据里会更清楚。住房平台 Qasa 比较 2024 年与 2025 年的第二手房租金发现，斯德哥尔摩内城约 30 平方米的一居室平均月租为 14 000 瑞典克朗，整个大斯德哥尔摩为 10 100 克朗；一年之内，内城租金上涨 3.5%，城墙外则下降 2.5%。这不是一张统一的价目表，而是“多坐几站”背后的价差结构。</p>
+    <p>要理解年轻人为何在这几站路之间反复权衡，先要看清这座城市如何分配住处，以及“一手”和“二手”各自意味着什么。</p>
+  </section>
+
+  <section id="s2">
+    <h2>2 地方背景：一座按队列分配住房的城市</h2>
+    <p>斯德哥尔摩是瑞典首都，也是斯德哥尔摩省的中心。对租房者来说，最要紧的空间分界不是行政区划线，而是“内城”与“城墙外”的经验区别：内城地铁密、岗位密、生活便利，房源却少；外围市镇面积大、通勤更久，但有更多新建项目和相对便宜的租金。瑞典住房市场把<span class="term">一手合同</span>（förstahandskontrakt，直接向房东或住房公司租）与<span class="term">二手转租</span>（andrahand，向原租客租住）分开管理，二者在租金、期限和保障上并不相同。</p>
+    <p>在斯德哥尔摩省多数市镇，排队找一手出租房要通过市政住房配租机构 Bostadsförmedlingen。它按申请人的排队时间和意向发放房源，相当于一个覆盖多市镇的公共“候补名单”。该机构《2025 年年度总结》显示，全年共配租 20 861 套住房，其中普通出租房 13 257 套、学生房 3 604 套、青年房 2 258 套、短租 1 148 套、老年房 562 套，其余为其他类型；新建房 2 146 套，比上年减少 37%。普通出租房的平均排队时间是 9.0 年，若只算新建房则为 5.8 年，内城普通出租房平均等待达到 21 年。</p>
+    <p>但平均数背后差异很大。2025 年，51% 的普通出租房配给了排队 3.7 至 13.0 年的人；也有 1 725 套配给了排队 0 至 2 年的人，546 套由排队超过 20 年的人获得。到 2025 年底，排队登记人数为 894 592 人，较上年增加 4%；其中一年内至少提交 5 次意向的“活跃申请人”为 88 918 人。也就是说，排队体系既奖励早登记，也取决于你选哪些房源、排哪个片区；它不是一个所有人都按同一个速度前进的队。</p>
+  </section>
+
+  <section id="s3">
+    <h2>3 当地人有哪些选择：等待、转租、通勤还是留下</h2>
+    <p><span class="pill">路径一</span><strong>继续排队，等一手合同。</strong>好处是租金相对可控、期限与保障更稳定；代价是时间。学生房 2025 年平均排队 4.5 年，短租合同平均 12.5 年，老年房约 10 年。并非人人都要等二十年：新建房、学生房和青年房是较快的入口，但数量有限，往往还限年龄或身份。配租机构也指出，Södertälje、Sigtuna、Salem、Österåker、Tyresö、Upplands-Bro 和 Sollentuna 等市镇 2025 年的平均等待不到 5 年，明显短于内城。</p>
+    <p><span class="pill">路径二</span><strong>先租第二手房，用钱换时间。</strong>对刚到一个城市、等候名额尚未轮到的人来说，转租是常用的过渡。但转租需要原租客向房东或住房委员会申请并获得同意，通常有期限、只对指定租客有效，也不是想租就能租。按租客协会 Hyresgästföreningen 的说明，对于一手租客而言，获批转租需要“值得考虑的理由”，例如去外地学习或短期工作、长期在海外停留、与伴侣试行同居、住院等；未经许可转租可能被要求搬离。租金也有约束：不带家具时，转租者原则上不能收取高于自己向房东支付的租金；带家具最多加收租金的 15%，水电等只能按实际成本另计。连续转租超过两年时，第二手租客可能取得续租保护，因此双方通常会被建议提前书面约定。2026 年 7 月 1 日起，住宅合作社（bostadsrätt）的转租规则进一步调整：协会原则上不能仅因住房过去出租过就拒绝延长许可，但仍要求有正当理由并履行审批；住房业主协会 Bostadsrätterna 建议一年一批。新规还明确了“同住者”与转租的界限：如果业主并非长期自住，一年中只住 80 至 100 天或每周 2 至 3 天，通常会被视为独立使用的转租。</p>
+    <p><span class="pill">路径三</span><strong>搬远一点，或换一种住房类型。</strong>地铁和通勤铁路让“住得远”成为选项。SVT 报道的 Qasa 数据里，2025 年约 30 平方米的第二手一居室月租，斯德哥尔摩市平均为 9 540 克朗，Södertälje 为 5 000 克朗，Norrtälje 为 4 380 克朗；Solna 和 Lidingö 则分别为 9 210 与 8 880 克朗。不过这些是平台上的分市镇样本，不同市镇的地理范围、房源类型和租客构成不同。</p>
+    <div class="table-wrap">
+      <table>
+        <caption>演示账：月租与通勤票的简单相加（非实际家庭账本）</caption>
+        <thead><tr><th scope="col">项目</th><th scope="col">内城第二手一居室</th><th scope="col">南郊 Södertälje 第二手一居室</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">2025 年第二手一居室平均月租</th><td>14 000 克朗</td><td>5 000 克朗</td></tr>
+          <tr><th scope="row">SL 成人 30 天票（按 2026 年 12 月全价）</th><td>1 060 克朗</td><td>1 060 克朗</td></tr>
+          <tr><th scope="row">住房加交通的月支出</th><td>15 060 克朗</td><td>6 060 克朗</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">演示差额</th><td colspan="2">约 9 000 克朗／月，尚未计入通勤时间、水电、家具与押金</td></tr></tfoot>
+      </table>
+    </div>
+    <p class="note"><strong>口径提示：</strong>14 000 克朗来自 SVT 引用的 Qasa 内城约 30 平方米一居室均价，5 000 克朗是同一篇报道列出的 Södertälje 市镇均价，两者空间范围和样本并不严格可比；SVT 2025 年报道称，Södertälje 到斯德哥尔摩市中心的通勤铁路车程约半小时。表中仅为说明“房租省下的钱能否覆盖距离成本”的演示，不是对任何个人的报价。SL 成人 30 天票 2026 年 7 月起曾临时半价至 530 克朗，此处按恢复后的 1 060 克朗保守估算。</p>
+    <p><span class="pill">路径四</span><strong>继续住父母家，或申请补贴。</strong>对一部分人来说，最现实的选择是留下。还有一层缓冲来自公共补贴：按瑞典社会保险局 Försäkringskassan 的规定，29 岁以下低收入者无论就业或学习，都可能申请住房补贴（bostadsbidrag）；单身者税前年收入上限为 86 720 克朗，与伴侣或同居者合计上限为 103 720 克朗，且每月住房支出须超过 1 800 克朗。补贴决定最长 12 个月，后来收入增加可能需要退还多领部分，所以它适合作为过渡支持，而不是长期的收入来源。</p>
+  </section>
+
+  <section id="s4">
+    <h2>4 一个真实案例讲透原因：为什么内城涨、城墙外跌</h2>
+    <p>上面几条路并不是随便排列的选项，它们共同指向斯德哥尔摩租赁市场的一处结构。Qasa 的数据显示，内城租金在 2024 至 2025 年间上涨 3.5%，城墙外下降 2.5%。该平台负责人 Maria Björkander 对 SVT 的解释是：“我们看到斯德哥尔摩租赁市场出现明显的二元分化：内城在变贵，而许多外围地区过去一年实际上变便宜了。”她把部分原因归于利率下降、经济趋稳，以及内城需求大而供给有限；报道还举例说，Mariatorget、Slussen 等站附近租金继续上涨，但只隔一两站，Liljeholmen、Telefonplan 的价格就明显更低。</p>
+    <p>这正好解释了 Alice 那句“多坐几站”的经验：在她能接受的居住质量和通勤范围内，每向外挪动一点，可能换来更低的月租，但同时也把时间、换乘和出行班次加进了成本。更关键的是，第二手市场本身并不等同于一手租金。Fastighetstidningen 2026 年 1 月援引 Qasa 的分析称，斯德哥尔摩第二手租金相对一手租金的溢价，已从 2020 年的 187% 降至 2025 年的 146%；一套三居室的一手月租中位数为 9 622 克朗，第二手则为 18 000 克朗。溢价的来源，一方面是一手租金受管制、不能随市场随便上调；另一方面是能进入第二手市场的房源有限，内城尤其稀缺，而房主也未必愿意长期让出住房。</p>
+    <p>这里也有必要限制结论：Qasa 是商业租房平台，其 2025 年经手房源中约 82% 是住宅合作社住房，样本并不等于全体租客。租金差额也可能受面积、装修、家具和房屋类型影响，不能简单读成“地段决定一切”。更稳健的说法是：在平台样本所示范围内，受管制的第一手租金与有限供给的第二手房源共同抬高了内城转租的相对价格，外围地区则因供给与需求条件不同，租金走势更平缓甚至下降。</p>
+  </section>
+
+  <section id="s5">
+    <h2>5 另一种生活经验：不是每个人都在同一条队里</h2>
+    <p>把视线从内城移开，同一座城市里生活着几种节奏很不一样的人。学生和刚进入职场的年轻人可能选择青年房、学生房或合租，等的是排队年数较短但门槛明确的房源；接受远距离通勤的人，用每天的通勤时间换一份更低月租和相对便宜的第二手房；而还有不少人暂时不走，继续住在父母家。Hyresgästföreningen 2025 年面向 20 至 27 岁年轻人的全国调查显示，21%（约 204 000 人）仍住在父母家，其中 90% 想搬走，相当于约 184 000 人；95% 表示希望拥有属于自己的住房。调查还发现，41% 担心未来买不起或租不到房，32% 表示会因住房市场而犹豫是否组建家庭。该调查由 Indikator Opinion 于 2025 年 3 月至 5 月实施，回收 5 381 份，回收率 27%。</p>
+    <p>更早的 2023 年 SVT 报道曾引述 Hyresgästföreningen 的区域统计：斯德哥尔摩省 20 至 27 岁人群中约 34% 住父母家，其中 73% 并非自愿；约 60% 在过去一年接受过亲友的经济帮助。旧数据不能直接与 2025 年全国调查比较，但二者都指向同一件事：留在父母家往往不是“不想独立”，而是高房租与等待时间下的现实策略。公共补贴能减轻一部分符合条件的年轻人压力，但收入上限、12 个月期限和可能的返还风险，决定了它只能补缺，不能替代可负担的住房供给。</p>
+    <p>回到开篇的问题：在斯德哥尔摩寻找住处，年轻人实际在四件事之间做交换——时间的等待、月租的高低、通勤的长短，以及是否暂时依靠家庭。Alice 的“多坐几站”是一个清醒的成本比较，却不是每个人都能采用的方案；有人等不到一手房，有人无法承担转租审批与押金，也有人只能留在父母家。现有证据仍有缺口：平台租金不是签约全样本，区域数据有年份差，通勤时间也未计入总成本。接下来值得核对的是各市镇实际签约租金、转租审批的通过率与等候时间，以及新一轮规则实施后，谁真正拿到了更稳定的住处。</p>
+    <div class="takeaway">
+      <h3>给中文读者的三点提醒</h3>
+      <p>第一，“第二手”不是“二手买卖”，它指从原租客那里租住，需要获批且常带期限；第二，一手房租较低不等于马上住得到，排队年数与房源匹配同样决定结果；第三，算居住成本时，把月票、通勤时间、押金和可能的水电家具费用一起算，比较才完整。</p>
+    </div>
+  </section>
+
+  <section id="sources">
+    <h2>来源与口径</h2>
+    <p class="src-note">以下来源按正文引用顺序排列。统计数据各有年份与统计范围，平台数据为样本而非官方全量统计；政策条款以官方或行业协会页面说明为准。</p>
+    <ol>
+      <li><a href="https://www.svt.se/nyheter/lokalt/stockholm/trendbrottet-hyror-pa-andrahandsbostader-sjunker" target="_blank" rel="noopener noreferrer">SVT Nyheter：Trendbrottet: Hyror på andrahandsbostäder sjunker（2025-09-11）</a></li>
+      <li><a href="https://bostad.stockholm.se/statistik/summering-av-aret-20242/" target="_blank" rel="noopener noreferrer">Bostadsförmedlingen i Stockholm AB：Summering av året 2025</a></li>
+      <li><a href="https://bostad.stockholm.se/statistik/hur-lang-tid-tar-det/" target="_blank" rel="noopener noreferrer">Bostadsförmedlingen：Hur lång tid tar det att få en bostad genom oss?</a></li>
+      <li><a href="https://www.hyresgastforeningen.se/stod-och-rad/andrahand-och-inneboende/uthyrning-i-andra-hand/" target="_blank" rel="noopener noreferrer">Hyresgästföreningen：Hyra ut bostad i andra hand – hur fungerar det?</a></li>
+      <li><a href="https://www.bostadsratterna.se/nyheter/guider/2026/andrahandsuthyrning-nya-regler-fran-1-juli" target="_blank" rel="noopener noreferrer">Bostadsrätterna：Andrahandsuthyrning: Nya regler från 1 juli（2026-05-28）</a></li>
+      <li><a href="https://fastighetstidningen.se/nyhet/gapet-mellan-andrahands-och-forstahandshyror-minskar/" target="_blank" rel="noopener noreferrer">Fastighetstidningen：Gapet mellan andrahands- och förstahandshyror minskar（2026-01-30）</a></li>
+      <li><a href="https://www.hyresgastforeningen.se/bostadsfakta/rapporter/unga-vuxna/" target="_blank" rel="noopener noreferrer">Hyresgästföreningen：Unga vuxnas boende 2025</a></li>
+      <li><a href="https://www.forsakringskassan.se/privatperson/studerande/bostadsbidrag-till-unga-under-29-ar" target="_blank" rel="noopener noreferrer">Försäkringskassan：Bostadsbidrag till unga under 29 år</a></li>
+      <li><a href="https://www.svt.se/nyheter/lokalt/stockholm/var-tredje-ung-vuxen-vill-flytta-hemifran--lebg4d" target="_blank" rel="noopener noreferrer">SVT Nyheter：Var tredje ung vuxen vill flytta hemifrån（2023-11-30）</a></li>
+      <li><a href="https://www.svt.se/nyheter/lokalt/stockholm/nu-halveras-priset-pa-manadskort-det-har-galler" target="_blank" rel="noopener noreferrer">SVT Nyheter：Nu halveras priset på månadskort – det här gäller（票价为全价估算与临时半价的背景）</a></li>
+    </ol>
+    <p class="src-note">测算说明：表中内城月租取 SVT 所引 Qasa 内城约 30 平方米一居室第二手均价 14 000 克朗，Södertälje 取同篇 Qasa 市镇样本 5 000 克朗；SL 成人 30 天票取恢复后的 1 060 克朗。表格为演示测算，不含水电、家具、押金与通勤时间，也不代表任何具体房源报价。</p>
+  </section>
+</main>
+<footer class="page-foot">
+  <p>每日一地 · 社会人文｜本期：瑞典 · 斯德哥尔摩｜选题来自社会人文选题池（place:se）</p>
+  <p>如页面显示异常，请检查浏览器是否允许本地样式与打印。</p>
+</footer>
+</div>
+</body>
+</html>

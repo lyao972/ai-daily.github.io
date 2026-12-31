@@ -1,0 +1,144 @@
+{
+    "date":  "2026-12-31",
+    "title":  "在斯德哥尔摩找一个家：排队、转租与多坐几站地铁",
+    "generatedAt":  "2026-12-31T10:54:00+08:00",
+    "timeWindow":  {
+                       "start":  "2026-12-31T10:45:00+08:00",
+                       "end":  "2026-12-31T10:54:00+08:00",
+                       "plannedCutoff":  "2026-12-31T10:45:00+08:00",
+                       "cutoffAdjustmentReason":  "计划截稿为10:45；实际检索与成稿核验持续至10:54，用于补充核对2025年官方配租统计、2026年住宅合作社转租新规、Qasa租金口径与SL票价口径。",
+                       "timezone":  "Asia/Shanghai",
+                       "note":  "覆盖本期选题、检索与核验时段；住房统计数据期、平台样本口径与演示测算见正文及来源。"
+                   },
+    "readingTimeMinutes":  13,
+    "wordCount":  3025,
+    "wordCountUnit":  "Chinese characters in article body (excluding sources, TOC, navigation and page foot; including headings, tables and notes)",
+    "summary":  "从19岁斯德哥尔摩青年Alice Gejrot“为更低第二手房租多坐几站地铁”的经验出发，解释年轻人为何要在排队等一手房、第二手转租、远距离通勤与暂住父母家之间权衡；用官方配租统计、Qasa平台租金与一张演示账拆解内城与郊区的价差，并交代平台样本和年份口径的局限。",
+    "sections":  [
+                     {
+                         "id":  "s1",
+                         "title":  "1 一个生活问题：多坐几站的算术"
+                     },
+                     {
+                         "id":  "s2",
+                         "title":  "2 地方背景：一座按队列分配住房的城市"
+                     },
+                     {
+                         "id":  "s3",
+                         "title":  "3 当地人有哪些选择：等待、转租、通勤还是留下"
+                     },
+                     {
+                         "id":  "s4",
+                         "title":  "4 一个真实案例讲透原因：为什么内城涨、城墙外跌"
+                     },
+                     {
+                         "id":  "s5",
+                         "title":  "5 另一种生活经验：不是每个人都在同一条队里"
+                     },
+                     {
+                         "id":  "sources",
+                         "title":  "来源与口径"
+                     }
+                 ],
+    "items":  [
+                  {
+                      "id":  "stockholm-renters-choices",
+                      "title":  "在斯德哥尔摩找一个家：等待一手房、第二手转租与多坐几站的成本",
+                      "category":  "城市生活与住房选择",
+                      "status":  "已核验（官方统计、行业机构说明与媒体报道交叉核对；Qasa为平台样本，2023年区域数据为旧数据并已标注）",
+                      "summary":  "斯德哥尔摩年轻人面对的不是单一租房市场，而是排队配给的一手出租房、需获批且有期限的第二手转租房、价格更低但通勤更远的郊区选项，以及暂住父母家等缓冲安排。每个选项都在时间、租金、通勤与稳定性之间做交换。",
+                      "whyItMatters":  "对没有本地住房或家庭缓冲的年轻人来说，住哪里直接决定求职、求学、组建家庭和每月可支配收入。理解一手与第二手市场的规则差别、平台数据与官方统计的口径差别，才不会把“多坐几站更便宜”误读成对所有人都成立的简单结论。",
+                      "facts":  [
+                                    "SVT Nyheter 2025-09-11报道引19岁Alice Gejrot：为了较低的第二手房租，在地铁线网上多坐几站是值得的。",
+                                    "Qasa对比2024与2025年数据（经SVT报道）：斯德哥尔摩内城约30平方米一居室第二手平均月租14 000克朗，整个大斯德哥尔摩10 100克朗；内城同比上涨3.5%，城墙外下降2.5%。",
+                                    "Fastighetstidningen 2026-01-30引Qasa数据：斯德哥尔摩第二手相对一手租金溢价由2020年的187%降至2025年的146%；三居室一手月租中位数9 622克朗，第二手18 000克朗；Qasa 2025年经手房源约82%为bostadsrätt。",
+                                    "Bostadsförmedlingen i Stockholm AB《2025年年度总结》：全年共配租20 861套，其中普通出租13 257套、学生房3 604套、青年房2 258套、短租1 148套、老年房562套，其余为其他类型；新建房2 146套，同比减少37%。",
+                                    "同一年度总结：普通出租房平均排队9.0年，仅新建房5.8年；2025年51%的普通出租房配给排队3.7至13.0年者，也有1 725套配给0至2年者、546套配给超过20年者；年底登记894 592人，活跃申请人88 918人。",
+                                    "Bostadsförmedlingen《Hur lång tid tar det att få en bostad genom oss?》：2025年内城普通出租房平均等待21年；学生房平均排队4.5年，短租合同12.5年，老年房约10年；Södertälje、Sigtuna、Salem、Österåker、Tyresö、Upplands-Bro、Sollentuna等市镇平均等待不到5年。",
+                                    "Hyresgästföreningen指南：一手租客转租需房东或住房委员会同意，许可通常有期限且只对指定租客有效；无许可转租可能被要求搬离；不带家具不得收高于自付租金，带家具最多加收15%，水电等按实际成本计。",
+                                    "Bostadsrätterna 2026-05-28：2026年7月1日起住宅合作社转租规则调整，协会原则上不能仅因过去出租过而拒绝续期，但仍须有正当理由并审批，建议一年一批；长期自住参考为每年80至100天或每周2至3天。",
+                                    "SVT 2025年报道所引Qasa分市镇第二手一居室月租（约30平方米）：斯德哥尔摩市9 540、Solna 9 210、Sundbyberg 8 580、Lidingö 8 880、Södertälje 5 000、Norrtälje 4 380、Nacka 8 040克朗。",
+                                    "Försäkringskassan：29岁以下低收入者不论工作或学习均可申请bostadsbidrag；单身税前年收入上限86 720克朗，与伴侣或同居者合计上限103 720克朗，每月住房支出须超过1 800克朗；决定最长12个月，收入变化需报告并可能返还多领部分。",
+                                    "Hyresgästföreningen《Unga vuxnas boende 2025》全国调查（20至27岁，Indikator Opinion实施，2025年3月13日至5月12日，5 381份回复，回收率27%）：21%（约204 000人）住父母家，其中90%想搬走（约184 000人）；95%希望拥有自己的住房；41%担心未来住房，32%因住房市场犹豫组建家庭。"
+                                ],
+                      "analysis":  "四个选项对应不同成本结构。排队等一手房以时间为代价换取较低且受管制的租金与较稳定合同；第二手转租以更高月租和审批门槛换取更快入住，但许可期限与续租保障受限；搬远或住郊区以通勤时间换取更低月租，具体权衡取决于轨道交通班次、换乘和月票；暂住父母家以家庭关系为缓冲，并可能叠加住房补贴。跨期看，受管制的一手租金与有限供给共同抬高了内城第二手相对价格，而外围地区供求条件不同，Qasa平台样本显示城墙外2025年同比下降2.5%。演示账显示内城14 000加SL月票1 060为15 060克朗，Södertälje 5 000加1 060为6 060克朗，差额约9 000克朗，但这是演示而非报价。",
+                      "risks":  [
+                                    "Qasa是租房平台，2025年房源以住宅合作社住房为主，其挂牌或成交样本不代表全体租赁市场；内城与市镇平均数的空间范围、房源类型、面积和装修不完全可比。",
+                                    "SVT 2023年区域数据与2025年全国调查在年份、覆盖地区与口径上不同，不能直接比较或外推；媒体报道转述的数字需按原文口径理解。",
+                                    "通勤时间、换乘、班次和实际通勤成本会因住址和目的地而异；文中Södertälje至市中心约半小时为报道所说通勤铁路车程的概括值，非门到门时间。",
+                                    "转租许可与租金规则对一手租赁和住宅合作社并不相同，2026年7月新规实施细则与住房委员会实践仍在发展，个人能否获批不宜外推。",
+                                    "住房补贴有收入上限、12个月期限和返还风险，不能当作长期收入；收入变化未及时报告可能造成多领。"
+                                ],
+                      "watchNext":  [
+                                        "各市镇实际签约的第二手租金与租约期限，以及Qasa等平台样本之外的官方或住房公司统计。",
+                                        "2026年7月住宅合作社转租新规实施后的申请量、批准率与许可期限，是否有住房委员会裁决形成新实践。",
+                                        "Bostadsförmedlingen下一期年度统计与月度配租数据：普通出租房平均等待年数、新建房供给、学生房与青年房数量是否改善。",
+                                        "SVT所引Södertälje通勤时间及SL票价后续变化，计算住房总成本时核对一手或第二手合同租金、水电、家具、押金和月票。",
+                                        "Hyresgästföreningen是否更新全国青年居住调查，以及区域数据能否以2025年后的同口径重新发布。"
+                                    ],
+                      "sources":  [
+                                      {
+                                          "name":  "SVT Nyheter",
+                                          "title":  "Trendbrottet: Hyror på andrahandsbostäder sjunker",
+                                          "url":  "https://www.svt.se/nyheter/lokalt/stockholm/trendbrottet-hyror-pa-andrahandsbostader-sjunker",
+                                          "type":  "media_report"
+                                      },
+                                      {
+                                          "name":  "Bostadsförmedlingen i Stockholm AB",
+                                          "title":  "Summering av året 2025",
+                                          "url":  "https://bostad.stockholm.se/statistik/summering-av-aret-20242/",
+                                          "type":  "official_statistics"
+                                      },
+                                      {
+                                          "name":  "Bostadsförmedlingen",
+                                          "title":  "Hur lång tid tar det att få en bostad genom oss?",
+                                          "url":  "https://bostad.stockholm.se/statistik/hur-lang-tid-tar-det/",
+                                          "type":  "official_statistics"
+                                      },
+                                      {
+                                          "name":  "Hyresgästföreningen",
+                                          "title":  "Hyra ut bostad i andra hand – hur fungerar det?",
+                                          "url":  "https://www.hyresgastforeningen.se/stod-och-rad/andrahand-och-inneboende/uthyrning-i-andra-hand/",
+                                          "type":  "industry_guidance"
+                                      },
+                                      {
+                                          "name":  "Bostadsrätterna",
+                                          "title":  "Andrahandsuthyrning: Nya regler från 1 juli",
+                                          "url":  "https://www.bostadsratterna.se/nyheter/guider/2026/andrahandsuthyrning-nya-regler-fran-1-juli",
+                                          "type":  "industry_guidance"
+                                      },
+                                      {
+                                          "name":  "Fastighetstidningen",
+                                          "title":  "Gapet mellan andrahands- och förstahandshyror minskar",
+                                          "url":  "https://fastighetstidningen.se/nyhet/gapet-mellan-andrahands-och-forstahandshyror-minskar/",
+                                          "type":  "media_report"
+                                      },
+                                      {
+                                          "name":  "Hyresgästföreningen",
+                                          "title":  "Unga vuxnas boende 2025",
+                                          "url":  "https://www.hyresgastforeningen.se/bostadsfakta/rapporter/unga-vuxna/",
+                                          "type":  "survey_report"
+                                      },
+                                      {
+                                          "name":  "Försäkringskassan",
+                                          "title":  "Bostadsbidrag till unga under 29 år",
+                                          "url":  "https://www.forsakringskassan.se/privatperson/studerande/bostadsbidrag-till-unga-under-29-ar",
+                                          "type":  "official_guidance"
+                                      },
+                                      {
+                                          "name":  "SVT Nyheter",
+                                          "title":  "Var tredje ung vuxen vill flytta hemifrån",
+                                          "url":  "https://www.svt.se/nyheter/lokalt/stockholm/var-tredje-ung-vuxen-vill-flytta-hemifran--lebg4d",
+                                          "type":  "media_report"
+                                      },
+                                      {
+                                          "name":  "SVT Nyheter",
+                                          "title":  "Nu halveras priset på månadskort – det här gäller",
+                                          "url":  "https://www.svt.se/nyheter/lokalt/stockholm/nu-halveras-priset-pa-manadskort-det-har-galler",
+                                          "type":  "media_report"
+                                      }
+                                  ]
+                  }
+              ],
+    "sourceCount":  10
+}
