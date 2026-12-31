@@ -2,6 +2,59 @@
     "version":  1,
     "issues":  [
                    {
+                       "date":  "2027-01-01",
+                       "title":  "再通胀交易重来：美债5%、油价80美元与铜关税的跨年定价",
+                       "coverageStart":  "2026-12-31T07:30:00+08:00",
+                       "coverageEnd":  "2027-01-01T07:30:00+08:00",
+                       "readingTimeMinutes":  32.4,
+                       "wordCount":  11972,
+                       "keywords":  [
+                                        "再通胀交易",
+                                        "美债收益率",
+                                        "WTI原油",
+                                        "伊朗局势",
+                                        "精炼铜关税",
+                                        "铜价涨停",
+                                        "12月PMI",
+                                        "金融三法",
+                                        "网络安全",
+                                        "AI安全",
+                                        "亿纬锂能",
+                                        "港股收官",
+                                        "美元指数",
+                                        "黄金白银",
+                                        "比特币",
+                                        "2027年开局"
+                                    ],
+                       "sourceLinks":  [
+                                           "https://www.stats.gov.cn/sj/zxfb/202612/t20261231_1966220.html",
+                                           "https://finance.sina.com.cn/stock/marketresearch/2026-12-31/doc-inkfzizh0346915.shtml",
+                                           "https://finance.sina.com.cn/stock/marketresearch/2026-12-31/doc-inkfzizk0885775.shtml",
+                                           "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkharun8558820.shtml",
+                                           "https://finance.sina.com.cn/stock/hyyj/2026-12-31/doc-inkfzyxa0817829.shtml",
+                                           "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhamns4479385.shtml",
+                                           "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhafew0196312.shtml",
+                                           "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-31/doc-inkfyxmq1011296.shtml",
+                                           "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhamnq8658646.shtml",
+                                           "https://finance.sina.com.cn/roll/2027-01-01/doc-inkharus0072993.shtml",
+                                           "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhafew0224320.shtml",
+                                           "https://finance.sina.com.cn/stock/usstock/c/2026-12-31/doc-inkfzqhy8880793.shtml",
+                                           "https://finance.sina.com.cn/jjxw/2026-12-31/doc-inkfynvu1039126.shtml",
+                                           "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm",
+                                           "https://finance.sina.com.cn/money/bank/bank_yhfg/2026-12-31/doc-inkfzizh0398314.shtml",
+                                           "https://finance.sina.com.cn/roll/2026-12-31/doc-inkfzqih0926753.shtml",
+                                           "https://finance.sina.com.cn/stock/usstock/c/2026-12-31/doc-inkfyxmk4805633.shtml",
+                                           "https://finance.sina.com.cn/money/future/fmnews/2026-12-31/doc-inkfyxmh8919465.shtml",
+                                           "https://finance.sina.com.cn/money/fund/jjh/2026-12-31/doc-inkfzctn0999247.shtml",
+                                           "https://finance.sina.com.cn/money/future/fmnews/2026-12-31/doc-inkfyxmq1022671.shtml",
+                                           "https://finance.sina.com.cn/money/future/fmnews/2026-12-31/doc-inkfzctn0940669.shtml",
+                                           "https://finance.sina.com.cn/stock/zqgd/2026-12-31/doc-inkfzqia4671171.shtml",
+                                           "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhawap9968362.shtml",
+                                           "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=113.cum\u0026klt=101\u0026fqt=0\u0026lmt=3\u0026end=20500101\u0026fields1=f1,f2,f3,f4,f5,f6\u0026fields2=f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61,f62"
+                                       ],
+                       "notes":  "覆盖窗口为北京时间2026-12-31 07:30至2027-01-01 07:30；行情统一采用当地2026-12-31收盘、结算或盘中报价；2027-01-01全球主要市场休市。"
+                   },
+                   {
                        "date":  "2026-12-31",
                        "title":  "鹰派纪要与政策暖风：2027年资金重新选择方向",
                        "coverageStart":  "2026-12-30T07:42:00+08:00",
@@ -257,5 +310,5 @@
                        "notes":  "财经日报首期，无上期。截稿时间2026-12-29 13:48（北京时间），覆盖2026-12-28 13:48至2026-12-29 13:48。A股、港股、日韩为盘中数据；美股、欧股、黄金、原油、美元指数和美债为12月28日收盘、结算或尾盘数据；伦敦股市12月28日休市。已核对官方来源与已打开的媒体/机构来源；未采用无法核实的传闻作为事实。"
                    }
                ],
-    "lastUpdated":  "2026-12-31T07:40:00+08:00"
+    "lastUpdated":  "2027-01-01T07:41:28+08:00"
 }
