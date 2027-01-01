@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>城市燃气配送：每立方米毛利约四毛，燃气公司靠什么挣钱？｜每日一个随机行业洞察</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #eef1ea;
+      --paper: #fffdf7;
+      --ink: #1d2729;
+      --muted: #5d6d70;
+      --line: #d3dbd3;
+      --accent: #16655f;
+      --accent-soft: #dff1ed;
+      --warm: #a5501d;
+      --warm-soft: #fbeddf;
+      --table: #f5f7f2;
+      --shadow: 0 16px 38px rgba(29, 39, 41, .09);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e1718;
+        --paper: #152325;
+        --ink: #e6efea;
+        --muted: #a4b9b6;
+        --line: #30494b;
+        --accent: #82d4c8;
+        --accent-soft: #173b3a;
+        --warm: #f0a66a;
+        --warm-soft: #3c291d;
+        --table: #1a2d2d;
+        --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(22, 101, 95, .12), transparent 34rem),
+        radial-gradient(circle at 95% 14%, rgba(165, 80, 29, .08), transparent 28rem),
+        var(--bg);
+      color: var(--ink);
+      font: 17px/1.9 "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    a:hover { text-decoration-thickness: 2px; }
+    .skip { position: absolute; left: -9999px; top: 0; z-index: 20; padding: .7rem 1rem; background: var(--ink); color: var(--paper); }
+    .skip:focus { left: 1rem; }
+    .wrap { width: min(900px, 100%); margin: 0 auto; padding: 28px 16px 64px; }
+    .hero { background: var(--paper); border-top: 6px solid var(--accent); border-radius: 18px; padding: clamp(24px, 6vw, 56px); box-shadow: var(--shadow); }
+    .eyebrow { margin: 0 0 14px; color: var(--accent); font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 0; font-family: "Noto Serif SC", "Songti SC", "STSong", "Microsoft YaHei", serif; font-size: clamp(2.05rem, 6vw, 3.45rem); line-height: 1.22; letter-spacing: -.02em; text-wrap: balance; }
+    .deck { margin: 1.25rem 0 1.6rem; color: var(--muted); font-size: clamp(1rem, 2.5vw, 1.18rem); line-height: 1.75; }
+    .meta { display: flex; flex-wrap: wrap; gap: .55rem .75rem; padding-top: 1.2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+    .meta span { display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .65rem; border: 1px solid var(--line); border-radius: 999px; background: var(--table); }
+    .toc { margin: 22px 0 0; padding: 18px 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+    .toc strong { display: block; margin-bottom: .45rem; color: var(--muted); font-size: .78rem; letter-spacing: .12em; }
+    .toc ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem 1.5rem; font-size: .93rem; }
+    .toc a { text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    main { display: block; margin-top: 28px; }
+    .section { margin: 0 0 22px; padding: clamp(22px, 5vw, 42px); background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); scroll-margin-top: 16px; }
+    h2 { display: flex; align-items: baseline; gap: .7rem; margin: 0 0 1.1rem; font-family: "Noto Serif SC", "Songti SC", "STSong", "Microsoft YaHei", serif; font-size: clamp(1.45rem, 3.8vw, 2rem); line-height: 1.35; }
+    h2 .num { flex: none; color: var(--accent); font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: .75em; font-weight: 500; letter-spacing: .04em; }
+    h3 { margin: 1.55rem 0 .65rem; font-size: 1.08rem; line-height: 1.55; color: var(--accent); }
+    p { margin: 0 0 1rem; }
+    p:last-child { margin-bottom: 0; }
+    .lead { font-size: 1.06rem; }
+    .callout { margin: 1.25rem 0; padding: 1rem 1.2rem; border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; background: var(--accent-soft); }
+    .callout p { margin: 0; }
+    .formula { margin: 1rem 0; padding: 1rem 1.15rem; border: 1px dashed var(--accent); border-radius: 10px; background: var(--table); font-family: "Cascadia Code", Consolas, monospace; font-size: .92rem; line-height: 1.8; }
+    .steps { counter-reset: step; margin: 1.2rem 0; padding: 0; list-style: none; display: grid; gap: .7rem; }
+    .steps li { counter-increment: step; position: relative; padding: .85rem 1rem .85rem 3.1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--table); }
+    .steps li::before { content: counter(step); position: absolute; left: .95rem; top: .9rem; width: 1.55rem; height: 1.55rem; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--paper); font: 700 .78rem/1 ui-monospace, Consolas, monospace; }
+    .steps b { color: var(--accent); }
+    .stat-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 1.2rem 0 1.35rem; }
+    .stat { padding: 1rem; background: var(--table); border: 1px solid var(--line); border-radius: 12px; }
+    .stat strong { display: block; color: var(--accent); font: 700 clamp(1.35rem, 4vw, 1.85rem)/1.15 ui-monospace, Consolas, monospace; }
+    .stat span { display: block; margin-top: .45rem; color: var(--muted); font-size: .8rem; line-height: 1.55; }
+    .table-wrap { margin: 1rem 0 1.25rem; overflow-x: auto; border-radius: 10px; }
+    table { width: 100%; min-width: 640px; border-collapse: collapse; background: var(--table); font-size: .93rem; line-height: 1.65; }
+    caption { caption-side: top; padding: 0 0 .65rem; color: var(--muted); font-size: .84rem; text-align: left; }
+    th, td { padding: .7rem .85rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .table-note { color: var(--muted); font-size: .8rem; line-height: 1.7; }
+    .watch-grid { display: grid; gap: 1rem; }
+    .watch { padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; background: var(--table); }
+    .watch h3 { margin: 0 0 .6rem; color: var(--ink); font-size: 1.05rem; line-height: 1.5; }
+    .watch dl { margin: 0; display: grid; grid-template-columns: 5.3rem 1fr; gap: .35rem .8rem; font-size: .92rem; }
+    .watch dt { color: var(--muted); font-weight: 700; }
+    .watch dd { margin: 0; }
+    .sources { margin-top: 28px; padding: 22px clamp(22px, 5vw, 42px); background: var(--paper); border: 1px solid var(--line); border-radius: 16px; font-size: .88rem; line-height: 1.8; }
+    .sources h2 { font-size: 1.25rem; margin-bottom: .8rem; }
+    .sources ol { margin: 0; padding-left: 1.25rem; }
+    .sources li { margin: .55rem 0; overflow-wrap: anywhere; }
+    .sources .url { display: block; color: var(--muted); font-size: .78rem; line-height: 1.65; }
+    footer { margin-top: 22px; color: var(--muted); font-size: .8rem; text-align: center; line-height: 1.8; }
+    @media (max-width: 640px) {
+      body { font-size: 16px; line-height: 1.85; }
+      .wrap { padding: 14px 10px 42px; }
+      .hero { border-radius: 12px; }
+      .toc ol, .stat-row { grid-template-columns: 1fr; }
+      .section { border-radius: 12px; }
+      .watch dl { grid-template-columns: 1fr; gap: .1rem; }
+      .watch dd { margin-bottom: .5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      :root { --bg: #fff; --paper: #fff; --ink: #000; --muted: #333; --line: #999; --accent: #000; --accent-soft: #eee; --warm: #000; --warm-soft: #eee; --table: #f6f6f6; --shadow: none; }
+      body { background: #fff; font-size: 11pt; line-height: 1.7; }
+      .wrap { width: auto; max-width: none; padding: 0; }
+      .hero, .toc, .section, .sources { border-radius: 0; box-shadow: none; break-inside: avoid; }
+      .section { padding: 18pt 0; border: 0; }
+      .hero { padding: 0 0 14pt; }
+      .toc { padding: 10pt 0; border-width: 1px 0; }
+      .toc a, a { color: #000; text-decoration: underline; }
+      .skip { display: none; }
+      .stat, .watch, table { break-inside: avoid; }
+      .table-wrap { overflow: visible; }
+      table { min-width: 0; font-size: 9pt; }
+      .sources { padding: 14pt 0; border-width: 1px 0 0; }
+      footer { text-align: left; }
+    }
+  </style>
+<!-- daily-report:2027-01-01:79166ef883134a605fc8df9b00840a6121e283335660b1e8fa2f99b6345df791 -->
+</head>
+<body>
+  <p class="report-timing">期号 <time datetime="2027-01-01">2027-01-01</time>｜覆盖窗口（北京时间）<time datetime="2027-01-01T22:30:00+08:00">2027-01-01 22:30</time> 至 <time datetime="2027-01-01T22:40:00+08:00">2027-01-01 22:40</time>（实际截稿）</p>
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="wrap">
+    <header class="hero">
+      <p class="eyebrow">每日一个随机行业洞察 · 2027-01-01</p>
+      <h1>城市燃气配送：每立方米毛利约四毛，燃气公司靠什么挣钱？</h1>
+      <p class="deck">从上游购气、城市管网输配到入户抄表，城市燃气像一门“按立方米收钱的公用事业”。以深圳燃气 2025 年年报为样本，拆开卖气与燃气工程两笔账，看低毛利的售气生意为何仍是利润压舱石。</p>
+      <div class="meta" aria-label="文章信息">
+        <span>2027 年 1 月 1 日</span>
+        <span>企业统计期：2025 年度</span>
+        <span>正文约 3309 汉字</span>
+        <span>预计阅读 13 分钟</span>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="页内目录">
+      <strong>本文目录</strong>
+      <ol>
+        <li><a href="#quick">01　1 分钟看懂</a></li>
+        <li><a href="#deal">02　一单生意怎么完成</a></li>
+        <li><a href="#money">03　企业怎么挣钱</a></li>
+        <li><a href="#case">04　拆一个真实案例</a></li>
+        <li><a href="#watch">05　接下来怎么看</a></li>
+        <li><a href="#sources">06　来源与口径</a></li>
+      </ol>
+    </nav>
+
+    <main id="main">
+      <section class="section" id="quick">
+        <h2><span class="num">01</span>1 分钟看懂</h2>
+        <p class="lead">家里打开灶具，火苗背后是一条从气田、接收站到城市管网、再到燃气表的链条。城市燃气配送企业从上游购入天然气或液化天然气，经城市门站、储配和调压设施，通过中低压管网送到居民、商户、工厂和电厂，按表计费；同时承担管线巡检、抢修、入户安检等日常责任。</p>
+        <p>它更像一门受监管的本地公用事业，而不是普通贸易。企业买气、修网、养人，再把气一立方米一立方米卖出去；收入有经常性，成本也有刚性。</p>
+        <div class="callout">
+          <p><strong>一句话拆解：</strong>卖气赚的是“每立方米平均价差 × 卖出的气量”，燃气工程赚的是新增或改造项目的工程毛利；两者加起来，再扣费用、减值等，才接近利润。</p>
+        </div>
+        <h3>谁在付钱，价格由谁定</h3>
+        <p>居民、餐饮商户、工业企业、发电厂为持续用气付费；新建小区、商业综合体或工厂若接入或改造燃气设施，相关方按规定为设计、施工等工程服务付费。国务院《城镇燃气管理条例》第二十三条明确，管道燃气销售价格要根据购气成本、经营成本和当地经济社会发展水平合理确定并适时调整，由地方价格主管部门制定和调整。</p>
+        <p>国家发展改革委 2021 年的价格改革文件提出“管住中间、放开两头”，完善终端销售价格与采购成本联动机制，并严格监管配气价格。这意味着城燃企业的核心不是赌气价涨跌，而是在监管框架内守住配气价差、把管网利用率做高。需要注意，采购成本下降或上升不等于终端价立即同步调整，调价有时滞，价差就会阶段性扩张或收窄。</p>
+        <p>收费边界也在收紧。陕西省发改委落实国办函〔2020〕129号的通知，要求取消应通过配气价格回收、或已计入工程安装成本的不合理收费；新建商品房红线内的燃气配套建设安装费用，按规定纳入房屋开发建设成本。合理工程服务仍有收入，但“靠名目收费”的空间被压缩，工程收入更依赖真实的项目量。</p>
+      </section>
+
+      <section class="section" id="deal">
+        <h2><span class="num">02</span>一单生意怎么完成</h2>
+        <p>把一笔城燃订单拆开，大致经过五步。不同企业在气源结构和安装环节上会有差异，但主干相近：</p>
+        <ol class="steps">
+          <li><b>锁定气源。</b>向上游生产商、贸易商或接收站采购管道气、液化天然气。深圳燃气年报列出的资源来源包括中石油、中石化、中海油及广东大鹏等；采购价格和供应稳定性，决定成本的起点。</li>
+          <li><b>接收、调压、输配。</b>气源进入城市门站或储配设施，经调压后送入城市中低压管网。这张埋在地下的网决定了企业能服务多少用户，也构成不低的固定成本和维护责任。</li>
+          <li><b>接入一户、服务一家。</b>新小区、商业客户或工厂需要设计与安装燃气管道、表具和配套设施。这就是“燃气工程及其他”业务的来源，收入随项目开工、验收和结算确认。</li>
+          <li><b>计量供气、按期收费。</b>用户用多少立方米，企业就按当地适用价格收多少费。客户数量和单户用气量共同决定气量；工业、商业和电厂客户通常单户用量更大，但需求也会随开工、气温和调度变化。</li>
+          <li><b>持续维护与安全服务。</b>供气不是一锤子买卖。条例要求燃气经营者持续、稳定、安全供气，定期安全检查，并对专有部分以外的燃气设施承担运行、维护、抢修和更新改造责任。收费具有持续性，安全与维护投入也难省。</li>
+        </ol>
+        <p>这门生意的规模感来自用户数和气量。2025 年末，深圳燃气管道燃气用户约 878 万户，全年净增约 36.91 万户；当年管道天然气销售量 51.27 亿立方米，同比增长 3.06%。前者提供持续计费的客户基础，后者决定收入体量。</p>
+      </section>
+
+      <section class="section" id="money">
+        <h2><span class="num">03</span>企业怎么挣钱</h2>
+        <p>城市燃气企业的利润来自两个层次。第一个层次是售气毛利，可粗略写成：</p>
+        <div class="formula">售气毛利 = 管道气销量 ×（每立方米平均收入 − 每立方米平均营业成本）</div>
+        <p>这里的“平均收入”不是任何一户的挂牌气价，而是年报披露的收入除以销量，混合了居民、商业、工业、电厂等不同价格和不同地区的加权结果。营业成本主要包括购气成本及与供气直接相关的支出。毛利率通常不高，因为气源本身占了大头；企业真正能经营的是气量、客户结构、采购成本和调价节奏。</p>
+        <p>第二个层次是燃气工程及其他。接驳、设计、安装、改造项目的毛利率往往明显高于单纯卖气，而且能在气量尚未充分释放时先贡献利润。但它按项目结算，新盘开工、工商业投资和旧网改造的节奏一变，收入就会波动，不能当成每年自动续费的“年金”。</p>
+        <div class="callout">
+          <p><strong>看城燃，别只盯毛利率。</strong>低毛利的售气可以靠巨大的经常性气量成为利润底盘；高毛利的工程能抬高利润，却可能随项目收官而回落。判断企业赚钱能力，要把两个利润池分开看，再回到费用、减值和现金流。</p>
+        </div>
+        <p>放到集团层面，还有批发、发电、光伏材料、增值服务等业务。它们会改变集团收入增速和利润构成，但不同业务的毛利率、费用和风险并不相同，不能用集团总营收的涨跌直接替代城燃业务的盈利判断。</p>
+      </section>
+
+      <section class="section" id="case">
+        <h2><span class="num">04</span>拆一个真实案例</h2>
+        <p class="watch" style="font-weight:700;color:var(--ink);">深圳燃气 2025 年城市管道燃气的毛利率只有 13.73%，为什么它仍是公司的利润压舱石？</p>
+        <p>深圳燃气是 A 股上市公司（601139），业务覆盖城市燃气、燃气资源批发、综合能源和智慧服务等。这里只拆“城市燃气”分部：它由城市管道燃气、燃气工程及其他两项组成，不把上游资源批发、发电和光伏胶膜混进卖气单位账；但最后会回到集团整体，观察业务组合的影响。样本是 2025 年度、中国企业会计准则下的人民币合并报表数据。</p>
+        <h3>第一笔账：卖气，每一立方米留下多少</h3>
+        <p>年报披露，城市管道燃气收入 156.6866 亿元，营业成本 135.1668 亿元，毛利 21.5198 亿元，毛利率 13.73%；管道天然气销售量 51.27 亿立方米。用原始金额复算：</p>
+        <div class="formula">每立方米平均收入 = 156.6866 ÷ 51.27 ≈ 3.056 元<br>每立方米平均成本 = 135.1668 ÷ 51.27 ≈ 2.636 元<br>每立方米平均毛利 = 3.056 − 2.636 ≈ 0.420 元</div>
+        <div class="stat-row">
+          <div class="stat"><strong>3.056 元</strong><span>每立方米平均收入，按分部收入和销量推算</span></div>
+          <div class="stat"><strong>2.636 元</strong><span>每立方米平均营业成本，不是终端气价</span></div>
+          <div class="stat"><strong>0.420 元</strong><span>每立方米平均毛利，并非净利润或现金</span></div>
+        </div>
+        <p>换句话说，按财报加权口径，每卖出 1,000 立方米管道气，平均对应 3,056.11 元收入和 2,636.37 元营业成本，留下 419.74 元毛利。这个数有三个边界：它是混合客户结构后的平均，不是居民账单或某工厂合同价；不含销售、管理、研发、财务费用，更不是净赚四毛；也没有考虑不同季节、地区的气量差异。</p>
+        <p>但体量大，四毛钱就能汇成大利润。城市管道燃气贡献毛利 21.52 亿元，占集团毛利 52.56 亿元的 40.94%，而该业务收入只占集团营业收入的 52.58%。这组对比解释了“薄利多销”的威力：用户按月用气、现金回笼相对连续，管道资产一旦形成，新增气量会摊薄固定成本，售气因此成为底盘。</p>
+        <h3>第二笔账：工程是利润放大器，也是波动源</h3>
+        <p>城市燃气分部的另一项“燃气工程及其他”收入 13.4870 亿元，营业成本 7.1948 亿元，毛利 6.2922 亿元，毛利率 46.65%。它只占集团营业收入的 4.53%，却贡献了集团毛利的 11.97%，相当于城市燃气分部毛利 27.81 亿元的 22.62%。卖气负责厚实底盘，工程负责把分部利润率抬高：城市燃气分部合计毛利率为 16.34%。</p>
+        <p>可这 46.65% 不是稳定的收租。2025 年燃气工程及其他收入同比下降 21.80%，虽然成本降得更快、毛利率还上升 0.48 个百分点，但收入基数缩小，毛利池会承压。年报同时解释，智慧服务板块收入下降 32.75%，与深圳“瓶改管”项目收官、燃气设备销售收入减少有关。管网改造有完成的一天，项目型利润也会随交付节奏起落。</p>
+        <h3>回到整家公司：收入涨了，净利润为何反而降</h3>
+        <p>2025 年深圳燃气营业收入 298.01 亿元，同比增长 5.12%；归属于上市公司股东的净利润 14.08 亿元，同比下降 3.37%；扣除非经常性损益后的归母净利润 14.44 亿元，同比增长 2.87%。年报称，收入增长主要由燃气资源批发和综合能源发电放量带动，归母净利润下降则主要受智慧服务盈利减少影响。可见集团收入增长来自别的业务，而利润又被另一个项目型板块拖住，营收和净利并不必然同向。</p>
+        <p>回到城市燃气本身，压舱石也有压力：管道气销量增长 3.06%，收入却下降 0.41%，营业成本上升 0.40%，毛利率下降 0.69 个百分点，说明量增没有自动带来收入增，单位价差在收窄；城市燃气分部整体毛利率也下降 1.22 个百分点。深圳燃气的城市燃气业务跨 11 个省、自治区、直辖市，拥有 58 个管道燃气项目，体量和组合不等于所有城燃企业：各地气源成本、居民与工业占比、接驳费政策和地方定价不同，13.73% 和 46.65% 只是这家公司的年度结果，不是行业平均，更不是未来保证。</p>
+      </section>
+
+      <section class="section" id="watch">
+        <h2><span class="num">05</span>接下来怎么看</h2>
+        <div class="watch-grid">
+          <article class="watch">
+            <h3>第一，看气量和区域结构，不只看客户数</h3>
+            <dl>
+              <dt>去哪查</dt><dd>年报、季报及公司月度经营数据中管道天然气销售量、分地区和用户类型气量，以及新增接驳用户。</dd>
+              <dt>说明什么</dt><dd>深圳燃气 2025 年新增了用户，但增量并不均匀：大湾区管道气销量 29.39 亿立方米、同比增长 5.42%，其中电厂用气 15.32 亿立方米、增长 8.19%；其他地区 21.88 亿立方米，仅增长 0.05%。增长主要来自大湾区，尤其是电厂调度，不能把用户数增长直接等同于所有地区气量同步增长。</dd>
+              <dt>还需证据</dt><dd>对比单季气量、气温和工业开工、电厂发电利用小时，区分居民采暖/炊事、商业、工业和电厂的贡献，再看新增用户是否真正转化为用气量。</dd>
+            </dl>
+          </article>
+          <article class="watch">
+            <h3>第二，看单位价差和调价时滞，不只看毛利率</h3>
+            <dl>
+              <dt>去哪查</dt><dd>年报分产品收入成本、当地发改委气价调整公告、上游气源采购成本和居民/非居民销售价。</dd>
+              <dt>说明什么</dt><dd>2025 年深圳燃气管道气量增 3.06%，管道燃气收入却降 0.41%，成本增 0.40%，平均价差收窄。若上游采购成本先涨、终端销售价后调，利润会阶段性承压；反过来，若成本下行而终端价暂未下调，也可能短期改善。管制公用事业的价差是节奏问题，不是无限提价。</dd>
+              <dt>还需证据</dt><dd>拆清量、价、成本三因素：每立方米收入、每立方米成本、客户结构，并核对当地配气价格和上下游联动机制的实施细则。</dd>
+            </dl>
+          </article>
+          <article class="watch">
+            <h3>第三，看工程和增值服务的可持续性，不把高毛利当常态</h3>
+            <dl>
+              <dt>去哪查</dt><dd>年报中燃气工程及其他、智慧服务的收入、成本和毛利率，新增接驳用户、旧网改造进展及公司披露的项目情况。</dd>
+              <dt>说明什么</dt><dd>2025 年燃气工程及其他收入降 21.80%、毛利率却升至 46.65%，说明高毛利率不等于毛利额一定增长；智慧服务收入降 32.75%，也暴露项目收官后的回落。若工程收入继续萎缩，单靠卖气的低毛利未必能补上分部利润缺口；反之，若旧改、工业园接驳放量，工程会重新形成利润弹性。</dd>
+              <dt>还需证据</dt><dd>把工程毛利额与项目交付进度对照，关注新签/在手项目（若披露）、接驳用户增量、当地清理不合理收费政策，以及工程款回款与减值情况。</dd>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section class="sources" id="sources" aria-label="来源与口径">
+        <h2>来源与口径</h2>
+        <ol>
+          <li><strong>深圳市燃气集团股份有限公司：</strong>《深圳燃气 2025 年年度报告》，2026 年 3 月 31 日披露。公司业务、管道燃气用户与销量、分产品收入成本、集团财务数据及管理层解释取自该报告（主要见第 6、10—15、21—23 页）；原文 PDF 经新浪财经公告镜像下载核验。<span class="url"><a href="https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESH_STOCK/2026/2026-3/2026-03-31/12039432.PDF">https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESH_STOCK/2026/2026-3/2026-03-31/12039432.PDF</a></span></li>
+          <li><strong>国务院：</strong>《城镇燃气管理条例》（国务院令第583号，2011年3月1日起施行）。供气服务、设施维护责任及燃气销售定价依据见第十七、十九、二十三条。<span class="url"><a href="https://www.gov.cn/zhengce/2010-11/25/content_2602567.htm">https://www.gov.cn/zhengce/2010-11/25/content_2602567.htm</a></span></li>
+          <li><strong>国家发展和改革委员会：</strong>《关于“十四五”时期深化价格机制改革行动方案的通知》（发改价格〔2021〕689号，2021年5月18日）。天然气价格改革方向见第八条。<span class="url"><a href="https://zfxxgk.ndrc.gov.cn/wap/iteminfo.jsp?id=18124">https://zfxxgk.ndrc.gov.cn/wap/iteminfo.jsp?id=18124</a></span></li>
+          <li><strong>陕西省发展和改革委员会：</strong>《关于清理取消供水供电供气供暖行业不合理收费的通知》（2021年2月20日，落实国办函〔2020〕129号）。供气环节收费边界见第三、五、六条。<span class="url"><a href="https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/hqjgzc/202304/t20230418_3147981.html">https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/hqjgzc/202304/t20230418_3147981.html</a></span></li>
+        </ol>
+        <p class="table-note">口径提示：公司数据为 2025 年度合并报表口径，金额单位为人民币；每立方米平均收入、成本、毛利由年报披露的分部收入、成本与管道天然气销售量相除得到，按原始金额计算后四舍五入展示，不是公司挂牌气价、任一用户账单或净利润。政策部分用于说明制度框架，各地实施细则可能不同。本文是单一公司的案例拆解，不构成行业均值、投资建议或未来业绩预测。</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>每日一个随机行业洞察 · 2027-01-01 · 面向没有行业背景的读者，讲清一门生意如何运转。</p>
+    </footer>
+  </div>
+</body>
+</html>
