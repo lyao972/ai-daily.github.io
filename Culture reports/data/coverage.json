@@ -2,6 +2,32 @@
     "version":  1,
     "issues":  [
                    {
+                       "date":  "2027-01-01",
+                       "title":  "走一小时山路之后：尼泊尔山区家庭怎样为看病安排时间",
+                       "coverageStart":  "2027-01-01T10:06:00+08:00",
+                       "coverageEnd":  "2027-01-01T10:12:00+08:00",
+                       "readingTimeMinutes":  14,
+                       "wordCount":  3237,
+                       "keywords":  [
+                                        "尼泊尔",
+                                        "place:np",
+                                        "卡纳利",
+                                        "代莱赫",
+                                        "Lakandra",
+                                        "山区就医",
+                                        "孕产妇转诊"
+                                    ],
+                       "sourceLinks":  [
+                                           "https://nepalitimes.com/access-to-care-still-beyond-reach",
+                                           "https://asianews.network/delays-in-reaching-hospitals-cost-mothers-lives-in-nepals-karnali/",
+                                           "https://theannapurnaexpress.com/story/65867/",
+                                           "https://english.onlinekhabar.com/rs-100-million-hospital-stands-inaccessible-to-patients-without-a-motorable-road-in-mugu.html",
+                                           "https://kathmandupost.com/national/2026/07/09/karnali-highway-remains-province-s-deadliest-road-despite-millions-spent-on-repairs",
+                                           "https://doi.org/10.1136/bmjgh-2021-006786"
+                                       ],
+                       "notes":  "选题为尼泊尔卡纳利省山区家庭就医出行、转诊与时间成本；以代莱赫县 Lakandra 基层卫生机构、苏尔凯特转诊和穆古无路山村为案例。既往刊期为瑞典斯德哥尔摩青年住房（place:se），本期未重复。"
+                   },
+                   {
                        "date":  "2026-12-31",
                        "title":  "在斯德哥尔摩找一个家：排队、转租与多坐几站地铁",
                        "coverageStart":  "2026-12-31T10:45:00+08:00",
@@ -30,5 +56,5 @@
                        "notes":  "本期选题为瑞典斯德哥尔摩年轻人住房选择（place:se）：等待排队配租的一手出租房、第二手转租、远距离通勤或暂住父母家之间如何权衡。覆盖2026年12月31日10:45至10:54（北京时间）的检索与核验；所用统计期包括2025年官方年度配租数据、2025年Qasa平台样本、2025年Hyresgästföreningen全国青年调查，另有2023年SVT区域旧数据与2026年7月住宅合作社转租新规，已在正文和report.json中标注口径。"
                    }
                ],
-    "lastUpdated":  "2026-12-31T10:54:00+08:00"
+    "lastUpdated":  "2027-01-01T10:13:00+08:00"
 }

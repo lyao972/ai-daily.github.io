@@ -1,0 +1,121 @@
+{
+    "date":  "2027-01-01",
+    "title":  "走一小时山路之后：尼泊尔山区家庭怎样为看病安排时间",
+    "generatedAt":  "2027-01-01T10:13:00+08:00",
+    "timeWindow":  {
+                       "start":  "2027-01-01T10:06:00+08:00",
+                       "end":  "2027-01-01T10:12:00+08:00",
+                       "plannedCutoff":  "2027-01-01T10:06:00+08:00",
+                       "cutoffAdjustmentReason":  "计划截稿为10:06；实际检索与成稿核验持续至10:12，用于补读亚洲新闻网和《加德满都邮报》原文、核对报道日期，以及2021年空间研究全文中的步行与机动车口径。",
+                       "timezone":  "Asia/Shanghai",
+                       "note":  "覆盖本期选题、检索与核验时段；报道中的机构数据、匿名个案、道路耗时和研究模型各有口径，详见正文及来源。"
+                   },
+    "readingTimeMinutes":  14,
+    "wordCount":  3237,
+    "wordCountUnit":  "Chinese characters in article body (excluding sources, TOC, navigation and page foot; including headings, tables and notes)",
+    "summary":  "从尼泊尔卡纳利省代莱赫县一名孕妇步行约一小时到拉坎德拉基层卫生机构做产检的经历出发，解释山区家庭为何要在近处卫生站、直接去县省医院和等待或求助传统治疗者之间权衡；用当地报道、省级卫生数据与2021年全国空间研究拆解“三次延误”，并说明匿名信源、报道口径和模型边界。",
+    "sections":  [
+                     {
+                         "id":  "s1",
+                         "title":  "1 一个生活问题：一小时山路之后"
+                     },
+                     {
+                         "id":  "s2",
+                         "title":  "2 地方背景：山、路与三级卫生系统"
+                     },
+                     {
+                         "id":  "s3",
+                         "title":  "3 当地人的选择：先去近处、绕过去，还是等一等"
+                     },
+                     {
+                         "id":  "s4",
+                         "title":  "4 一个真实案例讲透原因：三次延误怎样叠加"
+                     },
+                     {
+                         "id":  "s5",
+                         "title":  "5 另一种生活经验：有医院，却没有路的地方"
+                     },
+                     {
+                         "id":  "sources",
+                         "title":  "来源与口径"
+                     }
+                 ],
+    "items":  [
+                  {
+                      "id":  "nepal-karnali-healthcare-time-cost",
+                      "title":  "走一小时山路之后：尼泊尔山区家庭怎样为看病安排时间",
+                      "category":  "山区就医与时间成本",
+                      "status":  "已对照来源（五篇当地报道与一篇同行评议空间研究；匿名信源、报道口径与证据边界已在正文注明）",
+                      "summary":  "尼泊尔卡纳利省山区家庭看病，要在近处缺药缺设备的基层卫生机构、耗时数小时至一天的公路转诊，以及依赖家庭和传统治疗者的等待之间权衡。就医时间由是否出发、能否到院、到院后能否得到合适照护三段时间叠加而成，医院建成、道路通车或到达医院都不自动等于及时治疗。",
+                      "whyItMatters":  "对家庭，交通与等待会转化为车费、食宿、误工和延误风险；对政策，基层、转诊与专科能力的短板会相互推高整条转诊链的压力。理解这些选择，才能避免把结构性约束误读为个人“拖延”或“迷信”。",
+                      "facts":  [
+                                    "Nepali Times 2026-12-24报道：代莱赫县一名孕妇沿陡峭山路步行约1小时到Lakandra Primary Health Care Centre做产检；医护在场且受过训练，但超声图像不清，开给她的补铁片缺货；若出现需急诊的并发症，能救治的医院还在数小时车程外。",
+                                    "同篇报道：Lakandra服务6个ward近1.8万人，其中约4778名育龄妇女、2225名5岁以下儿童；只有1名medical officer和13名卫生工作者；每月最多接生12次，每天约10名孕妇产检；员工称任何时点约30%所需基本药品可用，上一财年曾无阿莫西林、补铁片断货；超声设备老旧，产房缺监护仪和心电图机，现有X光质量不足。",
+                                    "Asia News Network转载The Kathmandu Post 2026-03-23报道：朱姆拉县Tila乡第3选区18岁的Asmita Nepali在家中产程延长后，于3月9日到Karnali Academy of Health Sciences Teaching Hospital时情况已危急，虽分娩但仍未存活；院长Kamal Thani称其肾脏和肺出现严重并发症，在重症监护室救治三天仍未能救回，3月12日由尼泊尔陆军直升机转至Surkhet省立医院，当晚被宣告死亡。报道引一名不愿具名当地人称，家人产程开始时先求助传统治疗者。",
+                                    "同篇报道：Karnali Provincial Health Directorate称过去九年全省记录172例孕产妇死亡，专家认为偏远地区漏报可能使真实数字更高。",
+                                    "The Annapurna Express 2026-07-26报道引卡纳利省社会发展部数据：全省主要政府医院95个专科医生编制中仅23人在岗、72个空缺，接近76%；Jajarkot、Dolpa、Humla、Mugu、Kalikot、Dailekh等偏远县一度没有在岗专科医生；Surkhet省立医院48个专科岗位仅20人在岗，540个总编制中100个空缺；Salyan县医院因缺医生暂停外科，需手术者和有危险并发症的孕妇要乘车2至3小时去Dang、Nepalgunj或Surkhet。",
+                                    "The Kathmandu Post 2026-07-09报道：卡纳利公路连接Surkhet、Dailekh、Kalikot、Jumla和Mugu；从Jumla到Surkhet全长232公里，按工程标准约需6小时，但旅客有时要在路上耗到24小时；约八成沥青路面已剥落，过去三个财年维护支出约6.7亿卢比；警方因事故禁止夜间行车，公路约占全省道路事故的56%。",
+                                    "同篇报道引省社会发展部数据：Surkhet省立医院早上挤满患者，来自Mugu的Uma Rawal为严重腹痛清晨排队领号，仅基本问诊就等了两天，常规血尿检查结果又要再等三天。",
+                                    "OnlineKhabar English 2026-11-16报道：Mugu县Mugum Karmarong乡Rius Bagar的10床基本医院已启用，耗资1.0249亿卢比，有8名卫生工作者含1名医生；全乡9个ward无一通机动车路，一些聚落到Rius要步行1至2天；规划93公里的公路十多年只开出约18.5公里便道，物资靠人背和骡运；部分居民更愿求助萨满或喇嘛，病重才就医。",
+                                    "BMJ Global Health 2021年空间研究（Cao等，doi:10.1136/bmjgh-2021-006786）：在机动车可达的理想模式下，人口加权到最近初级、二级、三级公立机构的平均旅行时间约17.9、39.9、69.2分钟；若人人可用机动车，到任何公立机构5分钟人口覆盖率可提高62.13%；按步行方式，79.81%人口可在30分钟内到达初级机构，但二级、三级机构的地理可达性差距显著更大。",
+                                    "同篇研究：模型基于2021年公立机构、1×1平方公里网格和理想化速度，不含候车、费用、排队、药品可得性、开放时间和文化偏好；研究指出尼泊尔约89.74%家庭没有机动车，公共交通与步行是主要就医方式，低可达区域集中在北部山区，超过90%的可达性不平等发生在省内部。"
+                                ],
+                      "analysis":  "把就医看成一条链，比问“为什么不去大医院”更有解释力。第一重延误发生在出发前：症状判断、家庭中谁做主、对路费和误工的预期，都会影响何时动身。第二重发生在路上：山区步行、单车道公路、雨季塌方和夜间禁行使距离变成不确定的时间；地形越复杂，实际耗时越可能远离工程标准差。第三重发生在到院后：基层缺药、缺超声和监护设备，使近处就医只能处理一部分问题；基层留不住复杂病例，又把压力集中到县、省医院；专科岗位空缺、排队和检查等待再拉长第三段时间。三段时间彼此推动，所以建一栋医院、修一段路或增加几名医生，都只能改善链条中的一环。对家庭的启示是：选择近处或远处并非简单对错，而是在可负担的现金、可承受的误工和可承担的风险之间取舍；对政策的启示是，基本药品与设备、可预期的转诊交通、专科人力和工资激励需要同时补位。",
+                      "risks":  [
+                                    "Asmita Nepali个案中“家人先求助传统治疗者”的说法来自一名不愿具名的当地人，无法独立核实；报道也未证明死亡由单一选择或单一机构造成，不能作普遍归因。",
+                                    "Lakandra的药品可得率、缺货与设备状况来自前线医护人员对媒体的陈述，属于特定时点观察，不是官方逐项审计；药品可得率会随采购和季节波动。",
+                                    "6至24小时的道路耗时分别来自工程标准和旅客经历的报道性描述，不是对固定路线、固定季节的实测；路况、天气、交通方式和转车次数都会改变结果。",
+                                    "专科岗位空缺、康复床位和孕产妇死亡数字来自卡纳利省社会发展部或卫生局向媒体提供的数据，统计期与定义未逐项披露；孕产妇死亡存在漏报可能。",
+                                    "BMJ研究是2021年发表的全国空间模型，采用理想机动车速度和步行速度，不能当作卡纳利家庭实际出行时间，也不包含费用、等待、质量与文化因素；全国均值会掩盖北部山区差异。",
+                                    "本期未做田野访谈或家庭问卷调查，未量化每条路径的家庭总花费、选择比例和长期健康结果；不同报道日期不同，部分设施现状可能已经变化。"
+                                ],
+                      "watchNext":  [
+                                        "Lakandra及卡纳利其他基层卫生机构的必需品可得率、补铁片和阿莫西林等药品库存、超声与产房监护设备是否改善，以及地方卫生部门的公开采购和分配数据。",
+                                        "Surkhet省立医院与偏远县医院的专科医生在岗数、招聘进展、MDGP岗位批准情况，以及Karnali Allowance、住房和偏远服务激励是否落地。",
+                                        "Salyan县医院外科服务是否恢复，转诊患者到Dang、Nepalgunj或Surkhet的实际交通时间、费用与陪同负担是否有系统调查。",
+                                        "卡纳利公路及支线道路的修复进度、雨季滑坡断行、夜间禁行对急救转诊的影响，以及事故与道路维护数据的后续更新。",
+                                        "Mugum Karmarong基本医院后续医生与药品配置、通往Rius的公路是否继续推进，以及卫生工作者进村筛查和用药宣教的持续效果。",
+                                        "是否有研究按家庭收入、性别与决定权、村落到机构距离分层追踪孕产妇转诊结果，并核实媒体个案中的匿名叙述与官方统计差异。"
+                                    ],
+                      "sources":  [
+                                      {
+                                          "name":  "Nepali Times",
+                                          "title":  "Access to care still beyond reach",
+                                          "url":  "https://nepalitimes.com/access-to-care-still-beyond-reach",
+                                          "type":  "media_report"
+                                      },
+                                      {
+                                          "name":  "Asia News Network（转载 The Kathmandu Post）",
+                                          "title":  "Delays in reaching hospitals cost mothers’ lives in Nepal’s Karnali",
+                                          "url":  "https://asianews.network/delays-in-reaching-hospitals-cost-mothers-lives-in-nepals-karnali/",
+                                          "type":  "media_report"
+                                      },
+                                      {
+                                          "name":  "The Annapurna Express",
+                                          "title":  "How a severe doctor shortage is crippling healthcare in Karnali",
+                                          "url":  "https://theannapurnaexpress.com/story/65867/",
+                                          "type":  "media_report"
+                                      },
+                                      {
+                                          "name":  "OnlineKhabar English",
+                                          "title":  "Rs 100 million hospital stands inaccessible to patients without a motorable road in Mugu",
+                                          "url":  "https://english.onlinekhabar.com/rs-100-million-hospital-stands-inaccessible-to-patients-without-a-motorable-road-in-mugu.html",
+                                          "type":  "media_report"
+                                      },
+                                      {
+                                          "name":  "The Kathmandu Post",
+                                          "title":  "Karnali Highway remains province’s deadliest road despite millions spent on repairs",
+                                          "url":  "https://kathmandupost.com/national/2026/07/09/karnali-highway-remains-province-s-deadliest-road-despite-millions-spent-on-repairs",
+                                          "type":  "media_report"
+                                      },
+                                      {
+                                          "name":  "BMJ Global Health",
+                                          "title":  "Equity of geographical access to public health facilities in Nepal",
+                                          "url":  "https://doi.org/10.1136/bmjgh-2021-006786",
+                                          "type":  "peer_reviewed_journal_article"
+                                      }
+                                  ]
+                  }
+              ],
+    "sourceCount":  6
+}
