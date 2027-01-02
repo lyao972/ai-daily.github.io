@@ -2,6 +2,31 @@
     "version":  1,
     "issues":  [
                    {
+                       "date":  "2027-01-02",
+                       "title":  "住得远，机会也远了：开普敦的住房位置怎样改变普通人的一天",
+                       "coverageStart":  "2027-01-02T10:06:00+08:00",
+                       "coverageEnd":  "2027-01-02T10:12:00+08:00",
+                       "readingTimeMinutes":  13,
+                       "wordCount":  3138,
+                       "keywords":  [
+                                        "南非",
+                                        "place:za",
+                                        "开普敦",
+                                        "杜农",
+                                        "安嫩代尔",
+                                        "可负担住房",
+                                        "住房位置",
+                                        "通勤成本"
+                                    ],
+                       "sourceLinks":  [
+                                           "https://capeargus.co.za/news/2026-10-01-priced-out-and-travelling-further-cape-towns-housing-crisis-hits-workers-in-the-pocket/",
+                                           "https://groundup.org.za/article/release-of-cape-town-land-for-housing-wont-solve-overcrowding-crisis-in-dunoon-says-residents/",
+                                           "https://groundup.org.za/article/elections-2026-affordable-housing-has-the-city-of-cape-town-done-all-it-can/",
+                                           "https://groundup.org.za/article/western-cape-housing-list-grows-by-140000-in-four-years/"
+                                       ],
+                       "notes":  "选题为南非开普敦住房位置、通勤成本与可负担住房门槛；以杜农居民马托梅拉1996年登记住房、安嫩代尔农场公私合营项目、市府现有可负担住房与社会住房口径为案例。既往刊期为尼泊尔卡纳利省山区就医（place:np，2027-01-01）和瑞典斯德哥尔摩青年住房（place:se，2026-12-31），本期未重复。"
+                   },
+                   {
                        "date":  "2027-01-01",
                        "title":  "走一小时山路之后：尼泊尔山区家庭怎样为看病安排时间",
                        "coverageStart":  "2027-01-01T10:06:00+08:00",
@@ -56,5 +81,5 @@
                        "notes":  "本期选题为瑞典斯德哥尔摩年轻人住房选择（place:se）：等待排队配租的一手出租房、第二手转租、远距离通勤或暂住父母家之间如何权衡。覆盖2026年12月31日10:45至10:54（北京时间）的检索与核验；所用统计期包括2025年官方年度配租数据、2025年Qasa平台样本、2025年Hyresgästföreningen全国青年调查，另有2023年SVT区域旧数据与2026年7月住宅合作社转租新规，已在正文和report.json中标注口径。"
                    }
                ],
-    "lastUpdated":  "2027-01-01T10:13:00+08:00"
+    "lastUpdated":  "2027-01-02T10:12:00+08:00"
 }
